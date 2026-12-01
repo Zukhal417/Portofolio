@@ -28,6 +28,8 @@ const projek = defineCollection({
     tags: z.array(z.string()).default([]),
     /** screenshot utama, path dari folder public, mis. /images/projek/repeat.png */
     cover: z.string().optional(),
+    /** gambar tambahan, tampil besar berurutan di halaman projek (ala Behance) */
+    gallery: z.array(z.string()).default([]),
     /** link ke situs/aplikasi kalau boleh dibuka publik */
     url: z.string().optional(),
     /** tampilkan di halaman awal */

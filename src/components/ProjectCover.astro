@@ -1,0 +1,46 @@
+---
+import type { Projek } from '../lib/projek';
+
+interface Props {
+  projek: Projek;
+  eager?: boolean;
+}
+const { projek, eager = false } = Astro.props;
+const { title, cover, tags } = projek.data;
+
+// Projek tanpa screenshot dapat sampul tipografi dengan warna tetap per projek.
+const palet = [
+  ['#0081fb', '#004b85'],
+  ['#0f766e', '#134e4a'],
+  ['#7c3aed', '#4c1d95'],
+  ['#ea580c', '#9a3412'],
+  ['#db2777', '#831843'],
+  ['#0891b2', '#164e63'],
+];
+const hash = [...projek.id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+const [c1, c2] = palet[hash % palet.length];
+---
+{cover ? (
+  <img class="cover" src={cover} alt={`Tampilan ${title}`} width="1200" height="900" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+) : (
+  <div class="cover cover--type" style={`--c1:${c1};--c2:${c2}`} role="img" aria-label={`Sampul ${title}`}>
+    <span class="cover__tag">{tags[0] ?? 'Projek'}</span>
+    <span class="cover__title">{title}</span>
+  </div>
+)}
+
+<style>
+  .cover { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .cover--type {
+    display: flex; flex-direction: column; justify-content: flex-end; gap: 8px;
+    padding: 22px; color: #fff;
+    background:
+      radial-gradient(80% 70% at 85% 15%, rgba(255, 255, 255, 0.22), transparent 60%),
+      linear-gradient(135deg, var(--c1), var(--c2));
+  }
+  .cover__tag {
+    align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 4px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.18);
+  }
+  .cover__title { font-size: clamp(20px, 4.5cqi, 30px); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; max-width: 14ch; }
+</style>

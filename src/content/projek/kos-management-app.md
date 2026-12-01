@@ -1,5 +1,5 @@
 ---
-title: Sunrise Kos
+title: Kos Management App
 description: Aplikasi kelola kos untuk 4 gedung dan 42 kamar. Cek kamar kosong, tagihan, dan pembayaran langsung dari HP.
 date: 2026-09-18
 role: UI Design & Fullstack
@@ -8,8 +8,9 @@ tags:
   - Cloudflare Workers
   - Hono
   - D1
-cover: /images/projek/sunrise-kos.jpg
-order: 5
+cover: /images/projek/kos-management-app.jpg
+featured: true
+order: 4
 ---
 
 Dibuat buat pemilik kos yang sebelumnya nyatat semua di buku. Halaman awalnya langsung nunjukin uang masuk bulan ini, kamar terisi, dan siapa aja yang belum bayar.

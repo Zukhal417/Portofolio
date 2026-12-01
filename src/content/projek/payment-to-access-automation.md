@@ -1,6 +1,6 @@
 ---
-title: Registrar
-description: Otomatisasi akses kelas. Begitu pembeli bayar, akses ke kelas online dan aplikasi Repeat langsung kebuka tanpa diproses manual.
+title: Payment-to-Access Automation
+description: Otomatisasi akses kelas. Begitu pembeli bayar, akses ke kelas online dan aplikasi belajar langsung kebuka tanpa diproses manual.
 date: 2026-11-10
 role: Backend
 tags:

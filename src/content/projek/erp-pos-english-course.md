@@ -1,6 +1,6 @@
 ---
-title: ERP Global English
-description: Sistem internal untuk kasir, validasi pembayaran, invoice, dan data produk. Dikerjakan bareng tim UI.
+title: ERP & POS for English Course
+description: Sistem internal untuk kasir, validasi pembayaran, invoice, dan data produk. Dikerjakan bareng tim UI untuk lembaga kursus bahasa Inggris.
 date: 2026-04-16
 role: Developer
 tags:
