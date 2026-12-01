@@ -1,0 +1,105 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import { getArtikel, menitBaca, tanggal } from '../../lib/artikel';
+import { projek } from '../../data/projek.json';
+
+const artikel = await getArtikel();
+---
+<Layout title="Artikel" description="Catatan soal SEO, UI/UX, dan frontend dari Asa Zukhal." active="artikel">
+  <section class="head">
+    <h1>Artikel</h1>
+    <p>Catatan soal SEO, UI/UX, dan frontend.</p>
+    <form class="cari" id="cari" role="search" onsubmit="return false">
+      <Icon name="search" />
+      <label class="sr-only" for="q">Cari artikel atau projek</label>
+      <input id="q" name="q" type="search" placeholder="Cari artikel atau projek" autocomplete="off" />
+    </form>
+  </section>
+
+  <ul class="list" id="daftar">
+    {artikel.map((a) => (
+      <li data-cari={`${a.data.title} ${a.data.description} ${a.data.tags.join(' ')}`.toLowerCase()}>
+        <a href={`/artikel/${a.id}/`}>
+          {a.data.draft && <span class="draft">DRAFT</span>}
+          <h2>{a.data.title}</h2>
+          {a.data.description && <p class="desc">{a.data.description}</p>}
+          <p class="meta">
+            <time datetime={a.data.date.toISOString()}>{tanggal(a.data.date)}</time> · {menitBaca(a)} menit baca
+            {a.data.tags.length > 0 && <> · {a.data.tags.join(', ')}</>}
+          </p>
+        </a>
+      </li>
+    ))}
+    {projek.map((p) => (
+      <li data-cari={`${p.judul} ${p.deskripsi} projek`.toLowerCase()} data-projek hidden>
+        <a href={p.url || '/#work'}>
+          <span class="tag">Projek</span>
+          <h2>{p.judul}</h2>
+          <p class="desc">{p.deskripsi}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <p class="kosong" id="kosong" hidden={artikel.length > 0}>
+    {artikel.length === 0 ? 'Artikel pertama lagi ditulis. Mampir lagi nanti, ya.' : 'Gak ada yang cocok sama pencarianmu.'}
+  </p>
+</Layout>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('#q');
+  const items = document.querySelectorAll<HTMLLIElement>('#daftar > li');
+  const kosong = document.querySelector<HTMLElement>('#kosong');
+
+  function saring(q: string) {
+    const kata = q.trim().toLowerCase();
+    let tampil = 0;
+    items.forEach((li) => {
+      // Projek cuma muncul kalau sedang mencari.
+      const cocok = kata ? (li.dataset.cari ?? '').includes(kata) : !('projek' in li.dataset);
+      li.hidden = !cocok;
+      if (cocok) tampil++;
+    });
+    if (kosong) {
+      kosong.hidden = tampil > 0;
+      if (kata) kosong.textContent = 'Gak ada yang cocok sama pencarianmu.';
+    }
+  }
+
+  const awal = new URLSearchParams(location.search).get('q') ?? '';
+  if (input) {
+    input.value = awal;
+    input.addEventListener('input', () => saring(input.value));
+    if (location.hash === '#cari') input.focus();
+  }
+  if (awal) saring(awal);
+</script>
+
+<style>
+  .head { padding: 28px 20px 20px; border-bottom: 1px solid var(--border); display: grid; gap: 8px; }
+  h1 { font-size: 30px; letter-spacing: -0.03em; font-weight: 800; }
+  .head > p { color: var(--muted); font-size: 15px; }
+  .cari {
+    margin-top: 8px; display: flex; align-items: center; gap: 10px;
+    padding: 12px 16px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted);
+    scroll-margin-top: 80px;
+  }
+  .cari:focus-within { border-color: var(--accent); }
+  .cari input { border: 0; outline: 0; flex: 1; font: inherit; font-size: 15px; background: none; color: var(--text); }
+
+  .list { list-style: none; margin: 0; padding: 0; }
+  .list li { border-bottom: 1px solid var(--border); }
+  .list a { display: grid; gap: 6px; padding: 20px; }
+  .list a:hover { background: #f8fafc; }
+  .list h2 { font-size: 18px; line-height: 1.35; letter-spacing: -0.01em; }
+  .list a:hover h2 { color: var(--primary); }
+  .desc { font-size: 15px; color: var(--text-2); line-height: 1.55; }
+  .meta { font-size: 13px; color: var(--muted); }
+  .tag, .draft {
+    justify-self: start; font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+    padding: 3px 8px; border-radius: 999px; background: var(--chip); color: var(--primary);
+  }
+  .draft { background: #fef3c7; color: #92400e; }
+  .kosong { padding: 32px 20px; color: var(--muted); text-align: center; }
+</style>

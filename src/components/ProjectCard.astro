@@ -1,0 +1,56 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  judul: string;
+  deskripsi: string;
+  url?: string;
+  gambar?: string;
+}
+const { judul, deskripsi, url, gambar } = Astro.props;
+const eksternal = url?.startsWith('http');
+---
+<div class="pc">
+  <h3 class="pc__title">{judul}</h3>
+  <p class="pc__desc">{deskripsi}</p>
+  {url && (
+    <a class="link-arrow" href={url} target={eksternal ? '_blank' : undefined} rel={eksternal ? 'noopener' : undefined}>
+      Lihat projek <Icon name="arrow-right" size={16} />
+      <span class="sr-only">{judul}</span>
+    </a>
+  )}
+  <div class="pc__thumb">
+    {gambar ? (
+      <img src={gambar} alt={`Tampilan ${judul}`} loading="lazy" width="400" height="260" />
+    ) : (
+      <div class="pc__mock" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+    )}
+  </div>
+</div>
+
+<style>
+  .pc {
+    flex: 0 0 82%; max-width: 300px; scroll-snap-align: start;
+    display: flex; flex-direction: column; gap: 8px;
+    padding: 18px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: #fff;
+  }
+  .pc__title { font-size: 17px; line-height: 1.3; letter-spacing: -0.01em; }
+  .pc__desc { font-size: 14px; line-height: 1.5; color: var(--text-2); flex: 1; }
+  .pc__thumb {
+    margin-top: 8px; aspect-ratio: 400 / 260; border-radius: var(--radius-md); overflow: hidden;
+    background: linear-gradient(135deg, var(--accent), var(--primary));
+  }
+  .pc__thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .pc__mock {
+    margin: 12% 7% 0; height: 100%; padding: 14px; border-radius: 10px 10px 0 0; background: #fff;
+    display: grid; gap: 8px; align-content: start;
+  }
+  .pc__mock span { height: 8px; border-radius: 4px; background: #cbd5e1; }
+  .pc__mock span:nth-child(1) { width: 55%; background: #475569; }
+  .pc__mock span:nth-child(2) { width: 90%; }
+  .pc__mock span:nth-child(3) { width: 70%; }
+  .pc__mock span:nth-child(4) { width: 30%; height: 16px; background: var(--primary); border-radius: 6px; }
+  .pc__mock span:nth-child(5) { height: 40px; background: var(--chip); }
+</style>

@@ -1,0 +1,270 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Post from '../components/Post.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Icon from '../components/Icon.astro';
+import profil from '../data/profil.json';
+import beranda from '../data/beranda.json';
+import { pengalaman, pendidikan } from '../data/pengalaman.json';
+import { projek } from '../data/projek.json';
+import foto from '../assets/profile.png';
+import { getArtikel, menitBaca } from '../lib/artikel';
+
+const artikel = (await getArtikel()).slice(0, 3);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profil.nama,
+  url: 'https://asazukhal.me/',
+  jobTitle: 'UI Designer, SEO Specialist & Frontend Developer',
+  email: `mailto:${profil.email}`,
+  knowsAbout: profil.keahlian,
+  sameAs: [
+    `https://www.linkedin.com/in/${profil.linkedin}/`,
+    `https://instagram.com/${profil.instagram}`,
+  ],
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Muhammadiyah Malang' },
+};
+
+const tabs = [
+  { key: 'all', label: 'All' },
+  { key: 'articles', label: 'Articles' },
+  { key: 'work', label: 'Work' },
+  { key: 'about', label: 'About' },
+];
+---
+<Layout jsonLd={jsonLd}>
+  <!-- Profil -->
+  <section class="profile" aria-labelledby="nama">
+    <div class="banner" aria-hidden="true"></div>
+    <div class="avatar-row">
+      <div class="avatar-ring">
+        <Image src={foto} alt={`Foto ${profil.nama}`} width={112} height={112} densities={[1, 2]} loading="eager" />
+      </div>
+      <div class="actions">
+        <a class="btn btn--secondary" href={profil.cvUrl} target="_blank" rel="noopener">{profil.cvLabel}</a>
+        <a class="btn btn--primary" href={profil.kontakUrl}>{profil.kontakLabel}</a>
+      </div>
+    </div>
+
+    <div class="info">
+      <h1 id="nama">{profil.nama}</h1>
+      <p class="handle">@{profil.handle}</p>
+      <p class="bio">{profil.bio}</p>
+      <ul class="links">
+        <li>
+          <a href={`https://instagram.com/${profil.instagram}`} target="_blank" rel="me noopener">
+            <Icon name="instagram" size={18} />{profil.instagram}<span class="sr-only"> di Instagram</span>
+          </a>
+        </li>
+        <li>
+          <a href={`https://www.linkedin.com/in/${profil.linkedin}/`} target="_blank" rel="me noopener">
+            <Icon name="linkedin" size={18} />{profil.linkedin}<span class="sr-only"> di LinkedIn</span>
+          </a>
+        </li>
+        <li class="status"><span class="dot" aria-hidden="true"></span>{profil.status}</li>
+      </ul>
+      <ul class="stats">
+        {profil.statistik.map((s) => <li><strong>{s.angka}</strong> {s.label}</li>)}
+      </ul>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Saring postingan">
+      {tabs.map((t, i) => (
+        <button type="button" role="tab" data-filter={t.key} aria-selected={i === 0 ? 'true' : 'false'}>
+          {t.label}
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <div id="posts">
+    <Post tab="pinned" label="Disematkan" title={beranda.disematkan.judul}>
+      <p class="post__body">{beranda.disematkan.isi}</p>
+    </Post>
+
+    <Post tab="work" label="Work" title={beranda.layanan.judul}>
+      <p class="post__body">{beranda.layanan.isi}</p>
+      <div class="chips gap-top">{beranda.layanan.tag.map((t) => <span class="chip">{t}</span>)}</div>
+    </Post>
+
+    <Post tab="work" label="Work" id="work" title={beranda.projek.judul}>
+      <p class="post__body">{beranda.projek.isi}</p>
+      <div class="carousel" tabindex="0" aria-label="Daftar projek, geser ke samping">
+        {projek.map((p) => <ProjectCard {...p} />)}
+      </div>
+    </Post>
+
+    <Post tab="work" label="Work" title="Pendekatan & Solusi">
+      <div class="accordion">
+        {beranda.pendekatan.map((p, i) => (
+          <details open={i === 0}>
+            <summary>
+              <span>{String(i + 1).padStart(2, '0')} · {p.judul}</span>
+              <Icon name="chevron-down" size={18} />
+            </summary>
+            <p>{p.isi}</p>
+          </details>
+        ))}
+      </div>
+    </Post>
+
+    <Post tab="articles" label="Articles" id="artikel" title="Artikel Terbaru">
+      {artikel.length > 0 ? (
+        <ul class="article-list">
+          {artikel.map((a) => (
+            <li>
+              <a href={`/artikel/${a.id}/`}>
+                <h3>{a.data.title}</h3>
+                <p>{a.data.tags[0] ?? 'Artikel'} · {menitBaca(a)} menit baca</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="post__body">Artikel pertama lagi ditulis. Mampir lagi nanti, ya.</p>
+      )}
+      {artikel.length > 0 && (
+        <a class="link-arrow gap-top" href="/artikel/">Lihat semua artikel <Icon name="arrow-right" size={16} /></a>
+      )}
+    </Post>
+
+    <Post tab="about" label="About" id="about" title="Tentang Saya">
+      {beranda.tentang.map((p) => <p class="post__body">{p}</p>)}
+    </Post>
+
+    <Post tab="about" label="About" title="Experience">
+      <ol class="xp">
+        {pengalaman.map((x) => (
+          <li>
+            <div class="xp__top">
+              <h3>{x.perusahaan}</h3>
+              <span>{x.periode}</span>
+            </div>
+            <p class="xp__role">{x.peran}</p>
+            <ul class="xp__points">{x.poin.map((p) => <li>{p}</li>)}</ul>
+          </li>
+        ))}
+      </ol>
+    </Post>
+
+    <Post tab="about" label="About" title="Education">
+      <ol class="xp">
+        {pendidikan.map((e) => (
+          <li>
+            <div class="xp__top">
+              <h3>{e.gelar}</h3>
+              <span>{e.periode}</span>
+            </div>
+            <p class="xp__role">{e.jurusan}</p>
+            <p class="post__body">{e.kampus}</p>
+          </li>
+        ))}
+      </ol>
+    </Post>
+  </div>
+</Layout>
+
+<script>
+  // Tab All/Articles/Work/About: sembunyikan postingan yang bukan kategorinya.
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const posts = document.querySelectorAll<HTMLElement>('#posts > [data-tab]');
+
+  function pilih(filter: string) {
+    buttons.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.filter === filter)));
+    posts.forEach((p) => {
+      const tampil = filter === 'all' || p.dataset.tab === filter;
+      p.hidden = !tampil;
+    });
+  }
+
+  buttons.forEach((b) => b.addEventListener('click', () => pilih(b.dataset.filter ?? 'all')));
+
+  // Link #work / #about / #artikel dari menu: pastikan tab "All" aktif supaya target kelihatan.
+  window.addEventListener('hashchange', () => pilih('all'));
+</script>
+
+<style>
+  .profile { padding: 0 0 0; }
+  .banner {
+    height: 160px; margin: 16px 20px 0; border-radius: var(--radius-lg);
+    background:
+      radial-gradient(60% 90% at 70% 30%, rgba(95, 178, 255, 0.7), transparent 70%),
+      linear-gradient(120deg, var(--accent) 0%, var(--primary) 85%);
+  }
+  .avatar-row {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;
+    margin: -56px 20px 0; padding-left: 12px;
+  }
+  .avatar-ring { padding: 4px; background: #fff; border-radius: 50%; flex: none; }
+  .avatar-ring img { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; background: var(--page); }
+  .actions { display: flex; gap: 8px; padding-bottom: 4px; }
+
+  .info { padding: 14px 20px 20px; display: grid; gap: 12px; }
+  h1 { font-size: 30px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 800; }
+  .handle { color: var(--muted); font-size: 15px; margin-top: -8px; }
+  .bio { font-size: 15px; line-height: 1.6; color: var(--text-2); }
+  .links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; color: var(--text-2); }
+  .links a { display: inline-flex; align-items: center; gap: 6px; }
+  .links a:hover { color: var(--primary); }
+  .status { display: inline-flex; align-items: center; gap: 8px; width: 100%; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
+  .stats { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; color: var(--muted); }
+  .stats strong { color: var(--text); font-weight: 700; }
+
+  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--border); }
+  .tabs button {
+    position: relative; padding: 14px 4px; background: none; border: 0; cursor: pointer;
+    font-size: 15px; font-weight: 500; color: var(--muted);
+  }
+  .tabs button:hover { color: var(--text); background: #f8fafc; }
+  .tabs button[aria-selected='true'] { color: var(--text); font-weight: 700; }
+  .tabs button[aria-selected='true']::after {
+    content: ''; position: absolute; left: 50%; bottom: -1px; transform: translateX(-50%);
+    width: 44px; height: 3px; border-radius: 3px; background: var(--primary);
+  }
+  #posts > :first-child { border-top: 0; }
+
+  .gap-top { margin-top: 14px; }
+
+  .carousel {
+    display: flex; gap: 12px; margin: 16px -20px 0; padding: 0 20px 6px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px;
+    scrollbar-width: thin;
+  }
+
+  .accordion { display: grid; gap: 10px; }
+  .accordion details { border: 1px solid var(--border); border-radius: var(--radius-md); background: #fff; }
+  .accordion details[open] { border-color: #b9cde0; }
+  .accordion summary {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 16px; cursor: pointer; list-style: none; font-weight: 700; font-size: 15px;
+  }
+  .accordion summary::-webkit-details-marker { display: none; }
+  .accordion summary :global(svg) { flex: none; transition: transform .2s ease; color: var(--muted); }
+  .accordion details[open] summary :global(svg) { transform: rotate(180deg); }
+  .accordion p { padding: 0 16px 16px; margin-top: -4px; font-size: 14px; line-height: 1.6; color: var(--text-2); }
+
+  .article-list { list-style: none; padding: 0; margin: 0; }
+  .article-list li + li { border-top: 1px solid var(--border); }
+  .article-list a { display: block; padding: 14px 0; }
+  .article-list h3 { font-size: 16px; line-height: 1.4; }
+  .article-list a:hover h3 { color: var(--primary); }
+  .article-list p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+  .xp { list-style: none; padding: 0; margin: 0; display: grid; gap: 22px; }
+  .xp__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .xp__top h3 { font-size: 15px; font-weight: 700; }
+  .xp__top span { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .xp__role { font-size: 13px; color: var(--muted); margin: 2px 0 8px; }
+  .xp__points { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; color: var(--text-2); }
+  .xp__points li + li { margin-top: 4px; }
+
+  @media (max-width: 380px) {
+    .avatar-ring img { width: 88px; height: 88px; }
+    .avatar-row { margin-top: -48px; padding-left: 4px; }
+    .btn { padding: 10px 14px; }
+  }
+</style>

@@ -1,0 +1,75 @@
+---
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import profil from '../../data/profil.json';
+import { getArtikel, menitBaca, tanggal, type Artikel } from '../../lib/artikel';
+
+export async function getStaticPaths() {
+  const semua = await getArtikel();
+  return semua.map((artikel) => ({ params: { slug: artikel.id }, props: { artikel } }));
+}
+
+const { artikel } = Astro.props as { artikel: Artikel };
+const { Content } = await render(artikel);
+const d = artikel.data;
+const url = new URL(Astro.url.pathname, Astro.site).toString();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: d.title,
+  description: d.description,
+  datePublished: d.date.toISOString(),
+  inLanguage: 'id-ID',
+  mainEntityOfPage: url,
+  ...(d.cover && { image: new URL(d.cover, Astro.site).toString() }),
+  author: { '@type': 'Person', name: profil.nama, url: 'https://asazukhal.me/' },
+  keywords: d.tags.join(', '),
+};
+---
+<Layout
+  title={d.title}
+  description={d.description || undefined}
+  active="artikel"
+  type="article"
+  image={d.cover}
+  jsonLd={jsonLd}
+  noindex={d.draft}
+>
+  <article class="artikel">
+    <a href="/artikel/" class="back"><Icon name="arrow-left" size={16} /> Semua artikel</a>
+    {d.draft && <p class="draft">DRAFT · halaman ini gak tayang di situs live</p>}
+    <h1>{d.title}</h1>
+    <p class="meta">
+      <time datetime={d.date.toISOString()}>{tanggal(d.date)}</time> · {menitBaca(artikel)} menit baca
+    </p>
+    {d.tags.length > 0 && <div class="chips">{d.tags.map((t) => <span class="chip">{t}</span>)}</div>}
+    {d.cover && <img class="cover" src={d.cover} alt="" width="1200" height="630" />}
+    <div class="prose">
+      <Content />
+    </div>
+    <aside class="cta">
+      <p class="cta__title">{profil.cta.judul}</p>
+      <p>{profil.cta.teks}</p>
+      <a class="btn btn--primary" href={profil.kontakUrl}>{profil.cta.tombol}</a>
+    </aside>
+  </article>
+</Layout>
+
+<style>
+  .artikel { padding: 24px 20px 8px; display: grid; gap: 14px; }
+  .back { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); justify-self: start; }
+  .back:hover { color: var(--text); }
+  h1 { font-size: 30px; line-height: 1.2; letter-spacing: -0.03em; font-weight: 800; }
+  .meta { font-size: 14px; color: var(--muted); }
+  .draft { font-size: 13px; font-weight: 600; color: #92400e; background: #fef3c7; padding: 8px 12px; border-radius: 10px; }
+  .cover { border-radius: var(--radius-md); width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; }
+  .prose { margin-top: 8px; }
+  .cta {
+    margin-top: 24px; padding: 20px; border-radius: var(--radius-lg);
+    background: var(--chip); display: grid; gap: 10px; justify-items: start;
+  }
+  .cta__title { font-weight: 700; font-size: 18px; }
+  .cta p:not(.cta__title) { color: var(--text-2); font-size: 15px; }
+</style>

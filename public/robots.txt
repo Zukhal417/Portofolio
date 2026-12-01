@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://asazukhal.me/sitemap-index.xml

@@ -1,0 +1,160 @@
+# Konfigurasi Pages CMS (https://pagescms.org)
+# Login di app.pagescms.org pakai akun GitHub, pilih repo ini, lalu tulis artikel dari browser.
+
+media:
+  input: public/images
+  output: /images
+
+content:
+  # ---------- Artikel ----------
+  - name: artikel
+    label: Artikel
+    type: collection
+    path: src/content/artikel
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Judul
+        type: string
+        required: true
+      - name: description
+        label: Deskripsi singkat (muncul di Google & daftar artikel)
+        type: text
+      - name: date
+        label: Tanggal terbit
+        type: date
+        required: true
+      - name: tags
+        label: Kategori / tag
+        type: string
+        list: true
+      - name: cover
+        label: Gambar sampul (opsional)
+        type: image
+      - name: draft
+        label: Simpan sebagai draft (belum tayang)
+        type: boolean
+        default: false
+      - name: body
+        label: Isi artikel
+        type: rich-text
+
+  # ---------- Profil ----------
+  - name: profil
+    label: Profil
+    type: file
+    path: src/data/profil.json
+    format: json
+    fields:
+      - { name: nama, label: Nama, type: string }
+      - { name: handle, label: Username (tanpa @), type: string }
+      - { name: peran, label: Peran singkat, type: string }
+      - { name: bio, label: Bio, type: text }
+      - { name: status, label: Status ketersediaan, type: string }
+      - { name: instagram, label: Username Instagram, type: string }
+      - { name: linkedin, label: Username LinkedIn, type: string }
+      - { name: email, label: Email, type: string }
+      - { name: kontakUrl, label: Link tombol Konsultasi (mailto/WhatsApp), type: string }
+      - { name: kontakLabel, label: Teks tombol Konsultasi, type: string }
+      - { name: cvUrl, label: Link tombol CV, type: string }
+      - { name: cvLabel, label: Teks tombol CV, type: string }
+      - name: statistik
+        label: Angka di bawah bio
+        type: object
+        list: true
+        fields:
+          - { name: angka, label: Angka, type: string }
+          - { name: label, label: Keterangan, type: string }
+      - { name: keahlian, label: Keahlian, type: string, list: true }
+      - name: cta
+        label: Kartu ajakan (sidebar & akhir artikel)
+        type: object
+        fields:
+          - { name: judul, label: Judul, type: string }
+          - { name: teks, label: Teks, type: text }
+          - { name: tombol, label: Teks tombol, type: string }
+
+  # ---------- Isi beranda ----------
+  - name: beranda
+    label: Beranda
+    type: file
+    path: src/data/beranda.json
+    format: json
+    fields:
+      - name: disematkan
+        label: Postingan disematkan
+        type: object
+        fields:
+          - { name: judul, label: Judul, type: string }
+          - { name: isi, label: Isi, type: text }
+      - name: layanan
+        label: Postingan layanan
+        type: object
+        fields:
+          - { name: judul, label: Judul, type: string }
+          - { name: isi, label: Isi, type: text }
+          - { name: tag, label: Tag, type: string, list: true }
+      - name: projek
+        label: Pengantar projek
+        type: object
+        fields:
+          - { name: judul, label: Judul, type: string }
+          - { name: isi, label: Isi, type: text }
+      - name: pendekatan
+        label: Pendekatan & Solusi
+        type: object
+        list: true
+        fields:
+          - { name: judul, label: Judul, type: string }
+          - { name: isi, label: Isi, type: text }
+      - { name: tentang, label: Tentang Saya (per paragraf), type: text, list: true }
+
+  # ---------- Projek ----------
+  - name: projek
+    label: Projek
+    type: file
+    path: src/data/projek.json
+    format: json
+    fields:
+      - name: projek
+        label: Daftar projek
+        type: object
+        list: true
+        fields:
+          - { name: judul, label: Nama projek, type: string }
+          - { name: deskripsi, label: Deskripsi, type: text }
+          - { name: url, label: Link (kosongkan kalau belum publik), type: string }
+          - { name: gambar, label: Screenshot, type: image }
+
+  # ---------- Pengalaman ----------
+  - name: pengalaman
+    label: Pengalaman & Pendidikan
+    type: file
+    path: src/data/pengalaman.json
+    format: json
+    fields:
+      - name: pengalaman
+        label: Pengalaman kerja (urut dari terbaru)
+        type: object
+        list: true
+        fields:
+          - { name: perusahaan, label: Perusahaan, type: string }
+          - { name: periode, label: Periode, type: string }
+          - { name: peran, label: Posisi, type: string }
+          - { name: poin, label: Poin pencapaian, type: text, list: true }
+      - name: pendidikan
+        label: Pendidikan
+        type: object
+        list: true
+        fields:
+          - { name: gelar, label: Gelar, type: string }
+          - { name: jurusan, label: Jurusan, type: string }
+          - { name: periode, label: Periode, type: string }
+          - { name: kampus, label: Kampus & IPK, type: string }

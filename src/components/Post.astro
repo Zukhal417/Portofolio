@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import profil from '../data/profil.json';
+import foto from '../assets/profile.png';
+
+interface Props {
+  /** tab tempat postingan ini muncul (selain "All") */
+  tab: 'work' | 'articles' | 'about' | 'pinned';
+  label: string;
+  id?: string;
+  title?: string;
+  /** level judul, default h2 */
+  as?: 'h1' | 'h2';
+}
+const { tab, label, id, title, as: Heading = 'h2' } = Astro.props;
+---
+<article class="post" data-tab={tab} id={id}>
+  <header class="post__head">
+    <Image src={foto} alt="" width={40} height={40} densities={[1, 2]} class="post__avatar" />
+    <div>
+      <p class="post__name">{profil.nama}</p>
+      <p class="post__meta">
+        @{profil.handle} ·
+        {tab === 'pinned' && <Icon name="pin" size={14} />}
+        {label}
+      </p>
+    </div>
+  </header>
+  {title && <Heading class="post__title">{title}</Heading>}
+  <slot />
+</article>
+
+<style>
+  .post { padding: 24px 20px; border-top: 1px solid var(--border); scroll-margin-top: 72px; }
+  .post__head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .post__avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: var(--page); }
+  .post__name { font-weight: 700; font-size: 15px; line-height: 1.3; }
+  .post__meta { display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--muted); }
+  .post__title { font-size: 20px; line-height: 1.28; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .post :global(.post__body) { font-size: 15px; line-height: 1.6; color: var(--text-2); }
+  .post :global(.post__body + .post__body) { margin-top: 12px; }
+</style>

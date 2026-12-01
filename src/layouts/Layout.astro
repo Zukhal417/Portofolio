@@ -1,0 +1,255 @@
+---
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import Icon from '../components/Icon.astro';
+import profil from '../data/profil.json';
+import foto from '../assets/profile.png';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** halaman aktif di navigasi */
+  active?: 'beranda' | 'artikel';
+  type?: 'website' | 'article';
+  image?: string;
+  jsonLd?: Record<string, unknown>;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = profil.bio,
+  active = 'beranda',
+  type = 'website',
+  image,
+  jsonLd,
+  noindex = false,
+} = Astro.props;
+
+const fullTitle = title ? `${title} · ${profil.nama}` : `${profil.nama} · ${profil.peran}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = await getImage({ src: foto, width: 600, height: 600, format: 'jpg' });
+const ogImage = new URL(image ?? og.src, Astro.site);
+
+const nav = [
+  { key: 'beranda', label: 'Beranda', href: '/', icon: 'home' },
+  { key: 'cari', label: 'Cari', href: '/artikel/#cari', icon: 'search' },
+  { key: 'work', label: 'Projek', href: '/#work', icon: 'briefcase' },
+  { key: 'artikel', label: 'Artikel', href: '/artikel/', icon: 'article' },
+  { key: 'about', label: 'Tentang', href: '/#about', icon: 'user' },
+  { key: 'kontak', label: 'Konsultasi', href: profil.kontakUrl, icon: 'message' },
+] as const;
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`Artikel ${profil.nama}`} href="/rss.xml" />
+    <meta name="theme-color" content="#004b85" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={profil.nama} />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="sr-only" href="#konten">Langsung ke konten</a>
+
+    <!-- Bar atas (HP & tablet) -->
+    <header class="topbar">
+      <details class="menu">
+        <summary aria-label="Buka menu"><Icon name="menu" size={24} /></summary>
+        <nav class="menu__panel" aria-label="Menu utama">
+          {nav.map((n) => (
+            <a href={n.href}><Icon name={n.icon} />{n.label}</a>
+          ))}
+        </nav>
+      </details>
+      <a href="/" class="logo">asazukhal<span>.</span></a>
+      <a href="/artikel/#cari" aria-label="Cari artikel"><Icon name="search" size={22} /></a>
+    </header>
+
+    <div class="shell">
+      <!-- Rel navigasi (desktop) -->
+      <nav class="rail" aria-label="Navigasi">
+        <a href="/" class="rail__logo" aria-label="Beranda">a.</a>
+        {nav.map((n) => (
+          <a
+            href={n.href}
+            class:list={['rail__item', { 'is-active': n.key === active }]}
+            aria-label={n.label}
+            aria-current={n.key === active ? 'page' : undefined}
+          >
+            <Icon name={n.icon} size={22} />
+            <span class="rail__tip">{n.label}</span>
+          </a>
+        ))}
+      </nav>
+
+      <main id="konten" class="feed">
+        <div class="feed__head">
+          <div>
+            <p class="feed__name">{profil.nama}</p>
+            <p class="feed__role">{profil.peran}</p>
+          </div>
+          <a href="/" class="logo">asazukhal<span>.</span></a>
+        </div>
+        <slot />
+        <footer class="feed__foot">
+          <p>
+            <a href={profil.kontakUrl}>Konsultasi</a> ·
+            <a href={`https://instagram.com/${profil.instagram}`} rel="me noopener" target="_blank">Instagram</a> ·
+            <a href={`https://www.linkedin.com/in/${profil.linkedin}/`} rel="me noopener" target="_blank">LinkedIn</a>
+          </p>
+          <p>© {new Date().getFullYear()} {profil.nama} · asazukhal.me</p>
+        </footer>
+      </main>
+
+      <!-- Sidebar (desktop) -->
+      <aside class="side" aria-label="Info tambahan">
+        <form class="search" action="/artikel/" method="get" role="search">
+          <Icon name="search" />
+          <label class="sr-only" for="cari-side">Cari artikel atau projek</label>
+          <input id="cari-side" name="q" type="search" placeholder="Cari artikel atau projek" />
+        </form>
+
+        <section class="card">
+          <h2 class="card__title">{profil.cta.judul}</h2>
+          <p class="card__text">{profil.cta.teks}</p>
+          <a class="btn btn--primary btn--block" href={profil.kontakUrl}>{profil.cta.tombol}</a>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title card__title--sm">Keahlian</h2>
+          <div class="chips">{profil.keahlian.map((k) => <span class="chip">{k}</span>)}</div>
+        </section>
+
+        <p class="side__links">
+          <a href="/#about">Tentang</a> · <a href="/#work">Projek</a> · <a href="/artikel/">Artikel</a> ·
+          <a href={profil.kontakUrl}>Kontak</a>
+          <br />© {new Date().getFullYear()} {profil.nama}
+        </p>
+      </aside>
+    </div>
+
+    <style>
+      /* ---------- HP (default) ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 20;
+        display: flex; align-items: center; justify-content: space-between;
+        height: 56px; padding: 0 16px;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+        color: var(--primary);
+      }
+      .logo { font-weight: 800; font-size: 18px; letter-spacing: -0.03em; color: var(--text); }
+      .logo span { color: var(--accent); }
+
+      .menu { position: relative; }
+      .menu summary { list-style: none; cursor: pointer; display: flex; padding: 4px; }
+      .menu summary::-webkit-details-marker { display: none; }
+      .menu__panel {
+        position: absolute; top: 44px; left: -8px; width: 220px; padding: 8px;
+        background: #fff; border: 1px solid var(--border); border-radius: var(--radius-md);
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+        display: grid; gap: 2px;
+      }
+      .menu__panel a {
+        display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+        border-radius: 10px; color: var(--text); font-size: 15px; font-weight: 500;
+      }
+      .menu__panel a:hover { background: var(--page); }
+
+      .shell { max-width: var(--feed); margin: 0 auto; }
+      .rail, .side, .feed__head { display: none; }
+
+      .feed { background: var(--surface); min-height: 100vh; }
+      .feed__foot {
+        padding: 32px 20px 48px; text-align: center;
+        font-size: 13px; color: var(--muted); line-height: 1.8;
+      }
+      .feed__foot a:hover { color: var(--text); }
+
+      /* ---------- Desktop ---------- */
+      @media (min-width: 1100px) {
+        body { background: var(--page); }
+        .topbar { display: none; }
+        .shell {
+          max-width: none;
+          display: grid;
+          grid-template-columns: var(--rail) var(--feed) var(--side);
+          justify-content: center;
+          gap: 28px;
+        }
+
+        .rail {
+          display: flex; flex-direction: column; align-items: center; gap: 8px;
+          position: sticky; top: 0; height: 100vh; padding: 24px 0;
+        }
+        .rail__logo {
+          width: 48px; height: 48px; border-radius: var(--radius-sm);
+          display: grid; place-items: center; margin-bottom: 28px;
+          background: var(--primary); color: #fff; font-weight: 800; font-size: 18px;
+        }
+        .rail__item {
+          position: relative; width: 52px; height: 52px; border-radius: 14px;
+          display: grid; place-items: center; color: var(--muted);
+          transition: background-color .15s ease, color .15s ease;
+        }
+        .rail__item:hover { background: #fff; color: var(--text); }
+        .rail__item.is-active { background: #fff; color: var(--text); border: 1px solid var(--border); }
+        .rail__tip {
+          position: absolute; left: 60px; top: 50%; transform: translateY(-50%);
+          padding: 6px 10px; border-radius: 8px; background: var(--text); color: #fff;
+          font-size: 13px; font-weight: 500; white-space: nowrap;
+          opacity: 0; pointer-events: none; transition: opacity .15s ease;
+        }
+        .rail__item:hover .rail__tip, .rail__item:focus-visible .rail__tip { opacity: 1; }
+
+        .feed { border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
+        .feed__head {
+          display: flex; align-items: center; justify-content: space-between;
+          position: sticky; top: 0; z-index: 10; padding: 14px 20px;
+          background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px);
+        }
+        .feed__name { font-weight: 700; font-size: 16px; }
+        .feed__role { font-size: 13px; color: var(--muted); }
+
+        .side {
+          display: flex; flex-direction: column; gap: 16px;
+          position: sticky; top: 0; align-self: start; padding: 20px 0 40px;
+        }
+      }
+
+      .search {
+        display: flex; align-items: center; gap: 10px;
+        padding: 12px 16px; border-radius: 999px;
+        background: #fff; border: 1px solid var(--border); color: var(--muted);
+      }
+      .search:focus-within { border-color: var(--accent); }
+      .search input { border: 0; outline: 0; flex: 1; font: inherit; font-size: 14px; color: var(--text); background: none; }
+
+      .card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; }
+      .card__title { font-size: 20px; line-height: 1.28; letter-spacing: -0.01em; margin-bottom: 10px; }
+      .card__title--sm { font-size: 17px; margin-bottom: 14px; }
+      .card__text { font-size: 15px; color: var(--text-2); margin-bottom: 18px; }
+      .side__links { font-size: 13px; color: var(--muted); line-height: 1.8; }
+      .side__links a:hover { color: var(--text); }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "nama": "Asa Zukhal",
+  "handle": "asazukhal",
+  "peran": "UI · SEO · Frontend",
+  "bio": "UI, SEO, dan frontend. Aku suka bikin website yang enak dilihat, lancar dipakai, dan beneran muncul di Google.",
+  "status": "Terbuka untuk kolaborasi",
+  "instagram": "asazukhal",
+  "linkedin": "asa-zukhal",
+  "email": "hello@asazukhal.me",
+  "kontakUrl": "mailto:hello@asazukhal.me",
+  "kontakLabel": "Konsultasi",
+  "cvUrl": "https://www.linkedin.com/in/asa-zukhal/",
+  "cvLabel": "Lihat CV",
+  "statistik": [
+    { "angka": "400%+", "label": "trafik organik" },
+    { "angka": "229", "label": "referring domains" },
+    { "angka": "50+", "label": "leads/bulan" }
+  ],
+  "keahlian": ["UI/UX Design", "Figma", "SEO", "Technical SEO", "React", "Tailwind", "WordPress", "GA4 & GSC"],
+  "cta": {
+    "judul": "Butuh website yang muncul di Google?",
+    "teks": "Ceritain kebutuhan bisnismu. Konsultasi awal gratis, tanpa komitmen.",
+    "tombol": "Konsultasi Sekarang"
+  }
+}
