@@ -102,6 +102,42 @@ content:
       - { name: draft, label: Simpan sebagai draft (belum tayang), type: boolean, default: false }
       - { name: body, label: Cerita projek / studi kasus (opsional), type: rich-text }
 
+  # ---------- Projek (English) ----------
+  # Terjemahan Inggris. Nama file harus SAMA dengan projek versi Indonesia
+  # (mis. shadowing-app.md). Gambar, tanggal, dan tag diambil dari versi Indonesia.
+  - name: projek-en
+    label: Projek (English)
+    type: collection
+    path: src/content/projek-en
+    filename: "{fields.slug}.md"
+    view:
+      fields: [title, role]
+    fields:
+      - { name: slug, label: "Nama file (samain dengan projek Indonesia, mis. shadowing-app)", type: string, required: true }
+      - { name: title, label: Title (kosongkan kalau sama), type: string }
+      - { name: description, label: Short description, type: text }
+      - { name: role, label: Role, type: string }
+      - { name: body, label: Project story, type: rich-text }
+
+  # ---------- Profil (English) ----------
+  - name: profil-en
+    label: Profil (English)
+    type: file
+    path: src/data/profil.en.json
+    format: json
+    fields:
+      - { name: bio, label: Bio, type: text }
+      - { name: tentang, label: About me (one paragraph per item), type: text, list: true }
+      - { name: kontakLabel, label: Contact button text, type: string }
+      - { name: cvLabel, label: CV button text, type: string }
+      - name: cta
+        label: Call-to-action card
+        type: object
+        fields:
+          - { name: judul, label: Title, type: string }
+          - { name: teks, label: Text, type: text }
+          - { name: tombol, label: Button text, type: string }
+
   # ---------- Pengalaman ----------
   - name: pengalaman
     label: Pengalaman & Pendidikan

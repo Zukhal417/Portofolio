@@ -4,24 +4,26 @@ import Post from './Post.astro';
 import ProjectCover from './ProjectCover.astro';
 import Icon from './Icon.astro';
 import type { Projek } from '../lib/projek';
+import { t, localePath, type Lang } from '../i18n/ui';
 
 interface Props {
   projek: Projek;
   id?: string;
   eager?: boolean;
+  lang?: Lang;
 }
-const { projek, id, eager = false } = Astro.props;
+const { projek, id, eager = false, lang = 'id' } = Astro.props;
 const { title, description, role, tags, date } = projek.data;
-const href = `/project/${projek.id}/`;
+const href = localePath(lang, `/project/${projek.id}/`);
 ---
 <Post tab="work" label={`Work · ${date.getFullYear()}`} id={id} title={title} href={href}>
   {role && <p class="pp__role">{role}</p>}
   {description && <p class="post__body">{description}</p>}
   <a class="pp__media" href={href} tabindex="-1" aria-hidden="true">
-    <ProjectCover projek={projek} eager={eager} />
+    <ProjectCover projek={projek} eager={eager} lang={lang} />
   </a>
   {tags.length > 0 && <div class="chips pp__tags">{tags.map((t) => <span class="chip">{t}</span>)}</div>}
-  <a class="link-arrow pp__more" href={href}>Lihat projek <Icon name="arrow-right" size={16} /><span class="sr-only"> {title}</span></a>
+  <a class="link-arrow pp__more" href={href}>{t(lang, 'project.view')} <Icon name="arrow-right" size={16} /><span class="sr-only"> {title}</span></a>
 </Post>
 
 <style>

@@ -4,7 +4,8 @@ import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import Icon from '../components/Icon.astro';
 import LangSwitch from '../components/LangSwitch.astro';
-import profil from '../data/profil.json';
+import { getProfil } from '../lib/profil';
+import { t, localePath, basePath, htmlLang, ogLocale, type Lang } from '../i18n/ui';
 import foto from '../assets/profile.png';
 
 interface Props {
@@ -16,37 +17,53 @@ interface Props {
   image?: string;
   jsonLd?: Record<string, unknown>;
   noindex?: boolean;
+  lang?: Lang;
+  /**
+   * Path halaman ini di tiap bahasa, mis. { id: '/project/x/', en: '/en/project/x/' }.
+   * Cuma bahasa yang ada di sini yang dapat tag hreflang. Kosong = halaman satu bahasa.
+   */
+  alternates?: Partial<Record<Lang, string>>;
 }
 
 const {
   title,
-  description = profil.bio,
   active = 'beranda',
   type = 'website',
   image,
   jsonLd,
   noindex = false,
+  lang = 'id',
+  alternates = {},
 } = Astro.props;
-
-// Tombol ID | EN baru ditampilkan setelah halaman versi Inggris (/en/) siap.
-const VERSI_EN = false;
+const profil = getProfil(lang);
+const description = Astro.props.description ?? profil.bio;
 
 const fullTitle = title ? `${title} · ${profil.nama}` : `${profil.nama} · ${profil.peran}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = await getImage({ src: foto, width: 600, height: 600, format: 'jpg' });
 const ogImage = new URL(image ?? og.src, Astro.site);
 
+// hreflang hanya kalau halaman ini memang ada di dua bahasa.
+const hreflang = alternates.id && alternates.en ? alternates : null;
+// Tombol bahasa: ke pasangan halaman ini kalau ada, kalau gak ke beranda bahasa itu.
+const base = basePath(Astro.url.pathname);
+const switchHref = {
+  id: alternates.id ?? (lang === 'id' ? base : '/'),
+  en: alternates.en ?? (lang === 'en' ? Astro.url.pathname : '/en/'),
+};
+
+const L = (path: string) => localePath(lang, path);
 const nav = [
-  { key: 'beranda', label: 'Beranda', href: '/', icon: 'home' },
-  { key: 'cari', label: 'Cari', href: '/article/#cari', icon: 'search' },
-  { key: 'projek', label: 'Projek', href: '/project/', icon: 'briefcase' },
-  { key: 'artikel', label: 'Artikel', href: '/article/', icon: 'article' },
-  { key: 'about', label: 'Tentang', href: '/#about', icon: 'user' },
-  { key: 'kontak', label: 'Konsultasi', href: profil.kontakUrl, icon: 'message' },
+  { key: 'beranda', label: t(lang, 'nav.home'), href: L('/'), icon: 'home' },
+  { key: 'cari', label: t(lang, 'nav.search'), href: '/article/#cari', icon: 'search' },
+  { key: 'projek', label: t(lang, 'nav.project'), href: L('/project/'), icon: 'briefcase' },
+  { key: 'artikel', label: t(lang, 'nav.article'), href: '/article/', icon: 'article' },
+  { key: 'about', label: t(lang, 'nav.about'), href: L('/') + '#about', icon: 'user' },
+  { key: 'kontak', label: t(lang, 'nav.contact'), href: profil.kontakUrl, icon: 'message' },
 ] as const;
 ---
 <!doctype html>
-<html lang="id">
+<html lang={htmlLang[lang]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -54,6 +71,13 @@ const nav = [
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
+    {hreflang && (
+      <>
+        <link rel="alternate" hreflang="id" href={new URL(hreflang.id!, Astro.site)} />
+        <link rel="alternate" hreflang="en" href={new URL(hreflang.en!, Astro.site)} />
+        <link rel="alternate" hreflang="x-default" href={new URL(hreflang.id!, Astro.site)} />
+      </>
+    )}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title={`Artikel ${profil.nama}`} href="/rss.xml" />
@@ -61,7 +85,7 @@ const nav = [
 
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={profil.nama} />
-    <meta property="og:locale" content="id_ID" />
+    <meta property="og:locale" content={ogLocale[lang]} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -71,29 +95,29 @@ const nav = [
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
-    <a class="sr-only" href="#konten">Langsung ke konten</a>
+    <a class="sr-only" href="#konten">{t(lang, 'skip')}</a>
 
     <!-- Bar atas (HP & tablet) -->
     <header class="topbar">
       <details class="menu">
-        <summary aria-label="Buka menu"><Icon name="menu" size={24} /></summary>
+        <summary aria-label={t(lang, 'nav.menu')}><Icon name="menu" size={24} /></summary>
         <nav class="menu__panel" aria-label="Menu utama">
           {nav.map((n) => (
             <a href={n.href}><Icon name={n.icon} />{n.label}</a>
           ))}
         </nav>
       </details>
-      <a href="/" class="logo">asazukhal<span>.</span></a>
+      <a href={L('/')} class="logo">asazukhal<span>.</span></a>
       <div class="topbar__right">
-        {VERSI_EN && <LangSwitch size="sm" />}
-        <a href="/article/#cari" aria-label="Cari artikel"><Icon name="search" size={22} /></a>
+        <LangSwitch size="sm" current={lang} idHref={switchHref.id} enHref={switchHref.en} />
+        <a href="/article/#cari" aria-label={t(lang, 'nav.search')}><Icon name="search" size={22} /></a>
       </div>
     </header>
 
     <div class="shell">
       <!-- Rel navigasi (desktop) -->
       <nav class="rail" aria-label="Navigasi">
-        <a href="/" class="rail__logo" aria-label="Beranda">a.</a>
+        <a href={L('/')} class="rail__logo" aria-label={t(lang, 'nav.home')}>a.</a>
         {nav.map((n) => (
           <a
             href={n.href}
@@ -111,7 +135,7 @@ const nav = [
         <slot />
         <footer class="feed__foot">
           <p>
-            <a href={profil.kontakUrl}>Konsultasi</a> ·
+            <a href={profil.kontakUrl}>{profil.kontakLabel}</a> ·
             <a href={`https://instagram.com/${profil.instagram}`} rel="me noopener" target="_blank">Instagram</a> ·
             <a href={`https://www.linkedin.com/in/${profil.linkedin}/`} rel="me noopener" target="_blank">LinkedIn</a>
           </p>
@@ -124,10 +148,10 @@ const nav = [
         <div class="side__top">
         <form class="search" action="/article/" method="get" role="search">
           <Icon name="search" />
-          <label class="sr-only" for="cari-side">Cari artikel atau projek</label>
-          <input id="cari-side" name="q" type="search" placeholder="Cari artikel atau projek" />
+          <label class="sr-only" for="cari-side">{t(lang, 'search.placeholder')}</label>
+          <input id="cari-side" name="q" type="search" placeholder={t(lang, 'search.placeholder')} />
         </form>
-        {VERSI_EN && <LangSwitch />}
+        <LangSwitch current={lang} idHref={switchHref.id} enHref={switchHref.en} />
         </div>
 
         <section class="card">
@@ -137,13 +161,13 @@ const nav = [
         </section>
 
         <section class="card">
-          <h2 class="card__title card__title--sm">Keahlian</h2>
+          <h2 class="card__title card__title--sm">{t(lang, 'skills')}</h2>
           <div class="chips">{profil.keahlian.map((k) => <span class="chip">{k}</span>)}</div>
         </section>
 
         <p class="side__links">
-          <a href="/#about">Tentang</a> · <a href="/project/">Projek</a> · <a href="/article/">Artikel</a> ·
-          <a href={profil.kontakUrl}>Kontak</a>
+          <a href={L('/') + '#about'}>{t(lang, 'nav.about')}</a> · <a href={L('/project/')}>{t(lang, 'nav.project')}</a> ·
+          <a href="/article/">{t(lang, 'nav.article')}</a> · <a href={profil.kontakUrl}>{t(lang, 'footer.contact')}</a>
           <br />© {new Date().getFullYear()} {profil.nama}
         </p>
       </aside>

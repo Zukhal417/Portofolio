@@ -1,0 +1,14 @@
+{
+  "bio": "UI, SEO, and frontend. I like building websites that look good, work smoothly, and actually show up on Google.",
+  "tentang": [
+    "I do UI, SEO, and frontend. I started out designing interfaces, moved into SEO, and now write the code too.",
+    "These days I handle SEO and WordPress for two English course brands, and work as a product manager and frontend developer on a set of English learning apps."
+  ],
+  "kontakLabel": "Contact",
+  "cvLabel": "View CV",
+  "cta": {
+    "judul": "Need a website that shows up on Google?",
+    "teks": "Tell me about your business. The first consultation is free, no strings attached.",
+    "tombol": "Get in touch"
+  }
+}

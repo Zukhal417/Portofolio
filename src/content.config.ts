@@ -40,4 +40,15 @@ const projek = defineCollection({
   }),
 });
 
-export const collections = { artikel, projek };
+// Terjemahan Inggris projek: nama file HARUS sama dengan file di src/content/projek/.
+// Cuma isi teks yang beda bahasa; tanggal, gambar, tag, dll tetap dari versi Indonesia.
+const projekEn = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/projek-en' }),
+  schema: z.object({
+    title: z.string().optional(),
+    description: z.string().optional(),
+    role: z.string().optional(),
+  }),
+});
+
+export const collections = { artikel, projek, projekEn };

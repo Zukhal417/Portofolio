@@ -1,24 +1,26 @@
 ---
 import ProjectCover from './ProjectCover.astro';
 import { bulanTahun, type Projek } from '../lib/projek';
+import { localePath, type Lang } from '../i18n/ui';
 
 interface Props {
   projek: Projek;
   /** gambar dimuat lebih dulu (kartu paling atas) */
   eager?: boolean;
+  lang?: Lang;
 }
-const { projek, eager = false } = Astro.props;
+const { projek, eager = false, lang = 'id' } = Astro.props;
 const { title, description, role, date } = projek.data;
 ---
-<a class="pc" href={`/project/${projek.id}/`}>
+<a class="pc" href={localePath(lang, `/project/${projek.id}/`)}>
   <div class="pc__media">
-    <ProjectCover projek={projek} eager={eager} />
+    <ProjectCover projek={projek} eager={eager} lang={lang} />
   </div>
   <div class="pc__info">
     <h3 class="pc__title">{title}</h3>
     <p class="pc__meta">{[role, date.getFullYear()].filter(Boolean).join(' · ')}</p>
   </div>
-  <span class="sr-only">{description} ({bulanTahun(date)})</span>
+  <span class="sr-only">{description} ({bulanTahun(date, lang)})</span>
 </a>
 
 <style>

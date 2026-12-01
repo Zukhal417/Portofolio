@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProjectPost from '../components/ProjectPost.astro';
+import { getProjek } from '../lib/projek';
+import { t, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'id' } = Astro.props;
+const projek = await getProjek(lang);
+const semuaTag = [...new Set(projek.flatMap((p) => p.data.tags))];
+---
+<Layout title={t(lang, 'projects.title')} description={t(lang, 'projects.desc')} active="projek" lang={lang} alternates={{ id: '/project/', en: '/en/project/' }}>
+  <section class="head">
+    <h1>{t(lang, 'projects.title')}</h1>
+    <p>{t(lang, 'projects.intro')}</p>
+    {semuaTag.length > 0 && (
+      <div class="filter" role="group" aria-label={t(lang, 'project.filter')}>
+        <button type="button" data-tag="" aria-pressed="true">{t(lang, 'project.filterAll')}</button>
+        {semuaTag.map((t) => <button type="button" data-tag={t} aria-pressed="false">{t}</button>)}
+      </div>
+    )}
+  </section>
+
+  {projek.length > 0 ? (
+    <div class="gallery" id="gallery">
+      {projek.map((p, i) => (
+        <div data-tags={p.data.tags.join('|')}>
+          <ProjectPost projek={p} eager={i < 2} lang={lang} />
+        </div>
+      ))}
+    </div>
+  ) : (
+    <p class="kosong">{t(lang, 'project.empty')}</p>
+  )}
+</Layout>
+
+<script>
+  const tombol = document.querySelectorAll<HTMLButtonElement>('[data-tag]');
+  const item = document.querySelectorAll<HTMLElement>('#gallery > [data-tags]');
+  tombol.forEach((b) =>
+    b.addEventListener('click', () => {
+      const tag = b.dataset.tag ?? '';
+      tombol.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      item.forEach((el) => {
+        el.hidden = Boolean(tag) && !(el.dataset.tags ?? '').split('|').includes(tag);
+      });
+    }),
+  );
+</script>
+
+<style>
+  .head { padding: 28px 20px 4px; display: grid; gap: 8px; }
+  h1 { font-size: 30px; letter-spacing: -0.03em; font-weight: 800; }
+  .head > p { color: var(--muted); font-size: 15px; }
+  .filter { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 4px; scrollbar-width: none; }
+  .filter button {
+    flex: none; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
+    background: #fff; color: var(--text-2); font-size: 13px; font-weight: 500; cursor: pointer;
+  }
+  .filter button:hover { border-color: #cbd5e1; }
+  .filter button[aria-pressed='true'] { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+  .gallery { margin-top: 16px; }
+  .kosong { padding: 32px 20px; color: var(--muted); text-align: center; }
+</style>

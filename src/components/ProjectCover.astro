@@ -1,11 +1,13 @@
 ---
 import type { Projek } from '../lib/projek';
+import { t, type Lang } from '../i18n/ui';
 
 interface Props {
   projek: Projek;
   eager?: boolean;
+  lang?: Lang;
 }
-const { projek, eager = false } = Astro.props;
+const { projek, eager = false, lang = 'id' } = Astro.props;
 const { title, cover, tags } = projek.data;
 
 // Projek tanpa screenshot dapat sampul tipografi, variasi biru brand (sama kayak banner profil).
@@ -19,10 +21,10 @@ const hash = [...projek.id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7
 const [c1, c2] = palet[hash % palet.length];
 ---
 {cover ? (
-  <img class="cover" src={cover} alt={`Tampilan ${title}`} width="1200" height="900" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  <img class="cover" src={cover} alt={`${t(lang, 'project.screen')} ${title}`} width="1200" height="900" loading={eager ? 'eager' : 'lazy'} decoding="async" />
 ) : (
-  <div class="cover cover--type" style={`--c1:${c1};--c2:${c2}`} role="img" aria-label={`Sampul ${title}`}>
-    <span class="cover__tag">{tags[0] ?? 'Projek'}</span>
+  <div class="cover cover--type" style={`--c1:${c1};--c2:${c2}`} role="img" aria-label={`${t(lang, 'project.cover')} ${title}`}>
+    <span class="cover__tag">{tags[0] ?? 'Project'}</span>
     <span class="cover__title">{title}</span>
   </div>
 )}

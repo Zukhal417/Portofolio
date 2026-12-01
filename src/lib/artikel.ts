@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { dateLocale, type Lang } from '../i18n/ui';
 
 export type Artikel = CollectionEntry<'artikel'>;
 
@@ -14,5 +15,5 @@ export function menitBaca(artikel: Artikel): number {
   return Math.max(1, Math.round(kata / 200));
 }
 
-const fmt = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-export const tanggal = (d: Date) => fmt.format(d);
+export const tanggal = (d: Date, lang: Lang = 'id') =>
+  new Intl.DateTimeFormat(dateLocale[lang], { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
