@@ -4,12 +4,14 @@ import Layout from '../layouts/Layout.astro';
 import Post from '../components/Post.astro';
 import ProjectPost from '../components/ProjectPost.astro';
 import ArtikelPost from '../components/ArtikelPost.astro';
+import Ringkasan from '../components/Ringkasan.astro';
+import ProjectCover from '../components/ProjectCover.astro';
 import Icon from '../components/Icon.astro';
 import { getProfil } from '../lib/profil';
 import { t, localePath, type Lang } from '../i18n/ui';
 import { pengalaman, pendidikan } from '../data/pengalaman.json';
 import foto from '../assets/profile.png';
-import { getArtikel } from '../lib/artikel';
+import { getArtikel, tanggal } from '../lib/artikel';
 import { getProjek, getProjekBeranda } from '../lib/projek';
 
 interface Props {
@@ -19,10 +21,13 @@ const { lang = 'id' } = Astro.props;
 const profil = getProfil(lang);
 const L = (path: string) => localePath(lang, path);
 
-// Halaman awal narik otomatis: 4 projek unggulan + 3 artikel terbaru.
-const projek = await getProjekBeranda(4, lang);
-const totalProjek = (await getProjek(lang)).length;
-const artikel = (await getArtikel()).slice(0, 3);
+// Tab "All" = ringkasan ala LinkedIn; tab lain = isi lengkap.
+const semuaProjek = await getProjek(lang);
+const projekRingkas = await getProjekBeranda(3, lang);
+const semuaArtikel = await getArtikel();
+const artikelRingkas = semuaArtikel.slice(0, 2);
+const pengalamanRingkas = pengalaman.slice(0, 3);
+const jumlah = (n: number, tampil: number) => (n > tampil ? ` (${n})` : '');
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -87,34 +92,97 @@ const tabs = [
     </div>
   </section>
 
-  <div id="posts">
-    {projek.map((p, i) => <ProjectPost projek={p} id={i === 0 ? 'work' : undefined} eager={i === 0} lang={lang} />)}
-    {projek.length > 0 && (
-      <div class="more-row" data-tab="work">
-        <a class="link-arrow" href={L('/project/')}>
-          {t(lang, 'project.all')}{totalProjek > projek.length && ` (${totalProjek})`} <Icon name="arrow-right" size={16} />
-        </a>
-      </div>
+  <div id="posts" data-active="all">
+    <!-- ===== Tab All: ringkasan ===== -->
+    <Ringkasan title={t(lang, 'sec.about')} moreLabel={t(lang, 'showAll.about')} moreHref={L('/') + '#about'} moreTab="about">
+      <p class="rk-about">{profil.tentang[0]}</p>
+    </Ringkasan>
+
+    {projekRingkas.length > 0 && (
+      <Ringkasan
+        title={t(lang, 'sec.projects')}
+        moreLabel={t(lang, 'showAll.projects') + jumlah(semuaProjek.length, projekRingkas.length)}
+        moreHref={L('/project/')}
+        moreTab="work"
+      >
+        {projekRingkas.map((p) => (
+          <a class="rk-item" href={L(`/project/${p.id}/`)}>
+            <div class="rk-item__thumb"><ProjectCover projek={p} lang={lang} /></div>
+            <div class="rk-item__text">
+              <span class="rk-item__title">{p.data.title}</span>
+              <span class="rk-item__meta">{[p.data.role, p.data.date.getFullYear()].filter(Boolean).join(' · ')}</span>
+              <span class="rk-item__desc">{p.data.description}</span>
+            </div>
+          </a>
+        ))}
+      </Ringkasan>
     )}
 
-    {artikel.length > 0 ? (
-      <>
-        {artikel.map((a, i) => <ArtikelPost artikel={a} id={i === 0 ? 'artikel' : undefined} lang={lang} />)}
-        <div class="more-row" data-tab="articles">
-          <a class="link-arrow" href="/article/">{t(lang, 'article.all')} <Icon name="arrow-right" size={16} /></a>
+    {artikelRingkas.length > 0 && (
+      <Ringkasan
+        title={t(lang, 'sec.articles')}
+        moreLabel={t(lang, 'showAll.articles') + jumlah(semuaArtikel.length, artikelRingkas.length)}
+        moreHref="/article/"
+        moreTab="articles"
+      >
+        {artikelRingkas.map((a) => (
+          <a class="rk-item" href={`/article/${a.id}/`}>
+            <div class="rk-item__text">
+              <span class="rk-item__title">{a.data.title}</span>
+              <span class="rk-item__meta">{[tanggal(a.data.date, lang), t(lang, 'article.langNote')].filter(Boolean).join(' · ')}</span>
+              {a.data.description && <span class="rk-item__desc">{a.data.description}</span>}
+            </div>
+          </a>
+        ))}
+      </Ringkasan>
+    )}
+
+    <Ringkasan
+      title={t(lang, 'sec.experience')}
+      moreLabel={pengalaman.length > pengalamanRingkas.length ? t(lang, 'showAll.experience') + jumlah(pengalaman.length, pengalamanRingkas.length) : undefined}
+      moreHref={L('/') + '#about'}
+      moreTab="about"
+    >
+      {pengalamanRingkas.map((x) => (
+        <div class="rk-item">
+          <div class="rk-item__text">
+            <span class="rk-item__title">{x.peran}</span>
+            <span class="rk-item__meta">{x.perusahaan} · {x.periode}</span>
+          </div>
         </div>
-      </>
+      ))}
+    </Ringkasan>
+
+    <Ringkasan title={t(lang, 'sec.education')}>
+      {pendidikan.map((e) => (
+        <div class="rk-item">
+          <div class="rk-item__text">
+            <span class="rk-item__title">{e.gelar}</span>
+            <span class="rk-item__meta">{e.jurusan} · {e.periode}</span>
+            <span class="rk-item__meta">{e.kampus}</span>
+          </div>
+        </div>
+      ))}
+    </Ringkasan>
+
+    <!-- ===== Tab Work: semua projek ===== -->
+    {semuaProjek.map((p, i) => <ProjectPost projek={p} id={i === 0 ? 'work' : undefined} lang={lang} />)}
+
+    <!-- ===== Tab Articles: semua artikel ===== -->
+    {semuaArtikel.length > 0 ? (
+      semuaArtikel.map((a, i) => <ArtikelPost artikel={a} id={i === 0 ? 'artikel' : undefined} lang={lang} />)
     ) : (
       <Post tab="articles" label="Articles" id="artikel" title={t(lang, 'article.title')}>
         <p class="post__body">{t(lang, 'article.empty')}</p>
       </Post>
     )}
 
+    <!-- ===== Tab About: lengkap ===== -->
     <Post tab="about" label="About" id="about" title={t(lang, 'about.title')}>
       {profil.tentang.map((p) => <p class="post__body">{p}</p>)}
     </Post>
 
-    <Post tab="about" label="About" title="Experience">
+    <Post tab="about" label="About" title={t(lang, 'sec.experience')}>
       <ol class="xp">
         {pengalaman.map((x) => (
           <li>
@@ -129,7 +197,7 @@ const tabs = [
       </ol>
     </Post>
 
-    <Post tab="about" label="About" title="Education">
+    <Post tab="about" label="About" title={t(lang, 'sec.education')}>
       <ol class="xp">
         {pendidikan.map((e) => (
           <li>
@@ -147,22 +215,36 @@ const tabs = [
 </Layout>
 
 <script>
-  // Tab All/Articles/Work/About: sembunyikan postingan yang bukan kategorinya.
-  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
-  const posts = document.querySelectorAll<HTMLElement>('#posts > [data-tab]');
+  // Tab All = ringkasan; Articles/Work/About = isi lengkap. Yang tampil diatur lewat data-active + CSS.
+  const wadah = document.querySelector<HTMLElement>('#posts');
+  const tombol = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const tabs = document.querySelector<HTMLElement>('.tabs');
 
-  function pilih(filter: string) {
-    buttons.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.filter === filter)));
-    posts.forEach((p) => {
-      const tampil = filter === 'all' || p.dataset.tab === filter;
-      p.hidden = !tampil;
-    });
+  function pilih(filter: string, gulir = false) {
+    if (!wadah) return;
+    wadah.dataset.active = filter;
+    tombol.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.filter === filter)));
+    if (gulir && tabs) window.scrollTo({ top: tabs.getBoundingClientRect().top + window.scrollY - 8, behavior: 'smooth' });
   }
 
-  buttons.forEach((b) => b.addEventListener('click', () => pilih(b.dataset.filter ?? 'all')));
+  tombol.forEach((b) => b.addEventListener('click', () => pilih(b.dataset.filter ?? 'all')));
 
-  // Link #work / #about / #artikel dari menu: pastikan tab "All" aktif supaya target kelihatan.
-  window.addEventListener('hashchange', () => pilih('all'));
+  // "Lihat semua" di ringkasan: buka tab terkait tanpa pindah halaman.
+  document.querySelectorAll<HTMLAnchorElement>('[data-open-tab]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      pilih(a.dataset.openTab ?? 'all', true);
+    }),
+  );
+
+  // Link langsung ke #about / #work / #artikel: buka tab yang berisi target itu.
+  function dariHash() {
+    const target = location.hash ? document.querySelector<HTMLElement>(location.hash) : null;
+    const tab = target?.closest<HTMLElement>('[data-tab]')?.dataset.tab;
+    if (tab && tab !== 'all') pilih(tab);
+  }
+  window.addEventListener('hashchange', dariHash);
+  dariHash();
 </script>
 
 <style>
@@ -201,10 +283,17 @@ const tabs = [
     width: 44px; height: 3px; border-radius: 3px; background: var(--primary);
   }
   #posts > :first-child { border-top: 0; }
+  /* Cuma tampilkan bagian sesuai tab aktif. */
+  :global(#posts[data-active='all'] > :not([data-tab='all'])),
+  :global(#posts[data-active='work'] > :not([data-tab='work'])),
+  :global(#posts[data-active='articles'] > :not([data-tab='articles'])),
+  :global(#posts[data-active='about'] > :not([data-tab='about'])) { display: none; }
+  /* elemen pertama yang kelihatan di tiap tab gak perlu garis atas */
+  :global(#posts[data-active='work'] > [data-tab='work']:first-of-type) { border-top: 0; }
+  .rk-about { font-size: 15px; line-height: 1.6; color: var(--text-2); padding: 6px 0 16px; }
 
   .gap-top { margin-top: 14px; }
 
-  .more-row { padding: 14px 20px 22px; border-top: 1px solid var(--border); }
 
 
 

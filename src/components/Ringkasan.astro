@@ -1,0 +1,57 @@
+---
+// Satu bagian ringkasan di tab "All" (gaya profil LinkedIn): judul, beberapa item, lalu "Lihat semua".
+import Icon from './Icon.astro';
+
+interface Props {
+  title: string;
+  id?: string;
+  /** teks tombol bawah, mis. "Lihat semua projek (7)" */
+  moreLabel?: string;
+  /** link cadangan kalau JavaScript mati */
+  moreHref?: string;
+  /** tab yang dibuka saat tombol diklik (work | articles | about) */
+  moreTab?: string;
+}
+const { title, id, moreLabel, moreHref, moreTab } = Astro.props;
+---
+<section class="rk" data-tab="all" id={id}>
+  <h2 class="rk__title">{title}</h2>
+  <div class="rk__body"><slot /></div>
+  {moreLabel && moreHref && (
+    <a class="rk__more" href={moreHref} data-open-tab={moreTab}>
+      {moreLabel} <Icon name="arrow-right" size={16} />
+    </a>
+  )}
+</section>
+
+<style>
+  .rk { border-top: 1px solid var(--border); }
+  .rk__title { padding: 22px 20px 6px; font-size: 20px; letter-spacing: -0.02em; }
+  .rk__body { padding: 0 20px 6px; }
+  .rk__more {
+    display: flex; justify-content: center; align-items: center; gap: 6px;
+    padding: 13px 20px; border-top: 1px solid var(--border);
+    font-size: 14px; font-weight: 600; color: var(--text-2);
+    transition: background-color .15s ease, color .15s ease;
+  }
+  .rk__more:hover { background: #f8fafc; color: var(--primary); }
+
+  /* Item ringkasan dipakai bareng di dalam slot */
+  .rk :global(.rk-item) {
+    display: flex; gap: 14px; align-items: flex-start; padding: 14px 0;
+  }
+  .rk :global(.rk-item + .rk-item) { border-top: 1px solid var(--border); }
+  .rk :global(a.rk-item:hover .rk-item__title) { color: var(--primary); }
+  .rk :global(.rk-item__thumb) {
+    flex: none; width: 96px; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden;
+    background: var(--page); border: 1px solid var(--border);
+  }
+  .rk :global(.rk-item__thumb .cover__tag), .rk :global(.rk-item__thumb .cover__title) { display: none; }
+  .rk :global(.rk-item__text) { display: grid; gap: 3px; min-width: 0; }
+  .rk :global(.rk-item__title) { font-size: 15px; font-weight: 700; line-height: 1.35; }
+  .rk :global(.rk-item__meta) { font-size: 13px; color: var(--muted); }
+  .rk :global(.rk-item__desc) {
+    font-size: 14px; line-height: 1.5; color: var(--text-2);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+</style>
