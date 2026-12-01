@@ -57,7 +57,6 @@ content:
       - { name: handle, label: Username (tanpa @), type: string }
       - { name: peran, label: Peran singkat, type: string }
       - { name: bio, label: Bio, type: text }
-      - { name: status, label: Status ketersediaan, type: string }
       - { name: instagram, label: Username Instagram, type: string }
       - { name: linkedin, label: Username LinkedIn, type: string }
       - { name: email, label: Email, type: string }
@@ -65,13 +64,6 @@ content:
       - { name: kontakLabel, label: Teks tombol Konsultasi, type: string }
       - { name: cvUrl, label: Link tombol CV, type: string }
       - { name: cvLabel, label: Teks tombol CV, type: string }
-      - name: statistik
-        label: Angka di bawah bio
-        type: object
-        list: true
-        fields:
-          - { name: angka, label: Angka, type: string }
-          - { name: label, label: Keterangan, type: string }
       - { name: keahlian, label: Keahlian, type: string, list: true }
       - name: cta
         label: Kartu ajakan (sidebar & akhir artikel)

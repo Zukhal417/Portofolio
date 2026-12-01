@@ -64,10 +64,6 @@ const tabs = [
             <Icon name="linkedin" size={18} />{profil.linkedin}<span class="sr-only"> di LinkedIn</span>
           </a>
         </li>
-        <li class="status"><span class="dot" aria-hidden="true"></span>{profil.status}</li>
-      </ul>
-      <ul class="stats">
-        {profil.statistik.map((s) => <li><strong>{s.angka}</strong> {s.label}</li>)}
       </ul>
     </div>
 
@@ -209,10 +205,6 @@ const tabs = [
   .links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; color: var(--text-2); }
   .links a { display: inline-flex; align-items: center; gap: 6px; }
   .links a:hover { color: var(--primary); }
-  .status { display: inline-flex; align-items: center; gap: 8px; width: 100%; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
-  .stats { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; color: var(--muted); }
-  .stats strong { color: var(--text); font-weight: 700; }
 
   .tabs { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--border); }
   .tabs button {
