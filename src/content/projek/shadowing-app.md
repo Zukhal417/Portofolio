@@ -5,12 +5,22 @@ date: 2026-07-02
 role: Product, Frontend & Backend
 tags:
   - React
-  - TypeScript
   - Tailwind
   - Express
   - MySQL
+  - Speech-to-text
 featured: true
 order: 4
+cover: /images/case-study/shadowing-app/01-cover.webp
+caseStudy:
+  - /images/case-study/shadowing-app/01-cover.webp
+  - /images/case-study/shadowing-app/02-overview.webp
+  - /images/case-study/shadowing-app/03-empathize-persona.webp
+  - /images/case-study/shadowing-app/04-define-problem.webp
+  - /images/case-study/shadowing-app/05-ideate-practice-loop.webp
+  - /images/case-study/shadowing-app/06-prototype-before-after.webp
+  - /images/case-study/shadowing-app/07-test-usability.webp
+  - /images/case-study/shadowing-app/08-outcome-thanks.webp
 ---
 
 Awalnya ini aplikasi belajar bahasa Inggris dari video YouTube: tempel link video, lalu belajar pelafalan, kosakata, tata bahasa, dan reading langsung dari transkripnya, lengkap dengan kuis dan catatan progres.

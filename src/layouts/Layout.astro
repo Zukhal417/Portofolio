@@ -23,8 +23,6 @@ interface Props {
    * Cuma bahasa yang ada di sini yang dapat tag hreflang. Kosong = halaman satu bahasa.
    */
   alternates?: Partial<Record<Lang, string>>;
-  /** judul kecil di atas kartu feed (desktop), default username */
-  pageLabel?: string;
 }
 
 const {
@@ -39,7 +37,6 @@ const {
 } = Astro.props;
 const profil = getProfil(lang);
 const description = Astro.props.description ?? profil.bio;
-const pageLabel = Astro.props.pageLabel ?? profil.handle;
 
 const fullTitle = title ? `${title} · ${profil.nama}` : `${profil.nama} · ${profil.peran}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -138,7 +135,6 @@ const nav = [
       </nav>
 
       <div class="feed-col">
-      <p class="feed-col__label">{pageLabel}</p>
       <main id="konten" class="feed">
         <slot />
         <footer class="feed__foot">
@@ -204,7 +200,7 @@ const nav = [
       .menu__panel a:hover { background: var(--page); }
 
       .shell { max-width: var(--feed); margin: 0 auto; }
-      .rail, .side, .feed-col__label { display: none; }
+      .rail, .side { display: none; }
 
       .feed { background: var(--surface); min-height: 100vh; }
       .feed__foot {
@@ -240,8 +236,8 @@ const nav = [
         .rail__item.is-active { background: #fff; color: var(--text); font-weight: 700; }
         .rail__cta { margin-top: 12px; }
 
-        /* Kolom tengah: judul kecil di atas, lalu kartu bersudut bulat (gaya Threads web). */
-        .feed-col__label { display: block; text-align: center; font-weight: 700; font-size: 15px; padding: 22px 0 14px; }
+        /* Kolom tengah: kartu bersudut bulat (gaya Threads web). */
+        .feed-col { padding-top: 24px; }
         .feed {
           margin-bottom: 40px; min-height: calc(100vh - 100px);
           border: 1px solid var(--border); border-radius: 24px; overflow: hidden;

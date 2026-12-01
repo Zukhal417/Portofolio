@@ -30,6 +30,8 @@ const projek = defineCollection({
     cover: z.string().optional(),
     /** gambar tambahan, tampil besar berurutan di halaman projek (ala Behance) */
     gallery: z.array(z.string()).default([]),
+    /** modul studi kasus (gambar panjang 1400px), ditumpuk rapat ala Behance; kalau diisi, menggantikan sampul + galeri di halaman projek */
+    caseStudy: z.array(z.string()).default([]),
     /** link ke situs/aplikasi kalau boleh dibuka publik */
     url: z.string().optional(),
     /** tampilkan di halaman awal */

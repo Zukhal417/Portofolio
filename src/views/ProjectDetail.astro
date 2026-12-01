@@ -4,6 +4,8 @@ import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ProjectCover from '../components/ProjectCover.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { imageSize } from '../lib/imageSize';
 import { getProfil } from '../lib/profil';
 import { bulanTahun, type Projek } from '../lib/projek';
 import { t, localePath, type Lang } from '../i18n/ui';
@@ -20,6 +22,13 @@ const d = projek.data;
 const eksternal = d.url?.startsWith('http');
 const lainnya = semua.filter((p) => p.id !== projek.id).slice(0, 2);
 const L = (path: string) => localePath(lang, path);
+// Versi 2x (folder 2x/ di sebelah gambar) dipakai lightbox biar tajam waktu di-zoom; kalau gak ada, pakai yang biasa.
+const versi2x = (src: string) => {
+  const p = src.replace(/\/([^/]+)$/, '/2x/$1');
+  return imageSize(p) ? p : undefined;
+};
+const studi = d.caseStudy.map((src) => ({ src, size: imageSize(src), full: versi2x(src) }));
+const galeri = d.gallery.map((src) => ({ src, size: imageSize(src) }));
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -54,29 +63,82 @@ const jsonLd = {
       {d.description && <p class="lead">{d.description}</p>}
     </header>
 
-    <div class="cs__grid">
-      <div class="cs__main">
-        <figure class="hero">
-          <ProjectCover projek={projek} eager lang={lang} />
-        </figure>
-
-        {d.gallery.map((g, i) => (
-          <figure class="shot">
-            <img src={g} alt={`${d.title}, ${t(lang, 'project.screen')} ${i + 2}`} loading="lazy" decoding="async" width="1600" height="1000" />
-          </figure>
-        ))}
-
-        <div class="prose cs__story">
-          <Content />
-        </div>
-      </div>
-
-      <aside class="cs__info" aria-label="Info projek">
+    {studi.length > 0 ? (
+      <div class="cs__flow">
+        <div class="prose cs__story"><Content /></div>
+        <div class="cs__info cs__info--top">
         <dl>
           {d.role && (<div><dt>{t(lang, 'project.role')}</dt><dd>{d.role}</dd></div>)}
           <div><dt>{t(lang, 'project.start')}</dt><dd>{bulanTahun(d.date, lang)}</dd></div>
           {d.tags.length > 0 && (
-            <div>
+            <div class="dl__wide">
+              <dt>{t(lang, 'project.tools')}</dt>
+              <dd class="chips">{d.tags.map((t) => <span class="chip">{t}</span>)}</dd>
+            </div>
+          )}
+        </dl>
+        </div>
+
+        <section class="study" aria-labelledby="studi">
+          <div class="study__head">
+            <h2 id="studi">{t(lang, 'project.study')}</h2>
+            <p class="study__hint"><Icon name="zoom-in" size={15} /> {t(lang, 'project.zoomHint')}</p>
+          </div>
+          <div class="study__stack">
+            {studi.map((g, i) => (
+              <a href={g.src} data-zoom data-full={g.full} class="study__item">
+                <img
+                  src={g.src}
+                  alt={`${d.title}, ${t(lang, 'project.study').toLowerCase()} ${i + 1}`}
+                  width={g.size?.width ?? 1400}
+                  height={g.size?.height ?? 900}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  fetchpriority={i === 0 ? 'high' : undefined}
+                  decoding="async"
+                />
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <div class="cs__info">
+        {d.url && (
+          <a class="btn btn--secondary btn--block" href={d.url} target={eksternal ? '_blank' : undefined} rel={eksternal ? 'noopener' : undefined}>
+            {t(lang, 'project.open')} <Icon name="arrow-right" size={16} />
+          </a>
+        )}
+        <div class="cta">
+          <p class="cta__title">{t(lang, 'project.cta')}</p>
+          <a class="btn btn--primary btn--block" href={profil.kontakUrl}>{profil.cta.tombol}</a>
+        </div>
+        </div>
+      </div>
+    ) : (
+      <div class="cs__grid">
+        <div class="cs__main">
+          <figure class="hero">
+            <ProjectCover projek={projek} eager lang={lang} />
+          </figure>
+
+          {galeri.map((g, i) => (
+            <figure class="shot">
+              <a href={g.src} data-zoom>
+                <img src={g.src} alt={`${d.title}, ${t(lang, 'project.screen')} ${i + 2}`} loading="lazy" decoding="async" width={g.size?.width ?? 1600} height={g.size?.height ?? 1000} />
+              </a>
+            </figure>
+          ))}
+
+          <div class="prose cs__story">
+            <Content />
+          </div>
+        </div>
+
+        <aside class="cs__info" aria-label="Info projek">
+        <dl>
+          {d.role && (<div><dt>{t(lang, 'project.role')}</dt><dd>{d.role}</dd></div>)}
+          <div><dt>{t(lang, 'project.start')}</dt><dd>{bulanTahun(d.date, lang)}</dd></div>
+          {d.tags.length > 0 && (
+            <div class="dl__wide">
               <dt>{t(lang, 'project.tools')}</dt>
               <dd class="chips">{d.tags.map((t) => <span class="chip">{t}</span>)}</dd>
             </div>
@@ -91,8 +153,9 @@ const jsonLd = {
           <p class="cta__title">{t(lang, 'project.cta')}</p>
           <a class="btn btn--primary btn--block" href={profil.kontakUrl}>{profil.cta.tombol}</a>
         </div>
-      </aside>
-    </div>
+        </aside>
+      </div>
+    )}
 
     {lainnya.length > 0 && (
       <section class="more" aria-labelledby="lainnya">
@@ -104,6 +167,7 @@ const jsonLd = {
       </section>
     )}
   </article>
+  <Lightbox lang={lang} />
 </Layout>
 
 <style>
@@ -129,6 +193,24 @@ const jsonLd = {
   .cta { display: grid; gap: 10px; padding: 18px; border-radius: var(--radius-md); background: var(--chip); }
   .cta__title { font-weight: 700; font-size: 16px; }
 
+
+
+  .cs__flow { display: grid; gap: 20px; }
+  .cs__flow .cs__story:empty { display: none; }
+  .cs__info--top dl { grid-template-columns: 1fr 1fr; }
+  .dl__wide { grid-column: 1 / -1; }
+  .study { display: grid; gap: 12px; margin: 4px -20px 0; }
+  .study__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 0 20px; }
+  .study__head h2 { font-size: 18px; letter-spacing: -0.01em; }
+  .study__hint { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+  .study__stack { display: grid; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .study__item { display: block; cursor: zoom-in; }
+  .study__item img { width: 100%; height: auto; display: block; }
+  .study__item:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .shot a { display: block; cursor: zoom-in; }
+  @media (max-width: 560px) {
+    .study__hint { display: none; }
+  }
 
   .more { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--border); }
   .more__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }

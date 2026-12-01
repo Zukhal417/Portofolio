@@ -10,6 +10,15 @@ tags:
 cover: /images/projek/english-camp-website-redesign.jpg
 featured: true
 order: 2
+caseStudy:
+  - /images/case-study/english-camp-website-redesign/01-cover.webp
+  - /images/case-study/english-camp-website-redesign/02-overview.webp
+  - /images/case-study/english-camp-website-redesign/03-empathize-persona.webp
+  - /images/case-study/english-camp-website-redesign/04-define-problem.webp
+  - /images/case-study/english-camp-website-redesign/05-ideate-directions.webp
+  - /images/case-study/english-camp-website-redesign/06-prototype-final.webp
+  - /images/case-study/english-camp-website-redesign/07-test-review.webp
+  - /images/case-study/english-camp-website-redesign/08-thanks.webp
 ---
 
 Aku mulai dari riset bahan kepercayaan (alumni, testimoni, fasilitas), lalu bikin beberapa arah desain yang beda karakter: dari yang ceria, semi-SaaS, sampai yang ngikutin gaya Instagram lembaganya.

@@ -1,8 +1,6 @@
 ---
-description: Redesign and SEO for an online English course website. Organic traffic grew 400%+ through keyword clustering and technical audits.
-role: UI Design & SEO
+description: Course page redesign for an online English school. Programs are easy to compare, prices are visible, and there is one free-consultation button.
+role: UI Design
 ---
 
-I redesigned the website so it is easier to use and clearly leads visitors to class registration.
-
-On the SEO side: keyword research and topic clustering, technical audits to speed up pages, and a content plan that connects to the sales pages.
+Visitors couldn't tell the programs apart and had to chat just to see a price. I redesigned the course pages: pick a class by goal, prices in one table, and a next step to a free consultation in every section.

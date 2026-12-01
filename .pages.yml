@@ -97,6 +97,7 @@ content:
       - { name: tags, label: Teknologi / jenis kerjaan, type: string, list: true }
       - { name: cover, label: Gambar sampul (rasio 4:3 paling pas), type: image }
       - { name: gallery, label: Galeri (screenshot tambahan, tampil besar di halaman projek), type: image, list: true }
+      - { name: caseStudy, label: Studi kasus ala Behance (gambar modul 1400px, urut dari atas), type: image, list: true }
       - { name: url, label: Link (kosongkan kalau belum publik), type: string }
       - { name: featured, label: Tampilkan di halaman awal, type: boolean, default: false }
       - { name: order, label: Urutan di halaman awal (1 = paling atas), type: number, default: 99 }
