@@ -15,4 +15,27 @@ const artikel = defineCollection({
   }),
 });
 
-export const collections = { artikel };
+// Satu file .md per projek di src/content/projek/. Isi file = cerita/studi kasus (opsional).
+const projek = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/projek' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string().default(''),
+    date: z.coerce.date(),
+    /** peran kamu di projek ini, mis. "UI Design & Frontend" */
+    role: z.string().default(''),
+    /** teknologi / jenis pekerjaan, tampil sebagai chip */
+    tags: z.array(z.string()).default([]),
+    /** screenshot utama, path dari folder public, mis. /images/projek/repeat.png */
+    cover: z.string().optional(),
+    /** link ke situs/aplikasi kalau boleh dibuka publik */
+    url: z.string().optional(),
+    /** tampilkan di halaman awal */
+    featured: z.boolean().default(false),
+    /** urutan di halaman awal, angka kecil tampil duluan */
+    order: z.number().default(99),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { artikel, projek };

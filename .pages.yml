@@ -57,6 +57,7 @@ content:
       - { name: handle, label: Username (tanpa @), type: string }
       - { name: peran, label: Peran singkat, type: string }
       - { name: bio, label: Bio, type: text }
+      - { name: tentang, label: Tentang Saya (per paragraf), type: text, list: true }
       - { name: instagram, label: Username Instagram, type: string }
       - { name: linkedin, label: Username LinkedIn, type: string }
       - { name: email, label: Email, type: string }
@@ -73,57 +74,32 @@ content:
           - { name: teks, label: Teks, type: text }
           - { name: tombol, label: Teks tombol, type: string }
 
-  # ---------- Isi beranda ----------
-  - name: beranda
-    label: Beranda
-    type: file
-    path: src/data/beranda.json
-    format: json
-    fields:
-      - name: disematkan
-        label: Postingan disematkan
-        type: object
-        fields:
-          - { name: judul, label: Judul, type: string }
-          - { name: isi, label: Isi, type: text }
-      - name: layanan
-        label: Postingan layanan
-        type: object
-        fields:
-          - { name: judul, label: Judul, type: string }
-          - { name: isi, label: Isi, type: text }
-          - { name: tag, label: Tag, type: string, list: true }
-      - name: projek
-        label: Pengantar projek
-        type: object
-        fields:
-          - { name: judul, label: Judul, type: string }
-          - { name: isi, label: Isi, type: text }
-      - name: pendekatan
-        label: Pendekatan & Solusi
-        type: object
-        list: true
-        fields:
-          - { name: judul, label: Judul, type: string }
-          - { name: isi, label: Isi, type: text }
-      - { name: tentang, label: Tentang Saya (per paragraf), type: text, list: true }
-
   # ---------- Projek ----------
+  # Satu entri = satu projek. Centang "Tampilkan di halaman awal" untuk 3-4 projek terbaik.
   - name: projek
     label: Projek
-    type: file
-    path: src/data/projek.json
-    format: json
+    type: collection
+    path: src/content/projek
+    filename: "{primary}.md"
+    view:
+      fields: [title, featured, order, date]
+      primary: title
+      sort: [order, date]
+      default:
+        sort: order
+        order: asc
     fields:
-      - name: projek
-        label: Daftar projek
-        type: object
-        list: true
-        fields:
-          - { name: judul, label: Nama projek, type: string }
-          - { name: deskripsi, label: Deskripsi, type: text }
-          - { name: url, label: Link (kosongkan kalau belum publik), type: string }
-          - { name: gambar, label: Screenshot, type: image }
+      - { name: title, label: Nama projek, type: string, required: true }
+      - { name: description, label: Deskripsi singkat (1-2 kalimat), type: text }
+      - { name: role, label: Peran kamu (mis. UI Design & Frontend), type: string }
+      - { name: date, label: Tanggal mulai, type: date, required: true }
+      - { name: tags, label: Teknologi / jenis kerjaan, type: string, list: true }
+      - { name: cover, label: Screenshot utama, type: image }
+      - { name: url, label: Link (kosongkan kalau belum publik), type: string }
+      - { name: featured, label: Tampilkan di halaman awal, type: boolean, default: false }
+      - { name: order, label: Urutan di halaman awal (1 = paling atas), type: number, default: 99 }
+      - { name: draft, label: Simpan sebagai draft (belum tayang), type: boolean, default: false }
+      - { name: body, label: Cerita projek / studi kasus (opsional), type: rich-text }
 
   # ---------- Pengalaman ----------
   - name: pengalaman

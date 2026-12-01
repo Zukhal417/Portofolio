@@ -1,0 +1,81 @@
+---
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import profil from '../../data/profil.json';
+import { getProjek, bulanTahun, type Projek } from '../../lib/projek';
+
+export async function getStaticPaths() {
+  const semua = await getProjek();
+  return semua.map((projek) => ({ params: { slug: projek.id }, props: { projek } }));
+}
+
+const { projek } = Astro.props as { projek: Projek };
+const { Content } = await render(projek);
+const d = projek.data;
+const eksternal = d.url?.startsWith('http');
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: d.title,
+  description: d.description,
+  dateCreated: d.date.toISOString(),
+  inLanguage: 'id-ID',
+  url: new URL(Astro.url.pathname, Astro.site).toString(),
+  ...(d.cover && { image: new URL(d.cover, Astro.site).toString() }),
+  ...(d.url && { sameAs: d.url }),
+  keywords: d.tags.join(', '),
+  creator: { '@type': 'Person', name: profil.nama, url: 'https://asazukhal.me/' },
+};
+---
+<Layout
+  title={d.title}
+  description={d.description || undefined}
+  active="projek"
+  type="article"
+  image={d.cover}
+  jsonLd={jsonLd}
+  noindex={d.draft}
+>
+  <article class="projek">
+    <a href="/projek/" class="back"><Icon name="arrow-left" size={16} /> Semua projek</a>
+    {d.draft && <p class="draft">DRAFT · halaman ini gak tayang di situs live</p>}
+    <p class="meta">{[d.role, bulanTahun(d.date)].filter(Boolean).join(' · ')}</p>
+    <h1>{d.title}</h1>
+    {d.description && <p class="lead">{d.description}</p>}
+    {d.tags.length > 0 && <div class="chips">{d.tags.map((t) => <span class="chip">{t}</span>)}</div>}
+    {d.url && (
+      <a class="btn btn--primary visit" href={d.url} target={eksternal ? '_blank' : undefined} rel={eksternal ? 'noopener' : undefined}>
+        Buka projek <Icon name="arrow-right" size={16} />
+      </a>
+    )}
+    {d.cover && <img class="cover" src={d.cover} alt={`Tampilan ${d.title}`} width="1280" height="800" />}
+    <div class="prose">
+      <Content />
+    </div>
+    <aside class="cta">
+      <p class="cta__title">{profil.cta.judul}</p>
+      <p>{profil.cta.teks}</p>
+      <a class="btn btn--primary" href={profil.kontakUrl}>{profil.cta.tombol}</a>
+    </aside>
+  </article>
+</Layout>
+
+<style>
+  .projek { padding: 24px 20px 8px; display: grid; gap: 14px; }
+  .back { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); justify-self: start; }
+  .back:hover { color: var(--text); }
+  .meta { font-size: 13px; font-weight: 600; color: var(--accent); }
+  h1 { font-size: 30px; line-height: 1.2; letter-spacing: -0.03em; font-weight: 800; margin-top: -6px; }
+  .lead { font-size: 17px; line-height: 1.6; color: var(--text-2); }
+  .visit { justify-self: start; }
+  .draft { font-size: 13px; font-weight: 600; color: #92400e; background: #fef3c7; padding: 8px 12px; border-radius: 10px; }
+  .cover { border-radius: var(--radius-md); width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--border); }
+  .cta {
+    margin-top: 24px; padding: 20px; border-radius: var(--radius-lg);
+    background: var(--chip); display: grid; gap: 10px; justify-items: start;
+  }
+  .cta__title { font-weight: 700; font-size: 18px; }
+  .cta p:not(.cta__title) { color: var(--text-2); font-size: 15px; }
+</style>

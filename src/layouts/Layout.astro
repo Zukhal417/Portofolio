@@ -10,7 +10,7 @@ interface Props {
   title?: string;
   description?: string;
   /** halaman aktif di navigasi */
-  active?: 'beranda' | 'artikel';
+  active?: 'beranda' | 'artikel' | 'projek';
   type?: 'website' | 'article';
   image?: string;
   jsonLd?: Record<string, unknown>;
@@ -35,7 +35,7 @@ const ogImage = new URL(image ?? og.src, Astro.site);
 const nav = [
   { key: 'beranda', label: 'Beranda', href: '/', icon: 'home' },
   { key: 'cari', label: 'Cari', href: '/artikel/#cari', icon: 'search' },
-  { key: 'work', label: 'Projek', href: '/#work', icon: 'briefcase' },
+  { key: 'projek', label: 'Projek', href: '/projek/', icon: 'briefcase' },
   { key: 'artikel', label: 'Artikel', href: '/artikel/', icon: 'article' },
   { key: 'about', label: 'Tentang', href: '/#about', icon: 'user' },
   { key: 'kontak', label: 'Konsultasi', href: profil.kontakUrl, icon: 'message' },
@@ -132,7 +132,7 @@ const nav = [
         </section>
 
         <p class="side__links">
-          <a href="/#about">Tentang</a> · <a href="/#work">Projek</a> · <a href="/artikel/">Artikel</a> ·
+          <a href="/#about">Tentang</a> · <a href="/projek/">Projek</a> · <a href="/artikel/">Artikel</a> ·
           <a href={profil.kontakUrl}>Kontak</a>
           <br />© {new Date().getFullYear()} {profil.nama}
         </p>

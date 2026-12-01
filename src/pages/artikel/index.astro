@@ -2,9 +2,10 @@
 import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import { getArtikel, menitBaca, tanggal } from '../../lib/artikel';
-import { projek } from '../../data/projek.json';
+import { getProjek } from '../../lib/projek';
 
 const artikel = await getArtikel();
+const projek = await getProjek();
 ---
 <Layout title="Artikel" description="Catatan soal SEO, UI/UX, dan frontend dari Asa Zukhal." active="artikel">
   <section class="head">
@@ -32,11 +33,11 @@ const artikel = await getArtikel();
       </li>
     ))}
     {projek.map((p) => (
-      <li data-cari={`${p.judul} ${p.deskripsi} projek`.toLowerCase()} data-projek hidden>
-        <a href={p.url || '/#work'}>
+      <li data-cari={`${p.data.title} ${p.data.description} ${p.data.tags.join(' ')} projek`.toLowerCase()} data-projek hidden>
+        <a href={`/projek/${p.id}/`}>
           <span class="tag">Projek</span>
-          <h2>{p.judul}</h2>
-          <p class="desc">{p.deskripsi}</p>
+          <h2>{p.data.title}</h2>
+          <p class="desc">{p.data.description}</p>
         </a>
       </li>
     ))}

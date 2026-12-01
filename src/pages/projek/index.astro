@@ -1,0 +1,28 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjek } from '../../lib/projek';
+
+const projek = await getProjek();
+---
+<Layout title="Projek" description="Kumpulan projek UI, SEO, dan frontend yang dikerjakan Asa Zukhal." active="projek">
+  <section class="head">
+    <h1>Projek</h1>
+    <p>Desain, SEO, dan frontend yang udah aku kerjakan.</p>
+  </section>
+
+  {projek.length > 0 ? (
+    <div class="grid">{projek.map((p) => <ProjectCard projek={p} />)}</div>
+  ) : (
+    <p class="kosong">Projek lagi disiapkan. Mampir lagi nanti, ya.</p>
+  )}
+</Layout>
+
+<style>
+  .head { padding: 28px 20px 20px; display: grid; gap: 8px; border-bottom: 1px solid var(--border); }
+  h1 { font-size: 30px; letter-spacing: -0.03em; font-weight: 800; }
+  .head p { color: var(--muted); font-size: 15px; }
+  .grid { display: grid; gap: 16px; padding: 20px; }
+  @media (min-width: 560px) { .grid { grid-template-columns: 1fr 1fr; } }
+  .kosong { padding: 32px 20px; color: var(--muted); text-align: center; }
+</style>
