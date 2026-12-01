@@ -1,18 +1,19 @@
 ---
+// Postingan ala Threads: avatar di kolom kiri, isi di kanan (nama › label, judul, isi).
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import profil from '../data/profil.json';
 import foto from '../assets/profile.png';
 
 interface Props {
-  /** tab tempat postingan ini muncul (selain "All") */
-  tab: 'work' | 'articles' | 'about';
+  /** tab tempat postingan ini muncul, dipisah spasi: mis. "all work" */
+  tab: string;
   /** tampilkan ikon pin + label "Disematkan" */
   pinned?: boolean;
   label: string;
   id?: string;
   title?: string;
-  /** kalau diisi, judul jadi link ke halaman ini */
+  /** kalau diisi, seluruh postingan jadi link ke halaman ini */
   href?: string;
   /** level judul, default h2 */
   as?: 'h1' | 'h2';
@@ -20,28 +21,33 @@ interface Props {
 const { tab, label, pinned = false, id, title, href, as: Heading = 'h2' } = Astro.props;
 ---
 <article class:list={['post', { 'post--link': href }]} data-tab={tab} id={id}>
-  <header class="post__head">
-    <Image src={foto} alt="" width={40} height={40} densities={[1, 2]} class="post__avatar" />
-    <div>
-      <p class="post__name">{profil.nama}</p>
-      <p class="post__meta">
-        @{profil.handle} ·
-        {pinned && <Icon name="pin" size={14} />}
-        {label}
-      </p>
-    </div>
-  </header>
-  {title && <Heading class="post__title">{href ? <a class="post__stretch" href={href}>{title}</a> : title}</Heading>}
-  <slot />
+  <Image src={foto} alt="" width={36} height={36} densities={[1, 2]} class="post__avatar" />
+  <div class="post__main">
+    <p class="post__meta">
+      <span class="post__name">{profil.handle}</span>
+      {pinned ? (
+        <span class="post__label">· <Icon name="pin" size={13} /> {label}</span>
+      ) : (
+        <span class="post__label">› {label}</span>
+      )}
+    </p>
+    {title && <Heading class="post__title">{href ? <a class="post__stretch" href={href}>{title}</a> : title}</Heading>}
+    <slot />
+  </div>
 </article>
 
 <style>
-  .post { padding: 24px 20px; border-top: 1px solid var(--border); scroll-margin-top: 72px; }
-  .post__head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-  .post__avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: var(--page); }
-  .post__name { font-weight: 700; font-size: 15px; line-height: 1.3; }
-  .post__meta { display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--muted); }
-  .post__title { font-size: 20px; line-height: 1.28; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .post {
+    display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px;
+    padding: 18px 24px; border-bottom: 1px solid var(--border); scroll-margin-top: 72px;
+  }
+  .post__avatar { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: var(--page); }
+  .post__main { min-width: 0; }
+  .post__meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 14px; line-height: 1.4; }
+  .post__name { font-weight: 600; font-size: 15px; color: var(--text); }
+  .post__label { display: inline-flex; align-items: center; gap: 4px; color: #94a3b8; }
+  .post__title { font-size: 18px; line-height: 1.3; letter-spacing: -0.01em; font-weight: 700; margin-top: 4px; }
+  .post__main > :global(* + *) { margin-top: 6px; }
   /* Postingan yang punya link: seluruh kotak bisa diklik (link judul ditarik menutupi postingan). */
   .post--link { position: relative; cursor: pointer; transition: background-color .15s ease; }
   .post--link:hover { background: #f8fafc; }
@@ -49,6 +55,10 @@ const { tab, label, pinned = false, id, title, href, as: Heading = 'h2' } = Astr
   .post__stretch::after { content: ''; position: absolute; inset: 0; }
   .post__stretch:focus-visible { outline: none; }
   .post--link:has(.post__stretch:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
-  .post :global(.post__body) { font-size: 15px; line-height: 1.6; color: var(--text-2); }
+  .post :global(.post__body) { font-size: 15px; line-height: 1.55; color: var(--text); }
   .post :global(.post__body + .post__body) { margin-top: 12px; }
+
+  @media (max-width: 560px) {
+    .post { padding: 16px; gap: 10px; }
+  }
 </style>

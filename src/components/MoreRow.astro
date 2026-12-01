@@ -1,0 +1,22 @@
+---
+// Baris "Lihat semua …" di bawah sekumpulan postingan (sejajar dengan isi postingan, bukan avatar).
+import Icon from './Icon.astro';
+
+interface Props {
+  label: string;
+  /** link cadangan kalau JavaScript mati */
+  href: string;
+  /** tab yang dibuka saat diklik (work | articles | about) */
+  openTab?: string;
+  tab?: string;
+}
+const { label, href, openTab, tab = 'all' } = Astro.props;
+---
+<div class="more" data-tab={tab}>
+  <a class="link-arrow" href={href} data-open-tab={openTab}>{label} <Icon name="arrow-right" size={16} /></a>
+</div>
+
+<style>
+  .more { padding: 14px 24px 14px 72px; border-bottom: 1px solid var(--border); }
+  @media (max-width: 560px) { .more { padding: 14px 16px 14px 62px; } }
+</style>

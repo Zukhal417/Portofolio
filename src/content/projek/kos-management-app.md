@@ -8,9 +8,12 @@ tags:
   - Cloudflare Workers
   - Hono
   - D1
-cover: /images/projek/kos-management-app.jpg
+cover: /images/projek/kos-management-app-1.jpg
+gallery:
+  - /images/projek/kos-management-app-2.jpg
+  - /images/projek/kos-management-app-3.jpg
 featured: true
-order: 4
+order: 1
 ---
 
 Dibuat buat pemilik kos yang sebelumnya nyatat semua di buku. Halaman awalnya langsung nunjukin uang masuk bulan ini, kamar terisi, dan siapa aja yang belum bayar.

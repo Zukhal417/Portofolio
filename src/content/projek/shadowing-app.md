@@ -10,7 +10,7 @@ tags:
   - Express
   - MySQL
 featured: true
-order: 1
+order: 4
 ---
 
 Awalnya ini aplikasi belajar bahasa Inggris dari video YouTube: tempel link video, lalu belajar pelafalan, kosakata, tata bahasa, dan reading langsung dari transkripnya, lengkap dengan kuis dan catatan progres.

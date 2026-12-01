@@ -1,0 +1,22 @@
+---
+// Satu posisi kerja = satu postingan: heading jabatan, perusahaan · periode, poin kerjaan.
+import Post from './Post.astro';
+
+interface Props {
+  item: { perusahaan: string; periode: string; peran: string; poin: string[] };
+  tab?: string;
+  id?: string;
+}
+const { item, tab = 'about', id } = Astro.props;
+const tahun = item.periode.match(/\d{4}/)?.[0];
+---
+<Post tab={tab} label={tahun ? `About · ${tahun}` : 'About'} id={id} title={item.peran}>
+  <p class="xp__co">{item.perusahaan} · {item.periode}</p>
+  {item.poin.length > 0 && <ul class="xp__pts">{item.poin.map((p) => <li>{p}</li>)}</ul>}
+</Post>
+
+<style>
+  .xp__co { font-size: 14px; font-weight: 500; color: var(--muted); margin-top: 2px !important; }
+  .xp__pts { margin: 8px 0 0; padding-left: 18px; font-size: 15px; line-height: 1.55; color: var(--text); }
+  .xp__pts li + li { margin-top: 4px; }
+</style>

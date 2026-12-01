@@ -58,6 +58,7 @@ content:
       - { name: peran, label: Peran singkat, type: string }
       - { name: bio, label: Bio, type: text }
       - { name: tentang, label: Tentang Saya (per paragraf), type: text, list: true }
+      - { name: pendidikanSingkat, label: Pendidikan (satu kalimat di beranda), type: text }
       - { name: instagram, label: Username Instagram, type: string }
       - { name: linkedin, label: Username LinkedIn, type: string }
       - { name: email, label: Email, type: string }
@@ -128,6 +129,7 @@ content:
     fields:
       - { name: bio, label: Bio, type: text }
       - { name: tentang, label: About me (one paragraph per item), type: text, list: true }
+      - { name: pendidikanSingkat, label: Education (one sentence on the home page), type: text }
       - { name: kontakLabel, label: Contact button text, type: string }
       - { name: cvLabel, label: CV button text, type: string }
       - name: cta

@@ -9,7 +9,7 @@ tags:
   - Content Strategy
   - GA4 & GSC
 featured: true
-order: 2
+order: 3
 ---
 
 Websitenya aku desain ulang biar lebih gampang dipakai dan jelas arahnya ke pendaftaran kelas.

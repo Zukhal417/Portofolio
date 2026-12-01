@@ -9,7 +9,7 @@ tags:
   - Motion
 cover: /images/projek/english-camp-website-redesign.jpg
 featured: true
-order: 3
+order: 2
 ---
 
 Aku mulai dari riset bahan kepercayaan (alumni, testimoni, fasilitas), lalu bikin beberapa arah desain yang beda karakter: dari yang ceria, semi-SaaS, sampai yang ngikutin gaya Instagram lembaganya.

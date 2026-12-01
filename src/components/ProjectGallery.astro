@@ -1,0 +1,58 @@
+---
+// Galeri di postingan projek:
+// 0 gambar → sampul gradasi, 1 → lebar penuh, 2 → besar + tinggi, 3+ → besar kiri + 2 kecil kanan (+N kalau lebih).
+import ProjectCover from './ProjectCover.astro';
+import type { Projek } from '../lib/projek';
+import { t, type Lang } from '../i18n/ui';
+
+interface Props {
+  projek: Projek;
+  lang?: Lang;
+  eager?: boolean;
+}
+const { projek, lang = 'id', eager = false } = Astro.props;
+const { title, cover, gallery } = projek.data;
+const gambar = [cover, ...gallery].filter((g): g is string => Boolean(g));
+const tampil = gambar.slice(0, 3);
+const sisa = gambar.length - tampil.length;
+const jenis = tampil.length === 0 ? 'kosong' : tampil.length === 1 ? 'satu' : tampil.length === 2 ? 'dua' : 'tiga';
+---
+<div class:list={['gal', `gal--${jenis}`]}>
+  {jenis === 'kosong' ? (
+    <ProjectCover projek={projek} eager={eager} lang={lang} />
+  ) : (
+    tampil.map((src, i) => (
+      <div class="gal__item">
+        <img
+          src={src}
+          alt={`${t(lang, 'project.screen')} ${title}${i ? ` ${i + 1}` : ''}`}
+          loading={eager && i === 0 ? 'eager' : 'lazy'}
+          decoding="async"
+          width="800"
+          height="600"
+        />
+        {i === tampil.length - 1 && sisa > 0 && <span class="gal__more">+{sisa}</span>}
+      </div>
+    ))
+  )}
+</div>
+
+<style>
+  .gal {
+    display: grid; gap: 4px; margin-top: 10px; overflow: hidden;
+    border: 1px solid var(--border); border-radius: 14px; background: var(--page);
+    container-type: inline-size;
+  }
+  .gal--kosong, .gal--satu { aspect-ratio: 16 / 10; }
+  .gal--dua, .gal--tiga { aspect-ratio: 5 / 3; grid-template-columns: 2fr 1fr; }
+  .gal--tiga { grid-template-rows: 1fr 1fr; }
+  .gal--tiga .gal__item:first-child { grid-row: span 2; }
+  .gal__item { position: relative; min-height: 0; overflow: hidden; }
+  .gal__item img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .gal__more {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    background: rgba(15, 23, 42, 0.62); color: #fff; font-size: 24px; font-weight: 700;
+  }
+  :global(.post--link:hover) .gal__item img { transform: scale(1.02); }
+  .gal__item img { transition: transform .4s ease; }
+</style>

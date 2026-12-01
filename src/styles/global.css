@@ -18,8 +18,8 @@
   --radius-lg: 20px;
 
   --feed: 600px;
-  --rail: 72px;
-  --side: 340px;
+  --rail: 220px;
+  --side: 320px;
 
   font-family: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
   color: var(--text);

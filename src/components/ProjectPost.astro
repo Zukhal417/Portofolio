@@ -1,33 +1,23 @@
 ---
-// Satu projek = satu postingan di feed (dipakai di beranda & halaman /project/).
+// Satu projek = satu postingan: heading, deskripsi singkat, galeri 1–3 gambar.
 import Post from './Post.astro';
-import ProjectCover from './ProjectCover.astro';
+import ProjectGallery from './ProjectGallery.astro';
 import type { Projek } from '../lib/projek';
 import { localePath, type Lang } from '../i18n/ui';
 
 interface Props {
   projek: Projek;
+  /** tab tempat postingan muncul, mis. "all work" */
+  tab?: string;
   id?: string;
   eager?: boolean;
   lang?: Lang;
 }
-const { projek, id, eager = false, lang = 'id' } = Astro.props;
+const { projek, tab = 'work', id, eager = false, lang = 'id' } = Astro.props;
 const { title, description, date } = projek.data;
 const href = localePath(lang, `/project/${projek.id}/`);
 ---
-<Post tab="work" label={`Work · ${date.getFullYear()}`} id={id} title={title} href={href}>
+<Post tab={tab} label={`Work · ${date.getFullYear()}`} id={id} title={title} href={href}>
   {description && <p class="post__body">{description}</p>}
-  <div class="pp__media">
-    <ProjectCover projek={projek} eager={eager} lang={lang} />
-  </div>
+  <ProjectGallery projek={projek} lang={lang} eager={eager} />
 </Post>
-
-<style>
-  .pp__media {
-    display: block; margin-top: 14px; overflow: hidden; border-radius: var(--radius-md);
-    aspect-ratio: 16 / 10; background: var(--page); border: 1px solid var(--border);
-    container-type: inline-size;
-  }
-  .pp__media :global(.cover) { transition: transform .4s ease; }
-  :global(.post--link:hover) .pp__media :global(.cover) { transform: scale(1.03); }
-</style>
