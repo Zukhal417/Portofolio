@@ -6,7 +6,7 @@ import { getProjek } from '../../lib/projek';
 const projek = await getProjek();
 const semuaTag = [...new Set(projek.flatMap((p) => p.data.tags))];
 ---
-<Layout title="Projek" description="Kumpulan projek UI, SEO, dan frontend yang dikerjakan Asa Zukhal." active="projek" wide>
+<Layout title="Projek" description="Kumpulan projek UI, SEO, dan frontend yang dikerjakan Asa Zukhal." active="projek">
   <section class="head">
     <h1>Projek</h1>
     <p>Desain, SEO, dan frontend yang udah aku kerjakan.</p>
@@ -46,8 +46,8 @@ const semuaTag = [...new Set(projek.flatMap((p) => p.data.tags))];
 </script>
 
 <style>
-  .head { padding: 32px 20px 8px; display: grid; gap: 8px; }
-  h1 { font-size: 34px; letter-spacing: -0.03em; font-weight: 800; }
+  .head { padding: 28px 20px 4px; display: grid; gap: 8px; }
+  h1 { font-size: 30px; letter-spacing: -0.03em; font-weight: 800; }
   .head > p { color: var(--muted); font-size: 15px; }
   .filter { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 4px; scrollbar-width: none; }
   .filter button {
@@ -55,10 +55,9 @@ const semuaTag = [...new Set(projek.flatMap((p) => p.data.tags))];
     background: #fff; color: var(--text-2); font-size: 13px; font-weight: 500; cursor: pointer;
   }
   .filter button:hover { border-color: #cbd5e1; }
-  .filter button[aria-pressed='true'] { background: var(--text); border-color: var(--text); color: #fff; }
+  .filter button[aria-pressed='true'] { background: var(--primary); border-color: var(--primary); color: #fff; }
 
-  .gallery { display: grid; gap: 28px 20px; padding: 20px; }
+  .gallery { display: grid; gap: 24px 14px; padding: 16px 20px 20px; }
   @media (min-width: 560px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 900px) { .gallery { grid-template-columns: repeat(3, 1fr); } }
   .kosong { padding: 32px 20px; color: var(--muted); text-align: center; }
 </style>

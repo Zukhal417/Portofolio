@@ -8,14 +8,12 @@ interface Props {
 const { projek, eager = false } = Astro.props;
 const { title, cover, tags } = projek.data;
 
-// Projek tanpa screenshot dapat sampul tipografi dengan warna tetap per projek.
+// Projek tanpa screenshot dapat sampul tipografi, variasi biru brand (sama kayak banner profil).
 const palet = [
   ['#0081fb', '#004b85'],
-  ['#0f766e', '#134e4a'],
-  ['#7c3aed', '#4c1d95'],
-  ['#ea580c', '#9a3412'],
-  ['#db2777', '#831843'],
-  ['#0891b2', '#164e63'],
+  ['#1f6fd1', '#0b3a66'],
+  ['#3d8bff', '#00539c'],
+  ['#0a66c2', '#06305a'],
 ];
 const hash = [...projek.id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 const [c1, c2] = palet[hash % palet.length];

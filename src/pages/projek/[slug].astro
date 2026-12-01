@@ -16,7 +16,7 @@ const { projek, semua } = Astro.props as { projek: Projek; semua: Projek[] };
 const { Content } = await render(projek);
 const d = projek.data;
 const eksternal = d.url?.startsWith('http');
-const lainnya = semua.filter((p) => p.id !== projek.id).slice(0, 3);
+const lainnya = semua.filter((p) => p.id !== projek.id).slice(0, 2);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -40,7 +40,6 @@ const jsonLd = {
   image={d.cover}
   jsonLd={jsonLd}
   noindex={d.draft}
-  wide
 >
   <article class="cs">
     <header class="cs__head">
@@ -104,19 +103,19 @@ const jsonLd = {
 
 <style>
   .cs { padding: 24px 20px 8px; }
-  .cs__head { display: grid; gap: 12px; max-width: 760px; margin-bottom: 24px; }
+  .cs__head { display: grid; gap: 12px; margin-bottom: 20px; }
   .back { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); justify-self: start; }
   .back:hover { color: var(--text); }
-  h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.1; letter-spacing: -0.035em; font-weight: 800; }
-  .lead { font-size: 18px; line-height: 1.6; color: var(--text-2); }
+  h1 { font-size: 30px; line-height: 1.15; letter-spacing: -0.03em; font-weight: 800; }
+  .lead { font-size: 16px; line-height: 1.6; color: var(--text-2); }
   .draft { font-size: 13px; font-weight: 600; color: #92400e; background: #fef3c7; padding: 8px 12px; border-radius: 10px; justify-self: start; }
 
-  .cs__grid { display: grid; gap: 24px; }
+  .cs__grid { display: grid; gap: 20px; }
   .cs__main { display: grid; gap: 16px; min-width: 0; }
   .hero, .shot { margin: 0; border-radius: 12px; overflow: hidden; background: var(--page); }
   .hero { aspect-ratio: 16 / 10; container-type: inline-size; }
   .shot img { width: 100%; height: auto; display: block; }
-  .cs__story { margin-top: 16px; max-width: 680px; }
+  .cs__story { margin-top: 12px; }
 
   .cs__info { display: grid; gap: 16px; align-content: start; }
   dl { margin: 0; display: grid; gap: 16px; padding: 18px; border: 1px solid var(--border); border-radius: var(--radius-md); background: #fff; }
@@ -125,15 +124,10 @@ const jsonLd = {
   .cta { display: grid; gap: 10px; padding: 18px; border-radius: var(--radius-md); background: var(--chip); }
   .cta__title { font-weight: 700; font-size: 16px; }
 
-  @media (min-width: 900px) {
-    .cs__grid { grid-template-columns: minmax(0, 1fr) 260px; align-items: start; }
-    .cs__info { position: sticky; top: 24px; }
-  }
 
-  .more { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--border); }
+  .more { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--border); }
   .more__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
   .more__head h2 { font-size: 20px; letter-spacing: -0.02em; }
-  .more__grid { display: grid; gap: 24px 20px; }
+  .more__grid { display: grid; gap: 24px 14px; }
   @media (min-width: 560px) { .more__grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 900px) { .more__grid { grid-template-columns: repeat(3, 1fr); } }
 </style>

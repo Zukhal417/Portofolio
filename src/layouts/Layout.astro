@@ -15,8 +15,6 @@ interface Props {
   image?: string;
   jsonLd?: Record<string, unknown>;
   noindex?: boolean;
-  /** halaman lebar tanpa sidebar (galeri & studi kasus projek) */
-  wide?: boolean;
 }
 
 const {
@@ -27,7 +25,6 @@ const {
   image,
   jsonLd,
   noindex = false,
-  wide = false,
 } = Astro.props;
 
 const fullTitle = title ? `${title} · ${profil.nama}` : `${profil.nama} · ${profil.peran}`;
@@ -86,7 +83,7 @@ const nav = [
       <a href="/artikel/#cari" aria-label="Cari artikel"><Icon name="search" size={22} /></a>
     </header>
 
-    <div class:list={['shell', { 'shell--wide': wide }]}>
+    <div class="shell">
       <!-- Rel navigasi (desktop) -->
       <nav class="rail" aria-label="Navigasi">
         <a href="/" class="rail__logo" aria-label="Beranda">a.</a>
@@ -116,7 +113,6 @@ const nav = [
       </main>
 
       <!-- Sidebar (desktop) -->
-      {!wide && (
       <aside class="side" aria-label="Info tambahan">
         <form class="search" action="/artikel/" method="get" role="search">
           <Icon name="search" />
@@ -141,7 +137,6 @@ const nav = [
           <br />© {new Date().getFullYear()} {profil.nama}
         </p>
       </aside>
-      )}
     </div>
 
     <style>
@@ -174,7 +169,6 @@ const nav = [
       .menu__panel a:hover { background: var(--page); }
 
       .shell { max-width: var(--feed); margin: 0 auto; }
-      .shell--wide { max-width: 1120px; }
       .rail, .side { display: none; }
 
       .feed { background: var(--surface); min-height: 100vh; }
@@ -219,8 +213,6 @@ const nav = [
           opacity: 0; pointer-events: none; transition: opacity .15s ease;
         }
         .rail__item:hover .rail__tip, .rail__item:focus-visible .rail__tip { opacity: 1; }
-
-        .shell--wide { grid-template-columns: var(--rail) minmax(0, 1040px); }
 
         .feed { border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
 
