@@ -77,11 +77,11 @@ const tabs = [
   </section>
 
   <div id="posts">
-    <Post tab="pinned" label="Disematkan" title={beranda.disematkan.judul}>
+    <Post tab="articles" pinned label="Disematkan" title={beranda.disematkan.judul}>
       <p class="post__body">{beranda.disematkan.isi}</p>
     </Post>
 
-    <Post tab="work" label="Work" title={beranda.layanan.judul}>
+    <Post tab="articles" label="Articles" title={beranda.layanan.judul}>
       <p class="post__body">{beranda.layanan.isi}</p>
       <div class="chips gap-top">{beranda.layanan.tag.map((t) => <span class="chip">{t}</span>)}</div>
     </Post>

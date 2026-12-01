@@ -101,13 +101,6 @@ const nav = [
       </nav>
 
       <main id="konten" class="feed">
-        <div class="feed__head">
-          <div>
-            <p class="feed__name">{profil.nama}</p>
-            <p class="feed__role">{profil.peran}</p>
-          </div>
-          <a href="/" class="logo">asazukhal<span>.</span></a>
-        </div>
         <slot />
         <footer class="feed__foot">
           <p>
@@ -176,7 +169,7 @@ const nav = [
       .menu__panel a:hover { background: var(--page); }
 
       .shell { max-width: var(--feed); margin: 0 auto; }
-      .rail, .side, .feed__head { display: none; }
+      .rail, .side { display: none; }
 
       .feed { background: var(--surface); min-height: 100vh; }
       .feed__foot {
@@ -222,13 +215,6 @@ const nav = [
         .rail__item:hover .rail__tip, .rail__item:focus-visible .rail__tip { opacity: 1; }
 
         .feed { border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
-        .feed__head {
-          display: flex; align-items: center; justify-content: space-between;
-          position: sticky; top: 0; z-index: 10; padding: 14px 20px;
-          background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px);
-        }
-        .feed__name { font-weight: 700; font-size: 16px; }
-        .feed__role { font-size: 13px; color: var(--muted); }
 
         .side {
           display: flex; flex-direction: column; gap: 16px;

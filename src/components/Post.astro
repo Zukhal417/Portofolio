@@ -6,14 +6,16 @@ import foto from '../assets/profile.png';
 
 interface Props {
   /** tab tempat postingan ini muncul (selain "All") */
-  tab: 'work' | 'articles' | 'about' | 'pinned';
+  tab: 'work' | 'articles' | 'about';
+  /** tampilkan ikon pin + label "Disematkan" */
+  pinned?: boolean;
   label: string;
   id?: string;
   title?: string;
   /** level judul, default h2 */
   as?: 'h1' | 'h2';
 }
-const { tab, label, id, title, as: Heading = 'h2' } = Astro.props;
+const { tab, label, pinned = false, id, title, as: Heading = 'h2' } = Astro.props;
 ---
 <article class="post" data-tab={tab} id={id}>
   <header class="post__head">
@@ -22,7 +24,7 @@ const { tab, label, id, title, as: Heading = 'h2' } = Astro.props;
       <p class="post__name">{profil.nama}</p>
       <p class="post__meta">
         @{profil.handle} ·
-        {tab === 'pinned' && <Icon name="pin" size={14} />}
+        {pinned && <Icon name="pin" size={14} />}
         {label}
       </p>
     </div>
