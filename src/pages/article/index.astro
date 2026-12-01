@@ -21,7 +21,7 @@ const projek = await getProjek();
   <ul class="list" id="daftar">
     {artikel.map((a) => (
       <li data-cari={`${a.data.title} ${a.data.description} ${a.data.tags.join(' ')}`.toLowerCase()}>
-        <a href={`/artikel/${a.id}/`}>
+        <a href={`/article/${a.id}/`}>
           {a.data.draft && <span class="draft">DRAFT</span>}
           <h2>{a.data.title}</h2>
           {a.data.description && <p class="desc">{a.data.description}</p>}
@@ -34,7 +34,7 @@ const projek = await getProjek();
     ))}
     {projek.map((p) => (
       <li data-cari={`${p.data.title} ${p.data.description} ${p.data.tags.join(' ')} projek`.toLowerCase()} data-projek hidden>
-        <a href={`/projek/${p.id}/`}>
+        <a href={`/project/${p.id}/`}>
           <span class="tag">Projek</span>
           <h2>{p.data.title}</h2>
           <p class="desc">{p.data.description}</p>

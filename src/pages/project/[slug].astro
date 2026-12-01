@@ -43,7 +43,7 @@ const jsonLd = {
 >
   <article class="cs">
     <header class="cs__head">
-      <a href="/projek/" class="back"><Icon name="arrow-left" size={16} /> Semua projek</a>
+      <a href="/project/" class="back"><Icon name="arrow-left" size={16} /> Semua projek</a>
       {d.draft && <p class="draft">DRAFT · halaman ini gak tayang di situs live</p>}
       <h1>{d.title}</h1>
       {d.description && <p class="lead">{d.description}</p>}
@@ -93,7 +93,7 @@ const jsonLd = {
       <section class="more" aria-labelledby="lainnya">
         <div class="more__head">
           <h2 id="lainnya">Projek lainnya</h2>
-          <a class="link-arrow" href="/projek/">Lihat semua <Icon name="arrow-right" size={16} /></a>
+          <a class="link-arrow" href="/project/">Lihat semua <Icon name="arrow-right" size={16} /></a>
         </div>
         <div class="more__grid">{lainnya.map((p) => <ProjectCard projek={p} />)}</div>
       </section>

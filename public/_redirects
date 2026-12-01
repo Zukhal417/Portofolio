@@ -1,0 +1,5 @@
+# URL lama (bahasa Indonesia) dialihkan permanen ke URL baru (bahasa Inggris)
+/projek            /project/          301
+/projek/*          /project/:splat    301
+/artikel           /article/          301
+/artikel/*         /article/:splat    301

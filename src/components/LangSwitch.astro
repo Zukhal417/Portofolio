@@ -1,0 +1,29 @@
+---
+// Tombol pindah bahasa. Pakai link biasa (bukan JavaScript) supaya Google bisa baca dua versi.
+interface Props {
+  current?: 'id' | 'en';
+  idHref?: string;
+  enHref?: string;
+  size?: 'sm' | 'md';
+}
+const { current = 'id', idHref = '/', enHref = '/en/', size = 'md' } = Astro.props;
+---
+<nav class:list={['lang', `lang--${size}`]} aria-label="Pilih bahasa">
+  <a href={idHref} hreflang="id" lang="id" aria-current={current === 'id' ? 'true' : undefined} title="Bahasa Indonesia">ID</a>
+  <a href={enHref} hreflang="en" lang="en" aria-current={current === 'en' ? 'true' : undefined} title="English">EN</a>
+</nav>
+
+<style>
+  .lang {
+    display: inline-flex; padding: 3px; gap: 2px;
+    border: 1px solid var(--border); border-radius: 999px; background: #fff;
+  }
+  .lang a {
+    display: grid; place-items: center; min-width: 38px; height: 30px; padding: 0 10px;
+    border-radius: 999px; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; color: var(--muted);
+    transition: background-color .15s ease, color .15s ease;
+  }
+  .lang a:hover { color: var(--text); }
+  .lang a[aria-current='true'] { background: var(--primary); color: #fff; }
+  .lang--sm a { min-width: 32px; height: 26px; padding: 0 8px; font-size: 12px; }
+</style>

@@ -10,7 +10,7 @@ interface Props {
 const { projek, eager = false } = Astro.props;
 const { title, description, role, date } = projek.data;
 ---
-<a class="pc" href={`/projek/${projek.id}/`}>
+<a class="pc" href={`/project/${projek.id}/`}>
   <div class="pc__media">
     <ProjectCover projek={projek} eager={eager} />
   </div>

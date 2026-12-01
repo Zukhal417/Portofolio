@@ -3,6 +3,7 @@ import '@fontsource-variable/inter';
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import Icon from '../components/Icon.astro';
+import LangSwitch from '../components/LangSwitch.astro';
 import profil from '../data/profil.json';
 import foto from '../assets/profile.png';
 
@@ -27,6 +28,9 @@ const {
   noindex = false,
 } = Astro.props;
 
+// Tombol ID | EN baru ditampilkan setelah halaman versi Inggris (/en/) siap.
+const VERSI_EN = false;
+
 const fullTitle = title ? `${title} · ${profil.nama}` : `${profil.nama} · ${profil.peran}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = await getImage({ src: foto, width: 600, height: 600, format: 'jpg' });
@@ -34,9 +38,9 @@ const ogImage = new URL(image ?? og.src, Astro.site);
 
 const nav = [
   { key: 'beranda', label: 'Beranda', href: '/', icon: 'home' },
-  { key: 'cari', label: 'Cari', href: '/artikel/#cari', icon: 'search' },
-  { key: 'projek', label: 'Projek', href: '/projek/', icon: 'briefcase' },
-  { key: 'artikel', label: 'Artikel', href: '/artikel/', icon: 'article' },
+  { key: 'cari', label: 'Cari', href: '/article/#cari', icon: 'search' },
+  { key: 'projek', label: 'Projek', href: '/project/', icon: 'briefcase' },
+  { key: 'artikel', label: 'Artikel', href: '/article/', icon: 'article' },
   { key: 'about', label: 'Tentang', href: '/#about', icon: 'user' },
   { key: 'kontak', label: 'Konsultasi', href: profil.kontakUrl, icon: 'message' },
 ] as const;
@@ -80,7 +84,10 @@ const nav = [
         </nav>
       </details>
       <a href="/" class="logo">asazukhal<span>.</span></a>
-      <a href="/artikel/#cari" aria-label="Cari artikel"><Icon name="search" size={22} /></a>
+      <div class="topbar__right">
+        {VERSI_EN && <LangSwitch size="sm" />}
+        <a href="/article/#cari" aria-label="Cari artikel"><Icon name="search" size={22} /></a>
+      </div>
     </header>
 
     <div class="shell">
@@ -114,11 +121,14 @@ const nav = [
 
       <!-- Sidebar (desktop) -->
       <aside class="side" aria-label="Info tambahan">
-        <form class="search" action="/artikel/" method="get" role="search">
+        <div class="side__top">
+        <form class="search" action="/article/" method="get" role="search">
           <Icon name="search" />
           <label class="sr-only" for="cari-side">Cari artikel atau projek</label>
           <input id="cari-side" name="q" type="search" placeholder="Cari artikel atau projek" />
         </form>
+        {VERSI_EN && <LangSwitch />}
+        </div>
 
         <section class="card">
           <h2 class="card__title">{profil.cta.judul}</h2>
@@ -132,7 +142,7 @@ const nav = [
         </section>
 
         <p class="side__links">
-          <a href="/#about">Tentang</a> · <a href="/projek/">Projek</a> · <a href="/artikel/">Artikel</a> ·
+          <a href="/#about">Tentang</a> · <a href="/project/">Projek</a> · <a href="/article/">Artikel</a> ·
           <a href={profil.kontakUrl}>Kontak</a>
           <br />© {new Date().getFullYear()} {profil.nama}
         </p>
@@ -150,6 +160,7 @@ const nav = [
         border-bottom: 1px solid var(--border);
         color: var(--primary);
       }
+      .topbar__right { display: flex; align-items: center; gap: 12px; }
       .logo { font-weight: 800; font-size: 18px; letter-spacing: -0.03em; color: var(--text); }
       .logo span { color: var(--accent); }
 
@@ -222,6 +233,8 @@ const nav = [
         }
       }
 
+      .side__top { display: flex; align-items: center; gap: 10px; }
+      .side__top .search { flex: 1; min-width: 0; }
       .search {
         display: flex; align-items: center; gap: 10px;
         padding: 12px 16px; border-radius: 999px;

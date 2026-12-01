@@ -13,7 +13,7 @@ export async function GET(context: APIContext) {
       title: a.data.title,
       description: a.data.description,
       pubDate: a.data.date,
-      link: `/artikel/${a.id}/`,
+      link: `/article/${a.id}/`,
       categories: a.data.tags,
     })),
     customData: '<language>id-id</language>',

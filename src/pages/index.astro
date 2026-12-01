@@ -2,12 +2,13 @@
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Post from '../components/Post.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import ProjectPost from '../components/ProjectPost.astro';
+import ArtikelPost from '../components/ArtikelPost.astro';
 import Icon from '../components/Icon.astro';
 import profil from '../data/profil.json';
 import { pengalaman, pendidikan } from '../data/pengalaman.json';
 import foto from '../assets/profile.png';
-import { getArtikel, menitBaca } from '../lib/artikel';
+import { getArtikel } from '../lib/artikel';
 import { getProjek, getProjekBeranda } from '../lib/projek';
 
 // Halaman awal narik otomatis: 4 projek unggulan + 3 artikel terbaru.
@@ -79,34 +80,27 @@ const tabs = [
   </section>
 
   <div id="posts">
+    {projek.map((p, i) => <ProjectPost projek={p} id={i === 0 ? 'work' : undefined} eager={i === 0} />)}
     {projek.length > 0 && (
-      <Post tab="work" label="Work" id="work" title="Projek Pilihan">
-        <div class="project-grid">{projek.map((p) => <ProjectCard projek={p} />)}</div>
-        <a class="link-arrow gap-top" href="/projek/">
+      <div class="more-row" data-tab="work">
+        <a class="link-arrow" href="/project/">
           Lihat semua projek{totalProjek > projek.length && ` (${totalProjek})`} <Icon name="arrow-right" size={16} />
         </a>
-      </Post>
+      </div>
     )}
 
-    <Post tab="articles" label="Articles" id="artikel" title="Artikel Terbaru">
-      {artikel.length > 0 ? (
-        <ul class="article-list">
-          {artikel.map((a) => (
-            <li>
-              <a href={`/artikel/${a.id}/`}>
-                <h3>{a.data.title}</h3>
-                <p>{a.data.tags[0] ?? 'Artikel'} · {menitBaca(a)} menit baca</p>
-              </a>
-            </li>
-          ))}
-        </ul>
-      ) : (
+    {artikel.length > 0 ? (
+      <>
+        {artikel.map((a, i) => <ArtikelPost artikel={a} id={i === 0 ? 'artikel' : undefined} />)}
+        <div class="more-row" data-tab="articles">
+          <a class="link-arrow" href="/article/">Lihat semua artikel <Icon name="arrow-right" size={16} /></a>
+        </div>
+      </>
+    ) : (
+      <Post tab="articles" label="Articles" id="artikel" title="Artikel">
         <p class="post__body">Artikel pertama lagi ditulis. Mampir lagi nanti, ya.</p>
-      )}
-      {artikel.length > 0 && (
-        <a class="link-arrow gap-top" href="/artikel/">Lihat semua artikel <Icon name="arrow-right" size={16} /></a>
-      )}
-    </Post>
+      </Post>
+    )}
 
     <Post tab="about" label="About" id="about" title="Tentang Saya">
       {profil.tentang.map((p) => <p class="post__body">{p}</p>)}
@@ -202,17 +196,10 @@ const tabs = [
 
   .gap-top { margin-top: 14px; }
 
-  .project-grid { display: grid; gap: 14px; }
-  @media (min-width: 560px) { .project-grid { grid-template-columns: 1fr 1fr; } }
+  .more-row { padding: 14px 20px 22px; border-top: 1px solid var(--border); }
 
 
 
-  .article-list { list-style: none; padding: 0; margin: 0; }
-  .article-list li + li { border-top: 1px solid var(--border); }
-  .article-list a { display: block; padding: 14px 0; }
-  .article-list h3 { font-size: 16px; line-height: 1.4; }
-  .article-list a:hover h3 { color: var(--primary); }
-  .article-list p { font-size: 13px; color: var(--muted); margin-top: 4px; }
 
   .xp { list-style: none; padding: 0; margin: 0; display: grid; gap: 22px; }
   .xp__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
