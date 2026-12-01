@@ -1,3 +1,14 @@
+/* Font cadangan yang ukurannya disamakan dengan Inter, dipakai selama Inter belum selesai dimuat.
+   Tanpa ini teks sempat tampil lebih kecil lalu "loncat" membesar waktu Inter masuk. */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Helvetica');
+  size-adjust: 105.5%;
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+}
+
 /* Token diambil dari desain FigCraft "CV - Asa Zukhal v2" */
 :root {
   --text: #0f172a;
@@ -21,7 +32,7 @@
   --rail: 220px;
   --side: 320px;
 
-  font-family: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: 'Inter Variable', Inter, 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color: var(--text);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;

@@ -1,5 +1,7 @@
 ---
 import '@fontsource-variable/inter';
+// file subset latin yang dipakai hampir semua teks; di-preload biar font gak telat datang (teks loncat ukuran)
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import Icon from '../components/Icon.astro';
@@ -67,6 +69,7 @@ const nav = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />

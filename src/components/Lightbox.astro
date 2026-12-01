@@ -1,7 +1,7 @@
 ---
 // Lightbox ala Behance: klik gambar ber-atribut data-zoom → layar gelap penuh,
-// gambar selebar layar (bisa di-scroll), klik gambar = perbesar 2x di titik yang diklik.
-// Panah kiri/kanan atau tombol untuk pindah gambar, Esc / tombol X / klik area gelap untuk tutup.
+// cuma gambar yang diklik (tanpa slide), selebar layar dan bisa di-scroll; klik gambar = perbesar 2x di titik yang diklik.
+// Esc / tombol X / klik area gelap untuk tutup.
 import Icon from './Icon.astro';
 import { t, type Lang } from '../i18n/ui';
 
@@ -12,14 +12,11 @@ const { lang = 'id' } = Astro.props;
 ---
 <dialog class="lb" aria-label={t(lang, 'project.study')}>
   <div class="lb__bar">
-    <span class="lb__count" aria-live="polite"></span>
     <div class="lb__tools">
       <button type="button" class="lb__btn" data-lb="zoom" aria-label={t(lang, 'lb.zoom')} title={t(lang, 'lb.zoom')}>
         <span class="lb__in"><Icon name="zoom-in" size={20} /></span>
         <span class="lb__out"><Icon name="zoom-out" size={20} /></span>
       </button>
-      <button type="button" class="lb__btn" data-lb="prev" aria-label={t(lang, 'lb.prev')} title={t(lang, 'lb.prev')}><Icon name="arrow-left" size={20} /></button>
-      <button type="button" class="lb__btn" data-lb="next" aria-label={t(lang, 'lb.next')} title={t(lang, 'lb.next')}><Icon name="arrow-right" size={20} /></button>
       <button type="button" class="lb__btn" data-lb="close" aria-label={t(lang, 'lb.close')} title={t(lang, 'lb.close')}><Icon name="x" size={22} /></button>
     </div>
   </div>
@@ -35,11 +32,10 @@ const { lang = 'id' } = Astro.props;
   if (dlg && items.length) {
     const scroller = dlg.querySelector<HTMLElement>('.lb__scroll')!;
     const img = dlg.querySelector<HTMLImageElement>('.lb__img')!;
-    const count = dlg.querySelector<HTMLElement>('.lb__count')!;
     let index = 0;
 
     const show = (n: number) => {
-      index = (n + items.length) % items.length;
+      index = n;
       const a = items[index];
       dlg.classList.remove('is-zoom');
       // Tampilkan dulu versi biasa (sudah ada di cache), lalu ganti ke versi 2x begitu selesai dimuat.
@@ -51,7 +47,6 @@ const { lang = 'id' } = Astro.props;
         hi.onload = () => { if (items[index] === a) img.src = full; };
         hi.src = full;
       }
-      count.textContent = `${index + 1} / ${items.length}`;
       scroller.scrollTo(0, 0);
     };
 
@@ -88,13 +83,9 @@ const { lang = 'id' } = Astro.props;
       if (e.target === scroller) dlg.close();
     });
     dlg.querySelector('[data-lb="zoom"]')?.addEventListener('click', () => toggleZoom());
-    dlg.querySelector('[data-lb="prev"]')?.addEventListener('click', () => show(index - 1));
-    dlg.querySelector('[data-lb="next"]')?.addEventListener('click', () => show(index + 1));
     dlg.querySelector('[data-lb="close"]')?.addEventListener('click', () => dlg.close());
     dlg.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') show(index + 1);
-      else if (e.key === 'ArrowLeft') show(index - 1);
-      else if (e.key === '+' || e.key === '=' || e.key === '-') toggleZoom();
+      if (e.key === '+' || e.key === '=' || e.key === '-') toggleZoom();
     });
     dlg.addEventListener('close', () => {
       document.documentElement.classList.remove('lb-open');
@@ -112,11 +103,10 @@ const { lang = 'id' } = Astro.props;
   .lb::backdrop { background: transparent; }
   .lb__bar {
     position: absolute; top: 0; left: 0; right: 0; z-index: 2;
-    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    display: flex; justify-content: flex-end; align-items: center; gap: 12px;
     padding: 12px 16px; background: linear-gradient(rgba(10, 12, 18, 0.85), rgba(10, 12, 18, 0));
     pointer-events: none;
   }
-  .lb__count { font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, 0.8); font-variant-numeric: tabular-nums; }
   .lb__tools { display: flex; gap: 8px; pointer-events: auto; }
   .lb__btn {
     display: grid; place-items: center; width: 42px; height: 42px; border-radius: 999px;
