@@ -1,7 +1,6 @@
 ---
 // Satu artikel = satu postingan di feed beranda.
 import Post from './Post.astro';
-import Icon from './Icon.astro';
 import { menitBaca, tanggal, type Artikel } from '../lib/artikel';
 import { t, type Lang } from '../i18n/ui';
 
@@ -17,17 +16,15 @@ const href = `/article/${artikel.id}/`;
 <Post tab="articles" label={`Articles · ${tanggal(d.date, lang)}`} id={id} title={d.title} href={href}>
   {d.description && <p class="post__body">{d.description}</p>}
   {d.cover && (
-    <a class="ap__media" href={href} tabindex="-1" aria-hidden="true">
+    <div class="ap__media">
       <img src={d.cover} alt="" loading="lazy" width="1200" height="630" />
-    </a>
+    </div>
   )}
   <p class="ap__meta">{[d.tags[0], `${menitBaca(artikel)} ${t(lang, 'article.minutes')}`, t(lang, 'article.langNote')].filter(Boolean).join(' · ')}</p>
-  <a class="link-arrow ap__more" href={href}>{t(lang, 'article.read')} <Icon name="arrow-right" size={16} /><span class="sr-only"> {d.title}</span></a>
 </Post>
 
 <style>
   .ap__media { display: block; margin-top: 14px; overflow: hidden; border-radius: var(--radius-md); border: 1px solid var(--border); }
   .ap__media img { width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; }
   .ap__meta { font-size: 13px; color: var(--muted); margin-top: 10px; }
-  .ap__more { margin-top: 10px; }
 </style>
