@@ -13,7 +13,7 @@ I designed it first, then built it as a lightweight web app for phones. The data
 The three main screens: the room list, the summary, and the record payment form. The summary is the first screen the owner opens. It shows money received this month, occupied rooms, unpaid bills, and who needs a reminder.
 
 ### 2. Overview
-The app only has to answer two questions: who hasn't paid, and how much came in this month. Both answers should take seconds. I handled the design and the code myself. The next images follow the order I worked in, from Empathize to Test.
+The app only has to answer two questions: who hasn't paid, and how much came in this month. Both answers should take seconds. I handled the design and the code myself. The type, colors, and components are their own case study, Kos Design System. The next images follow the order I worked in, from Empathize to Test.
 
 ### 3. Persona
 Only two people use it. The owner wants to open the app and see who's late and how much profit the month made, without paying for a subscription.
@@ -33,17 +33,11 @@ Everything connects to one home screen: rooms, tenants, bills, payments, daily s
 
 The most common flow: check the late list, pick the tenant, send a WhatsApp reminder, then record the payment. A full payment marks the bill as paid. A partial payment keeps the rest on record. The receipt goes out over WhatsApp, and the money report updates itself.
 
-### 7. Type and color
-One typeface, Inter, in three sizes: 24px for page titles, 17px for card titles, and 16px for form fields. Teal is the main color, yellow is the accent, and six pastels group the content. Status like "late" or "paid" is always written out, not shown by color alone.
-
-### 8. Components
-The pieces reused on every screen: buttons, status labels, number cards, and room tiles. A room tile's color follows its status: pink when late, green when paid, gray when empty. Spacing uses steps of 4, from 4 to 32px.
-
-### 9. App screens
+### 7. App screens
 Six main screens, each with one job. Home is the summary. Rooms lists rooms by building and floor. Bills separates overdue bills from the ones due this week. Tenant holds the profile and payment history. Record payment handles full or partial payments. Payment proof is where incoming transfers get accepted or rejected.
 
-### 10. Targets
+### 8. Targets
 Four checks for every screen. Who hasn't paid is visible in under 5 seconds. The owner's mother can record a payment without help. The profit report needs no manual math. One screen, one job. These are design targets, not measured results.
 
-### 11. Result
+### 9. Result
 Server cost is Rp0 a month because the app runs on a free plan. Pages are targeted at under 50 KB, and the first version already has 16 features. Pages are built on the server with almost no JavaScript, so they still load on a weak signal and an old phone.

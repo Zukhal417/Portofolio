@@ -13,7 +13,7 @@ Candidates register, take the test, and their results are recorded right away. N
 The app's two main screens. The first is a question page from the "Pronunciation & Vocabulary" section: a multiple-choice question with audio that can only be played 3 times, plus a timer. The second is the result report: the score (92 out of 100 in this example), the recommended class, and a short assessment summary.
 
 ### 2. Overview
-Sales staff used to guess which class fit each candidate. The answer was a placement test that gives every candidate an objective level. There's also an exam builder, so admins can change the test without code. The work had five stages, from Empathize to Test.
+Sales staff used to guess which class fit each candidate. The answer was a placement test that gives every candidate an objective level. There's also an exam builder, so admins can change the test without code. The work had four stages, from Empathize to Prototype. The load and security audit is its own case study, Load & Security Audit.
 
 ### 3. Persona
 I designed for two people. The candidate doesn't want to pay for a class that's too easy or too hard. They also don't want to lose progress or get confused by the timer. They take the test on a phone or a lab computer.
@@ -37,12 +37,5 @@ The sign-up form has only three fields and needs no account. The result page giv
 
 Admins get their own exam builder. It has the list of sections (Listening, Reading, Grammar & Structure), topics and questions you can reorder, and a question editor with one correct answer key. The colors are blue, yellow, pink, and dark ink, plus a font pairing.
 
-### 7. Load and security audit
-The target was 50 to 100 candidates taking the test at once on shared hosting. Every fix came with a test that fails if the fix is undone.
-
-The results: 243 automated tests passing (up from 150). The database write ceiling went up 6 times, from about 35 to about 210 per second. Queries to score one attempt dropped from 86 to 46.
-
-There was also a hole that let a score reach 440. It's closed now, so the maximum stays at 100. That one is a security finding, not a speed one.
-
-### 8. Closing
+### 7. Closing
 The closing slide with my name and site. Names and emails on all the screens are sample data, not real candidates.

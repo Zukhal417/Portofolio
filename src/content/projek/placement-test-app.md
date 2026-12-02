@@ -18,7 +18,6 @@ caseStudy:
   - /images/case-study/placement-test-app/04-define-problem.webp
   - /images/case-study/placement-test-app/05-ideate-flow.webp
   - /images/case-study/placement-test-app/06-prototype.webp
-  - /images/case-study/placement-test-app/07-test-audit.webp
   - /images/case-study/placement-test-app/08-thanks.webp
 ---
 
@@ -32,7 +31,7 @@ Calon siswa daftar, ngerjain tes, dan hasilnya langsung tercatat. Nama dan email
 Dua layar utama aplikasinya. Yang pertama halaman soal dari bagian "Pronunciation & Vocabulary": soal pilihan ganda dengan audio yang cuma bisa diputar 3 kali, plus timer. Yang kedua laporan hasil: skor (contohnya 92 dari 100), kelas yang direkomendasikan, dan ringkasan penilaian.
 
 ### 2. Ringkasan
-Dulu tim sales nebak-nebak kelas mana yang cocok buat calon siswa. Solusinya tes penempatan yang ngasih level objektif ke tiap calon siswa. Ada juga pengatur ujian, jadi admin bisa ubah tesnya tanpa ngoding. Kerjanya lima tahap, dari Empathize sampai Test.
+Dulu tim sales nebak-nebak kelas mana yang cocok buat calon siswa. Solusinya tes penempatan yang ngasih level objektif ke tiap calon siswa. Ada juga pengatur ujian, jadi admin bisa ubah tesnya tanpa ngoding. Kerjanya empat tahap, dari Empathize sampai Prototype. Audit beban dan keamanannya aku bahas di projek terpisah, Load & Security Audit.
 
 ### 3. Persona
 Ada dua orang yang aku pikirin. Calon siswa gak mau bayar kelas yang terlalu gampang atau terlalu susah. Dia juga gak mau progresnya hilang atau bingung sama timer. Tesnya dikerjain lewat HP atau komputer lab.
@@ -56,12 +55,5 @@ Form daftarnya cuma tiga isian dan gak perlu bikin akun. Halaman hasil ngasih sk
 
 Admin punya pengatur ujian sendiri. Isinya daftar section (Listening, Reading, Grammar & Structure), topik dan soal yang bisa disusun ulang, dan form edit soal dengan satu kunci jawaban benar. Warnanya biru, kuning, pink, dan gelap, plus pasangan font yang dipakai.
 
-### 7. Audit beban dan keamanan
-Targetnya 50 sampai 100 calon siswa bisa ngerjain bareng di shared hosting. Tiap perbaikan dikasih tes yang bakal gagal kalau perbaikannya dibatalin.
-
-Hasilnya, 243 tes otomatis lolos (sebelumnya 150). Batas tulis database naik 6 kali, dari sekitar 35 jadi sekitar 210 per detik. Query buat menilai satu percobaan turun dari 86 jadi 46.
-
-Ada juga celah yang bikin skor bisa tembus 440. Celah itu udah ketutup, jadi skor maksimal tetap 100. Yang ini temuan keamanan, bukan soal kecepatan.
-
-### 8. Penutup
+### 7. Penutup
 Slide penutup dengan nama dan alamat situsku. Nama dan email di semua layar itu data contoh, bukan data calon siswa beneran.
