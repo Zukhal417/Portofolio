@@ -95,9 +95,9 @@ const tabs = [
     )}
 
     <!-- Artikel -->
+    <SortBar tab="articles" dates={artikel.map((a) => a.data.date)} featured lang={lang} />
     {artikel.length > 0 ? (
       <>
-        <SortBar tab="articles" dates={artikel.map((a) => a.data.date)} lang={lang} />
         {artikel.map((a, i) => (
           <ArtikelPost artikel={a} tab={di(i, RINGKAS.artikel, 'articles')} id={i === 0 ? 'artikel' : undefined} lang={lang} />
         ))}
