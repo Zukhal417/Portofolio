@@ -143,8 +143,8 @@ const nav = [
         <slot />
         <footer class="feed__foot">
           <p>
-            <a href={profil.kontakUrl}>{profil.kontakLabel}</a> ·
-            <a href={`https://instagram.com/${profil.instagram}`} rel="me noopener" target="_blank">Instagram</a> ·
+            <a href={profil.kontakUrl}>{profil.kontakLabel}</a>{' · '}
+            <a href={`https://instagram.com/${profil.instagram}`} rel="me noopener" target="_blank">Instagram</a>{' · '}
             <a href={`https://www.linkedin.com/in/${profil.linkedin}/`} rel="me noopener" target="_blank">LinkedIn</a>
           </p>
           <p>© {new Date().getFullYear()} {profil.nama} · asazukhal.me</p>
@@ -169,7 +169,15 @@ const nav = [
           <a class="btn btn--primary btn--block" href={profil.kontakUrl}>{profil.cta.tombol}</a>
         </section>
 
-
+        <!-- Footer versi desktop: di bawah kartu konsultasi (di HP tetap di bawah feed) -->
+        <footer class="side__links">
+          <p>
+            <a href={profil.kontakUrl}>{profil.kontakLabel}</a>{' · '}
+            <a href={`https://instagram.com/${profil.instagram}`} rel="me noopener" target="_blank">Instagram</a>{' · '}
+            <a href={`https://www.linkedin.com/in/${profil.linkedin}/`} rel="me noopener" target="_blank">LinkedIn</a>
+          </p>
+          <p>© {new Date().getFullYear()} {profil.nama} · asazukhal.me</p>
+        </footer>
       </aside>
     </div>
 
@@ -251,6 +259,7 @@ const nav = [
           display: flex; flex-direction: column; gap: 16px;
           position: sticky; top: 0; align-self: start; padding: 56px 0 40px;
         }
+        .feed__foot { display: none; }
       }
 
       .side__top { display: flex; align-items: center; gap: 10px; }
@@ -267,7 +276,7 @@ const nav = [
       .card__title { font-size: 20px; line-height: 1.28; letter-spacing: -0.01em; margin-bottom: 10px; }
       .card__title--sm { font-size: 17px; margin-bottom: 14px; }
       .card__text { font-size: 15px; color: var(--text-2); margin-bottom: 18px; }
-      .side__links { font-size: 13px; color: var(--muted); line-height: 1.8; }
+      .side__links { padding: 0 8px; font-size: 13px; color: var(--muted); line-height: 1.8; }
       .side__links a:hover { color: var(--text); }
     </style>
     <script>
