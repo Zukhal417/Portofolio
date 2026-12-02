@@ -5,19 +5,24 @@
       "periode": "Jul 2026 – Present",
       "peran": "Product Manager & Frontend Developer",
       "poin": [
-        "Plan features and priorities for the English learning apps, from idea to release.",
-        "Build the frontend in React and Tailwind, including Repeat, a shadowing app.",
-        "Work between design, backend, and content so every release ships complete."
+        "Decide which features the English learning apps build first, then take them all the way to release and real users.",
+        "Act as the bridge between design, backend, and content, so every release ships complete, not half done.",
+        "Rebuilt the About page and blog of kampunginggris.ai, from design to launch."
       ]
     },
     {
       "perusahaan": "Kelas Bahasa",
-      "periode": "Nov 2025 – Present",
+      "periode": "Apr 2025 – Present",
       "peran": "SEO Specialist & WordPress Developer",
       "poin": [
-        "Grew Google Search clicks from 1.03K to 8.3K a month between August and November 2025.",
-        "Grew referring domains from 80 to 229 and brought in about 50 leads a month.",
-        "Build and maintain the WordPress site and its landing pages."
+        "Started as a freelance content writer (April to October 2025), then took over SEO and WordPress from November 2025.",
+        "Grew Google clicks 8x in four months, from 1.03K to 8.3K a month (August to November 2025).",
+        "Over the same period, organic sessions in GA4 rose from 538 to 7,336 a month.",
+        "Cut 61 dictionary pages that drew traffic but no sales, so Google sees the site as a course, not a dictionary.",
+        "Got 168 URLs passing Core Web Vitals on mobile and desktop, and kept them green after the site was rebuilt.",
+        "Wrote SEO articles and landing page copy that steer readers to the course programs, with keyword research and a content brief before each one.",
+        "Cleaned up GA4 tracking so only real form submissions and chat clicks count. Since order tracking went live, it has recorded 126 orders in 7 weeks (October to mid November 2026).",
+        "Build and run the WordPress site and its landing pages."
       ]
     },
     {
@@ -25,9 +30,11 @@
       "periode": "Nov 2025 – Present",
       "peran": "SEO Specialist & WordPress Developer",
       "poin": [
-        "Do keyword research, content planning, and technical SEO audits.",
-        "Build and maintain the WordPress site and its landing pages.",
-        "Redesigned the homepage, from moodboard to motion spec."
+        "Doubled organic sessions in GA4 in eight months, from 2,259 to 4,589 a month (December 2025 to August 2026).",
+        "Fixed redirects, structured data, and page speed until 550 URLs passed Core Web Vitals on desktop.",
+        "Found a consultation form that saved data and then errored, and fixed it so every lead is counted once in GA4.",
+        "Redesigned the homepage from 6 design directions to a final version, complete with an animation spec.",
+        "Do keyword research and content planning, and run the WordPress site and its landing pages."
       ]
     },
     {
@@ -35,18 +42,10 @@
       "periode": "Jul 2026 – Nov 2026",
       "peran": "SEO Content Writer · Contract",
       "poin": [
-        "Wrote 438 SEO articles (about 430,000 words) for six agency clients in optics, gold, property, car rental, and water heaters.",
-        "Took each article from keyword to plagiarism check to indexing, and reported it to the team every day.",
-        "On a new optics site, my 42 articles brought in 75% of its Google impressions within two months."
-      ]
-    },
-    {
-      "perusahaan": "Kelas Bahasa",
-      "periode": "Apr 2025 – Oct 2025",
-      "peran": "Content Writer · Freelance",
-      "poin": [
-        "Wrote SEO articles and landing page copy for English courses.",
-        "Did keyword research and wrote a content brief for every article."
+        "Wrote 438 SEO articles in 4.5 months, about 430,000 words, for six clients in optics, gold, property, car rental, and water heaters.",
+        "On a brand new optics site, my 42 articles brought in 75% of its Google impressions in just two months.",
+        "Articles averaged about 1,100 words, and every one passed a plagiarism check before publishing.",
+        "Owned every article from keyword research to confirming it was indexed, and reported to the team daily."
       ]
     },
     {
@@ -54,8 +53,8 @@
       "periode": "Jan 2025 – Mar 2025",
       "peran": "Web Content Writer Intern",
       "poin": [
-        "Wrote SEO articles on digital marketing and business topics.",
-        "Researched keywords and planned the structure of each article."
+        "Started my SEO career writing articles on digital marketing and business.",
+        "Researched keywords and planned the structure of each article before writing."
       ]
     },
     {
@@ -71,7 +70,7 @@
       "periode": "Aug 2022 – Dec 2022",
       "peran": "UI Designer Intern",
       "poin": [
-        "Designed web and mobile screens in Figma, from user flows and wireframes to high-fidelity prototypes."
+        "Designed web and mobile apps in Figma, from user flows and wireframes to high-fidelity prototypes."
       ]
     },
     {
@@ -79,7 +78,7 @@
       "periode": "Jan 2022 – Feb 2022",
       "peran": "Web UI Designer Intern",
       "poin": [
-        "Designed website layouts in Figma and built them as a responsive WordPress site with Elementor."
+        "Designed websites in Figma, then built them myself as responsive WordPress sites with Elementor."
       ]
     }
   ],

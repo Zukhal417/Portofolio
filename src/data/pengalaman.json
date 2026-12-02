@@ -5,18 +5,23 @@
       "periode": "Jul 2026 – Sekarang",
       "peran": "Product Manager & Frontend Developer",
       "poin": [
-        "Nyusun fitur dan prioritas aplikasi belajar bahasa Inggris, dari ide sampai rilis.",
-        "Bikin frontend pakai React dan Tailwind, termasuk Repeat, aplikasi latihan shadowing.",
-        "Jadi penghubung antara desain, backend, dan konten biar tiap rilis keluar utuh."
+        "Nentuin fitur apa yang dibikin duluan di aplikasi belajar bahasa Inggris, lalu ngawal sampai rilis dan dipakai pengguna.",
+        "Jadi jembatan antara desain, backend, dan tim konten, biar tiap rilis keluar lengkap, bukan setengah jadi.",
+        "Rombak halaman Tentang dan blog kampunginggris.ai, dari desain sampai tayang."
       ]
     },
     {
       "perusahaan": "Kelas Bahasa",
-      "periode": "Nov 2025 – Sekarang",
+      "periode": "Apr 2025 – Sekarang",
       "peran": "SEO Specialist & WordPress Developer",
       "poin": [
-        "Naikin klik dari Google Search dari 1,03 rb jadi 8,3 rb per bulan antara Agustus dan November 2025.",
-        "Naikin referring domain dari 80 jadi 229, dan bawa sekitar 50 leads per bulan.",
+        "Mulai sebagai content writer freelance (April sampai Oktober 2025), lalu pegang SEO dan WordPress sejak November 2025.",
+        "Bikin klik dari Google naik 8 kali dalam 4 bulan, dari 1,03 rb jadi 8,3 rb per bulan (Agustus sampai November 2025).",
+        "Di periode yang sama, sesi organik di GA4 naik dari 538 jadi 7.336 per bulan.",
+        "Berani mangkas 61 halaman kamus yang rame tapi gak jualan, biar Google ngenalin situsnya sebagai tempat kursus.",
+        "Bawa 168 URL lolos Core Web Vitals di mobile dan desktop, dan tetap hijau setelah situsnya dibangun ulang.",
+        "Nulis artikel SEO dan copy landing page yang ngarahin pembaca ke program kursus, dengan riset keyword dan brief konten dulu sebelum nulis.",
+        "Ngerapiin pelacakan GA4 biar yang kehitung cuma form yang beneran terkirim dan klik ke chat. Sejak pelacakan order dipasang, tercatat 126 pesanan dalam 7 minggu (Oktober sampai pertengahan November 2026).",
         "Bangun dan ngurus situs WordPress beserta landing page-nya."
       ]
     },
@@ -25,9 +30,11 @@
       "periode": "Nov 2025 – Sekarang",
       "peran": "SEO Specialist & WordPress Developer",
       "poin": [
-        "Riset keyword, nyusun rencana konten, dan audit SEO teknis.",
-        "Bangun dan ngurus situs WordPress beserta landing page-nya.",
-        "Desain ulang halaman awal, dari moodboard sampai spesifikasi animasi."
+        "Sesi organik di GA4 naik 2 kali dalam 8 bulan, dari 2.259 jadi 4.589 per bulan (Desember 2025 sampai Agustus 2026).",
+        "Benerin redirect, data terstruktur, dan kecepatan halaman sampai 550 URL lolos Core Web Vitals di desktop.",
+        "Nemuin form konsultasi yang nyimpen data tapi error, terus benerin biar tiap lead tercatat sekali di GA4.",
+        "Desain ulang halaman awal dari 6 arah desain sampai versi final, lengkap dengan spesifikasi animasinya.",
+        "Riset keyword, nyusun rencana konten, dan ngurus situs WordPress beserta landing page-nya."
       ]
     },
     {
@@ -35,18 +42,10 @@
       "periode": "Jul 2026 – Nov 2026",
       "peran": "SEO Content Writer · Kontrak",
       "poin": [
-        "Nulis 438 artikel SEO (sekitar 430.000 kata) buat enam klien agensi di bidang optik, emas, properti, rental mobil, dan pemanas air.",
-        "Pegang tiap artikel dari keyword, cek plagiasi, sampai indexing, lalu lapor ke tim tiap hari.",
-        "Di satu situs optik baru, 42 artikelku nyumbang 75% tayangan Google-nya dalam dua bulan."
-      ]
-    },
-    {
-      "perusahaan": "Kelas Bahasa",
-      "periode": "Apr 2025 – Okt 2025",
-      "peran": "Content Writer · Freelance",
-      "poin": [
-        "Nulis artikel SEO dan copy landing page buat kursus bahasa Inggris.",
-        "Riset keyword dan bikin brief konten buat tiap artikel."
+        "Nulis 438 artikel SEO dalam 4,5 bulan, sekitar 430.000 kata, buat enam klien: optik, emas, properti, rental mobil, dan pemanas air.",
+        "Di situs optik yang baru jalan, 42 artikelku nyumbang 75% tayangan Google-nya cuma dalam dua bulan.",
+        "Rata-rata artikelnya sekitar 1.100 kata, dan tiap artikel dicek plagiasinya sebelum terbit.",
+        "Pegang tiap artikel dari riset keyword sampai mastiin udah terindeks Google, lalu lapor ke tim tiap hari."
       ]
     },
     {
@@ -54,8 +53,8 @@
       "periode": "Jan 2025 – Mar 2025",
       "peran": "Magang Web Content Writer",
       "poin": [
-        "Nulis artikel SEO soal digital marketing dan bisnis.",
-        "Riset keyword dan nyusun struktur tiap artikel."
+        "Mulai karier SEO dengan nulis artikel soal digital marketing dan bisnis.",
+        "Riset keyword dan nyusun struktur tiap artikel sebelum ditulis."
       ]
     },
     {
@@ -71,7 +70,7 @@
       "periode": "Agu 2022 – Des 2022",
       "peran": "Magang UI Designer",
       "poin": [
-        "Desain layar web dan mobile di Figma, dari user flow dan wireframe sampai prototipe high-fidelity."
+        "Desain aplikasi web dan mobile di Figma, dari alur pengguna dan wireframe sampai prototipe high-fidelity."
       ]
     },
     {
@@ -79,7 +78,7 @@
       "periode": "Jan 2022 – Feb 2022",
       "peran": "Magang Web UI Designer",
       "poin": [
-        "Desain layout website di Figma, lalu dibangun jadi situs WordPress responsif pakai Elementor."
+        "Desain website di Figma, lalu aku bangun sendiri jadi situs WordPress yang responsif pakai Elementor."
       ]
     }
   ],
