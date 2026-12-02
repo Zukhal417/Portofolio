@@ -37,7 +37,7 @@ Tiga layar dari versi baru. Beranda punya kartu "Lanjutkan" ke kelas terakhir, u
 Katalog kelasnya dikelompokin per tema, ditemenin maskot katak. Nama pengguna di layar cuma data contoh.
 
 ### 2. Ringkasan
-Banyak pelajar bisa baca bahasa Inggris, tapi langsung kaku pas harus ngomong. Jadi aku ambil fitur yang paling sering dipakai di aplikasi belajar yang lebih besar, yaitu shadowing, lalu aku bangun ulang jadi aplikasi sederhana buat pemula. Bentuknya web app buat HP. Gambar berikutnya ngikutin lima tahap kerja.
+Banyak pelajar bisa baca bahasa Inggris, tapi langsung kaku pas harus ngomong. Jadi aku ambil fitur yang paling sering dipakai di aplikasi belajar yang lebih besar, yaitu shadowing, lalu aku bangun ulang jadi aplikasi sederhana buat pemula. Bentuknya web app buat HP. Gambar berikutnya ngikutin lima tahap kerja. Aplikasi besarnya aku bahas di projek terpisah, Learn English from YouTube.
 
 ### 3. Persona
 Persona pertama pelajar pemula yang pemalu. Dia bisa baca kalimatnya, tapi gak tahu bunyinya kayak gimana. Dia pengen kedengeran natural, latihan sendiri tanpa tekanan, dan tahu kalau dia makin bagus. Yang bikin dia kesel: audio buku yang kaku, aplikasi yang cuma bilang benar atau salah, dan video asli yang kepanjangan.

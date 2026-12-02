@@ -15,7 +15,7 @@ Three screens from the new version. The home screen has a "Lanjutkan" (continue)
 The class catalog is grouped by theme, with a frog mascot. The user name on screen is sample data.
 
 ### 2. Overview
-Many learners can read English but freeze when they have to speak. So I took the most used feature of a bigger learning app, shadowing, and rebuilt it as a simple app for beginners. It's a mobile web app. The next images follow the five stages of the process.
+Many learners can read English but freeze when they have to speak. So I took the most used feature of a bigger learning app, shadowing, and rebuilt it as a simple app for beginners. It's a mobile web app. The next images follow the five stages of the process. The bigger app is its own case study, Learn English from YouTube.
 
 ### 3. Personas
 The first persona is a shy beginner. They can read the sentence but don't know how it should sound. They want to sound natural, practice alone without pressure, and see that they're improving. What frustrates them: stiff textbook audio, apps that only say right or wrong, and real videos that run too long.
