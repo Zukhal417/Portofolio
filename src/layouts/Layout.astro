@@ -58,8 +58,9 @@ const L = (path: string) => localePath(lang, path);
 const nav = [
   { key: 'beranda', label: t(lang, 'nav.home'), href: L('/'), icon: 'home' },
   { key: 'cari', label: t(lang, 'nav.search'), href: '/article/#cari', icon: 'search' },
-  { key: 'projek', label: t(lang, 'nav.project'), href: L('/project/'), icon: 'briefcase' },
-  { key: 'artikel', label: t(lang, 'nav.article'), href: '/article/', icon: 'article' },
+  // Projek & Artikel buka tab Work / Articles di beranda (bukan halaman daftar terpisah).
+  { key: 'projek', label: t(lang, 'nav.project'), href: L('/') + '#work', icon: 'briefcase' },
+  { key: 'artikel', label: t(lang, 'nav.article'), href: L('/') + '#artikel', icon: 'article' },
   { key: 'about', label: t(lang, 'nav.about'), href: L('/') + '#about', icon: 'user' },
   { key: 'kontak', label: t(lang, 'nav.contact'), href: profil.kontakUrl, icon: 'message' },
 ] as const;
@@ -269,5 +270,11 @@ const nav = [
       .side__links { font-size: 13px; color: var(--muted); line-height: 1.8; }
       .side__links a:hover { color: var(--text); }
     </style>
+    <script>
+      // Tutup menu HP setelah pilih item (penting buat link tab di beranda yang tidak pindah halaman).
+      document.querySelectorAll<HTMLAnchorElement>('.menu__panel a').forEach((a) =>
+        a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')),
+      );
+    </script>
   </body>
 </html>

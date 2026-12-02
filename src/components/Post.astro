@@ -17,10 +17,12 @@ interface Props {
   href?: string;
   /** level judul, default h2 */
   as?: 'h1' | 'h2';
+  /** tanggal projek/artikel, dipakai buat urutkan Terbaru/Terlama di beranda */
+  date?: Date;
 }
-const { tab, label, pinned = false, id, title, href, as: Heading = 'h2' } = Astro.props;
+const { tab, label, pinned = false, id, title, href, as: Heading = 'h2', date } = Astro.props;
 ---
-<article class:list={['post', { 'post--link': href }]} data-tab={tab} id={id}>
+<article class:list={['post', { 'post--link': href }]} data-tab={tab} id={id} data-date={date?.toISOString()}>
   <Image src={foto} alt="" width={36} height={36} densities={[1, 2]} class="post__avatar" />
   <div class="post__main">
     <p class="post__meta">

@@ -8,6 +8,7 @@ import ProjectPost from '../components/ProjectPost.astro';
 import ArtikelPost from '../components/ArtikelPost.astro';
 import ExperiencePost from '../components/ExperiencePost.astro';
 import MoreRow from '../components/MoreRow.astro';
+import SortBar from '../components/SortBar.astro';
 import { getProfil } from '../lib/profil';
 import { t, localePath, type Lang } from '../i18n/ui';
 import { pengalaman } from '../data/pengalaman.json';
@@ -85,16 +86,18 @@ const tabs = [
     </Post>
 
     <!-- Projek -->
+    <SortBar tab="work" dates={projek.map((p) => p.data.date)} featured lang={lang} />
     {projek.map((p, i) => (
       <ProjectPost projek={p} tab={di(i, RINGKAS.projek, 'work')} id={i === 0 ? 'work' : undefined} eager={i === 0} lang={lang} />
     ))}
     {projek.length > RINGKAS.projek && (
-      <MoreRow label={t(lang, 'showAll.projects') + jumlah(projek.length)} href={L('/project/')} openTab="work" />
+      <MoreRow label={t(lang, 'showAll.projects') + jumlah(projek.length)} href={L('/') + '#work'} openTab="work" />
     )}
 
     <!-- Artikel -->
     {artikel.length > 0 ? (
       <>
+        {artikel.length > 1 && <SortBar tab="articles" dates={artikel.map((a) => a.data.date)} lang={lang} />}
         {artikel.map((a, i) => (
           <ArtikelPost artikel={a} tab={di(i, RINGKAS.artikel, 'articles')} id={i === 0 ? 'artikel' : undefined} lang={lang} />
         ))}
@@ -127,11 +130,15 @@ const tabs = [
   const tombol = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
   const tabs = document.querySelector<HTMLElement>('.tabs');
 
-  function pilih(filter: string, gulir = false) {
+  function pilih(filter: string, gulir = false, halus = true) {
     if (!wadah) return;
     wadah.dataset.active = filter;
     tombol.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.filter === filter)));
-    if (gulir && tabs) window.scrollTo({ top: tabs.getBoundingClientRect().top + window.scrollY - 8, behavior: 'smooth' });
+    if (gulir && tabs) {
+      // di HP ada topbar sticky; offsetHeight-nya 0 di desktop karena disembunyikan
+      const atas = document.querySelector<HTMLElement>('.topbar')?.offsetHeight ?? 0;
+      window.scrollTo({ top: tabs.getBoundingClientRect().top + window.scrollY - atas - 8, behavior: halus ? 'smooth' : 'auto' });
+    }
   }
 
   tombol.forEach((b) => b.addEventListener('click', () => pilih(b.dataset.filter ?? 'all')));
@@ -145,14 +152,77 @@ const tabs = [
   );
 
   // Link langsung ke #about / #work / #artikel: buka tab (selain All) yang berisi target itu.
-  function dariHash() {
+  function dariHash(halus = true) {
     const target = location.hash ? document.querySelector<HTMLElement>(location.hash) : null;
     const daftar = target?.closest<HTMLElement>('[data-tab]')?.dataset.tab?.split(' ') ?? [];
     const tab = daftar.find((x) => x !== 'all');
-    if (tab) pilih(tab);
+    // gulir ke deretan tab biar judul tab kelihatan, bukan langsung ke postingan pertama
+    if (tab) pilih(tab, true, halus);
   }
-  window.addEventListener('hashchange', dariHash);
-  dariHash();
+  window.addEventListener('hashchange', () => dariHash());
+  if (location.hash) {
+    dariHash(false);
+    // browser baru lompat ke anchor setelah halaman selesai dimuat; geser lagi ke judul tab sesudahnya
+    window.addEventListener('load', () => requestAnimationFrame(() => dariHash(false)), { once: true });
+  }
+
+  // Urutkan + rentang tanggal Work/Articles. Urutan cuma lewat CSS order (--o) dan yang di luar rentang
+  // dapat data-out; DOM tidak dipindah, jadi tab All tidak ikut berubah.
+  // "featured" = urutan asli dari build (artikel memang sudah urut terbaru).
+  document.querySelectorAll<HTMLElement>('[data-sort]').forEach((bar) => {
+    const tab = bar.dataset.sort;
+    const posts = Array.from(wadah?.querySelectorAll<HTMLElement>(`:scope > [data-tab~="${tab}"][data-date]`) ?? []);
+    const kosong = wadah?.querySelector<HTMLElement>(`[data-empty="${tab}"]`);
+    const pilihan = bar.querySelectorAll<HTMLButtonElement>('button[data-order]');
+    const dari = bar.querySelector<HTMLSelectElement>('select[data-range="from"]');
+    const sampai = bar.querySelector<HTMLSelectElement>('select[data-range="to"]');
+    const reset = bar.querySelector<HTMLButtonElement>('button[data-range="reset"]');
+    let mode = 'featured';
+
+    const terapkan = () => {
+      const urut = mode === 'featured'
+        ? posts
+        : [...posts].sort((a, c) => (a.dataset.date! < c.dataset.date! ? -1 : 1) * (mode === 'new' ? -1 : 1));
+      urut.forEach((el, i) => el.style.setProperty('--o', String(i)));
+
+      let [lo, hi] = [dari?.value ?? '', sampai?.value ?? ''];
+      if (lo && hi && lo > hi) [lo, hi] = [hi, lo];
+      let tampil = 0;
+      posts.forEach((el) => {
+        const bln = el.dataset.date!.slice(0, 7);
+        const luar = (lo && bln < lo) || (hi && bln > hi);
+        el.toggleAttribute('data-out', Boolean(luar));
+        if (!luar) tampil++;
+      });
+      if (kosong) kosong.hidden = tampil > 0;
+      if (reset) reset.hidden = dari?.value === dari?.dataset.default && sampai?.value === sampai?.dataset.default;
+    };
+
+    pilihan.forEach((b) =>
+      b.addEventListener('click', () => {
+        pilihan.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        mode = b.dataset.order ?? 'featured';
+        terapkan();
+      }),
+    );
+    dari?.addEventListener('change', terapkan);
+    sampai?.addEventListener('change', terapkan);
+    reset?.addEventListener('click', () => {
+      if (dari) dari.value = dari.dataset.default ?? '';
+      if (sampai) sampai.value = sampai.dataset.default ?? '';
+      terapkan();
+    });
+  });
+
+  // Menu Projek/Artikel/About saat sudah di beranda: hash yang sama tidak memicu hashchange, jadi tangani manual.
+  document.querySelectorAll<HTMLAnchorElement>('a[href*="#"]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      const url = new URL(a.href);
+      if (url.pathname !== location.pathname || !url.hash || url.hash !== location.hash) return;
+      e.preventDefault();
+      dariHash();
+    }),
+  );
 </script>
 
 <style>
@@ -176,6 +246,15 @@ const tabs = [
   }
   .tabs button:hover { color: var(--text); }
   .tabs button[aria-selected='true'] { color: var(--text); font-weight: 600; border-bottom-color: var(--text); }
+
+  /* Feed pakai flex supaya urutan Work/Articles bisa diatur lewat order tanpa mindahin DOM. */
+  #posts { display: flex; flex-direction: column; }
+  :global(#posts[data-active='work'] > [data-tab~='work'][data-date]),
+  :global(#posts[data-active='articles'] > [data-tab~='articles'][data-date]) { order: var(--o, 0); }
+  /* di luar rentang tanggal yang dipilih */
+  :global(#posts[data-active='work'] > [data-tab~='work'][data-out]),
+  :global(#posts[data-active='articles'] > [data-tab~='articles'][data-out]) { display: none; }
+
 
   /* Cuma tampilkan elemen yang data-tab-nya memuat tab aktif. */
   :global(#posts[data-active='all'] > :not([data-tab~='all'])),

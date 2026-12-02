@@ -57,7 +57,7 @@ const jsonLd = {
 >
   <article class="cs">
     <header class="cs__head">
-      <a href={L('/project/')} class="back"><Icon name="arrow-left" size={16} /> {t(lang, 'project.back')}</a>
+      <a href={L('/') + '#work'} class="back"><Icon name="arrow-left" size={16} /> {t(lang, 'project.back')}</a>
       {d.draft && <p class="draft">{t(lang, 'project.draft')}</p>}
       <h1>{d.title}</h1>
       {d.description && <p class="lead">{d.description}</p>}
@@ -161,7 +161,7 @@ const jsonLd = {
       <section class="more" aria-labelledby="lainnya">
         <div class="more__head">
           <h2 id="lainnya">{t(lang, 'project.more')}</h2>
-          <a class="link-arrow" href={L('/project/')}>{t(lang, 'project.seeAll')} <Icon name="arrow-right" size={16} /></a>
+          <a class="link-arrow" href={L('/') + '#work'}>{t(lang, 'project.seeAll')} <Icon name="arrow-right" size={16} /></a>
         </div>
         <div class="more__grid">{lainnya.map((p) => <ProjectCard projek={p} lang={lang} />)}</div>
       </section>
