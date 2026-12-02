@@ -32,14 +32,14 @@ const akhir = bulan[bulan.length - 1]?.value;
 ---
 <div class="sortbar" data-tab={tab} data-sort={tab}>
   <div class="sortbar__row" role="group" aria-label={t(lang, 'sort.label')}>
-    <span class="sortbar__label">{t(lang, 'sort.label')}</span>
+    <span class="sr-only">{t(lang, 'sort.label')}</span>
     {featured && <button type="button" data-order="featured" aria-pressed="true">{t(lang, 'sort.featured')}</button>}
     <button type="button" data-order={featured ? 'new' : 'featured'} aria-pressed={featured ? 'false' : 'true'}>{t(lang, 'sort.new')}</button>
     <button type="button" data-order="old" aria-pressed="false">{t(lang, 'sort.old')}</button>
   </div>
   {bulan.length > 1 && (
-    <div class="sortbar__row" role="group" aria-label={t(lang, 'sort.range')}>
-      <span class="sortbar__label">{t(lang, 'sort.range')}</span>
+    <div class="sortbar__row sortbar__row--range" role="group" aria-label={t(lang, 'sort.range')}>
+      <span class="sr-only">{t(lang, 'sort.range')}</span>
       <select data-range="from" aria-label={t(lang, 'sort.from')} data-default={awal}>
         {bulan.map((b) => <option value={b.value} selected={b.value === awal}>{b.label}</option>)}
       </select>
@@ -54,24 +54,37 @@ const akhir = bulan[bulan.length - 1]?.value;
 <p class="sortbar__empty" data-tab={tab} data-empty={tab} hidden>{t(lang, 'sort.empty')}</p>
 
 <style>
-  .sortbar { display: grid; gap: 10px; padding: 12px 24px; border-bottom: 1px solid var(--border); order: -1; }
-  .sortbar__row { display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none; }
-  .sortbar__label { flex: none; min-width: 64px; font-size: 13px; color: var(--muted); }
+  /* Satu baris: urutan di kiri, rentang tanggal di kanan. Kalau layar sempit, bisa digeser ke samping. */
+  .sortbar {
+    display: flex; align-items: center; gap: 6px 16px; padding: 12px 24px; border-bottom: 1px solid var(--border);
+    order: -1; overflow-x: auto; scrollbar-width: none;
+  }
+  .sortbar::-webkit-scrollbar { display: none; }
+  .sortbar__row { display: flex; align-items: center; gap: 6px; flex: none; }
+  .sortbar__row--range { margin-left: auto; }
   .sortbar button, .sortbar select {
-    flex: none; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border);
+    flex: none; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border);
     background: #fff; color: var(--text-2); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
   }
-  .sortbar select { padding-right: 10px; }
+  .sortbar select {
+    appearance: none; -webkit-appearance: none; padding: 0 26px 0 12px;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%2364748b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E") no-repeat right 9px center;
+  }
   .sortbar button:hover, .sortbar select:hover { border-color: #cbd5e1; }
   .sortbar button[aria-pressed='true'] { background: var(--text); border-color: var(--text); color: #fff; }
   .sortbar__dash { color: var(--muted); }
-  .sortbar__reset { border: 0 !important; color: var(--primary) !important; padding: 6px 8px !important; }
+  .sortbar__reset { border: 0 !important; color: var(--primary) !important; padding: 0 4px !important; }
   .sortbar__reset[hidden] { display: none; }
   .sortbar__empty { order: 9999; padding: 32px 24px; text-align: center; color: var(--muted); font-size: 15px; }
   .sortbar__empty[hidden] { display: none; }
 
   @media (max-width: 560px) {
-    .sortbar { padding: 12px 16px; }
-    .sortbar__label { min-width: 0; }
+    /* Di HP barisnya lebih lebar dari layar: geser ke samping, ujung kanan dipudarkan sebagai petunjuk. */
+    .sortbar {
+      padding: 12px 16px; gap: 6px 10px;
+      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+      mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    }
+    .sortbar__row--range { margin-left: 0; }
   }
 </style>
