@@ -3,6 +3,8 @@ title: Placement Test App
 description: Tes penempatan level bahasa Inggris buat calon siswa. Admin bisa atur sendiri bagian tesnya tanpa ubah kode.
 date: 2026-07-08
 role: Fullstack
+kategori:
+  - aplikasi
 tags:
   - Laravel
   - PHP

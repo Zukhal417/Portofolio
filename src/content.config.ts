@@ -10,6 +10,8 @@ const artikel = defineCollection({
     description: z.string().default(''),
     date: z.coerce.date(),
     tags: z.array(z.string()).default([]),
+    /** kategori buat filter di beranda: seo, aplikasi, design (boleh lebih dari satu) */
+    kategori: z.array(z.enum(['seo', 'aplikasi', 'design'])).default([]),
     cover: z.string().optional(),
     draft: z.boolean().default(false),
   }),
@@ -26,6 +28,8 @@ const projek = defineCollection({
     role: z.string().default(''),
     /** teknologi / jenis pekerjaan, tampil sebagai chip */
     tags: z.array(z.string()).default([]),
+    /** kategori buat filter di beranda: seo, aplikasi, design (boleh lebih dari satu) */
+    kategori: z.array(z.enum(['seo', 'aplikasi', 'design'])).default([]),
     /** screenshot utama, path dari folder public, mis. /images/projek/repeat.png */
     cover: z.string().optional(),
     /** gambar tambahan, tampil besar berurutan di halaman projek (ala Behance) */

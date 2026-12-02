@@ -32,9 +32,18 @@ content:
         type: date
         required: true
       - name: tags
-        label: Kategori / tag
+        label: Tag
         type: string
         list: true
+      - name: kategori
+        label: Kategori (buat filter di beranda)
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: seo, label: SEO }
+            - { value: aplikasi, label: Aplikasi }
+            - { value: design, label: Design }
       - name: cover
         label: Gambar sampul (opsional)
         type: image
@@ -95,6 +104,15 @@ content:
       - { name: role, label: Peran kamu (mis. UI Design & Frontend), type: string }
       - { name: date, label: Tanggal mulai, type: date, required: true }
       - { name: tags, label: Teknologi / jenis kerjaan, type: string, list: true }
+      - name: kategori
+        label: Kategori (buat filter di beranda)
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: seo, label: SEO }
+            - { value: aplikasi, label: Aplikasi }
+            - { value: design, label: Design }
       - { name: cover, label: Gambar sampul (rasio 4:3 paling pas), type: image }
       - { name: gallery, label: Galeri (screenshot tambahan, tampil besar di halaman projek), type: image, list: true }
       - { name: caseStudy, label: Studi kasus ala Behance (gambar modul 1400px, urut dari atas), type: image, list: true }

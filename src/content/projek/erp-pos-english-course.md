@@ -3,6 +3,8 @@ title: ERP & POS for English Course
 description: Sistem internal untuk kasir, validasi pembayaran, invoice, dan data produk. Aku pegang tampilan dan fitur, bareng tim database terpisah.
 date: 2026-04-16
 role: UI & Fitur
+kategori:
+  - aplikasi
 tags:
   - Laravel
   - Blade

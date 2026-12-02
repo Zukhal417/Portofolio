@@ -10,18 +10,14 @@ interface Props {
   tab: string;
   /** tanggal semua item di tab itu, buat isi pilihan bulan */
   dates: Date[];
-  /** semua tag item di tab itu (boleh dobel), buat pilihan kategori */
-  tags?: string[];
   /** tampilkan pilihan "Pilihan" (urutan unggulan); kalau tidak, default = Terbaru */
   featured?: boolean;
   lang?: Lang;
 }
-const { tab, dates, tags = [], featured = false, lang = 'id' } = Astro.props;
+const { tab, dates, featured = false, lang = 'id' } = Astro.props;
 
-// Kategori diurutkan dari yang paling sering dipakai.
-const hitung = new Map<string, number>();
-tags.forEach((x) => hitung.set(x, (hitung.get(x) ?? 0) + 1));
-const kategori = [...hitung].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([k]) => k);
+// Kategori tetap (field `kategori` di konten projek/artikel).
+const kategori = ['seo', 'aplikasi', 'design'] as const;
 const panelId = `filter-${tab}`;
 
 // Daftar bulan dari yang paling awal sampai paling akhir (bulan kosong di tengah tetap ada).
@@ -67,21 +63,19 @@ const akhir = bulan[bulan.length - 1]?.value;
         </div>
       </div>
     )}
-    {kategori.length > 0 && (
-      <div class="sortbar__group" role="group" aria-label={t(lang, 'sort.tags')}>
-        <span class="sortbar__label">{t(lang, 'sort.tags')}</span>
-        <div class="sortbar__opts">
-          {kategori.map((k) => <button type="button" data-tag={k} aria-pressed="false">{k}</button>)}
-        </div>
+    <div class="sortbar__group" role="group" aria-label={t(lang, 'sort.tags')}>
+      <span class="sortbar__label">{t(lang, 'sort.tags')}</span>
+      <div class="sortbar__opts">
+        {kategori.map((k) => <button type="button" data-tag={k} aria-pressed="false">{t(lang, `kat.${k}`)}</button>)}
       </div>
-    )}
+    </div>
     <button type="button" class="sortbar__reset" data-range="reset" hidden>{t(lang, 'sort.reset')}</button>
   </div>
 </div>
 <p class="sortbar__empty" data-tab={tab} data-empty={tab} hidden>{t(lang, 'sort.empty')}</p>
 
 <style>
-  .sortbar { display: grid; gap: 12px; padding: 12px 24px; border-bottom: 1px solid var(--border); order: -1; }
+  .sortbar { position: relative; z-index: 5; padding: 12px 24px; border-bottom: 1px solid var(--border); order: -1; }
   .sortbar__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .sortbar__row, .sortbar__opts { display: flex; align-items: center; gap: 6px; }
   .sortbar__opts { flex-wrap: wrap; }
@@ -102,7 +96,12 @@ const akhir = bulan[bulan.length - 1]?.value;
     font-size: 11px; font-weight: 600; line-height: 18px; text-align: center;
   }
   .sortbar__count[hidden] { display: none; }
-  .sortbar__panel { display: grid; gap: 12px; padding-top: 12px; border-top: 1px dashed var(--border); }
+  /* Pop-up di bawah tombol Filter, rata kanan. */
+  .sortbar__panel {
+    position: absolute; top: calc(100% - 6px); right: 24px; width: 300px; max-width: calc(100% - 32px);
+    display: grid; gap: 14px; padding: 16px; background: #fff; border: 1px solid var(--border); border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.06);
+  }
   .sortbar__panel[hidden] { display: none; }
   .sortbar__group { display: grid; gap: 6px; }
   .sortbar__label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
@@ -114,5 +113,6 @@ const akhir = bulan[bulan.length - 1]?.value;
 
   @media (max-width: 560px) {
     .sortbar { padding: 12px 16px; }
+    .sortbar__panel { right: 16px; }
   }
 </style>

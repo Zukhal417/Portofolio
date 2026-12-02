@@ -3,6 +3,8 @@ title: English Camp Website Redesign
 description: Desain ulang halaman awal website program English camp di Kampung Inggris Pare, dari 7 arah desain sampai versi final lengkap dengan spesifikasi animasi.
 date: 2026-11-28
 role: UI Design
+kategori:
+  - design
 tags:
   - UI Design
   - Visual Design

@@ -3,6 +3,8 @@ title: Shadowing App
 description: Latihan intonasi bahasa Inggris dari video YouTube. Tirukan potongan video, rekam suaramu, lalu bandingkan dengan native speaker.
 date: 2026-07-02
 role: Product, Frontend & Backend
+kategori:
+  - aplikasi
 tags:
   - React
   - Tailwind

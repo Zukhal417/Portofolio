@@ -86,7 +86,7 @@ const tabs = [
     </Post>
 
     <!-- Projek -->
-    <SortBar tab="work" dates={projek.map((p) => p.data.date)} tags={projek.flatMap((p) => p.data.tags)} featured lang={lang} />
+    <SortBar tab="work" dates={projek.map((p) => p.data.date)} featured lang={lang} />
     {projek.map((p, i) => (
       <ProjectPost projek={p} tab={di(i, RINGKAS.projek, 'work')} id={i === 0 ? 'work' : undefined} eager={i === 0} lang={lang} />
     ))}
@@ -97,7 +97,7 @@ const tabs = [
     <!-- Artikel -->
     {artikel.length > 0 ? (
       <>
-        <SortBar tab="articles" dates={artikel.map((a) => a.data.date)} tags={artikel.flatMap((a) => a.data.tags)} lang={lang} />
+        <SortBar tab="articles" dates={artikel.map((a) => a.data.date)} lang={lang} />
         {artikel.map((a, i) => (
           <ArtikelPost artikel={a} tab={di(i, RINGKAS.artikel, 'articles')} id={i === 0 ? 'artikel' : undefined} lang={lang} />
         ))}
@@ -210,10 +210,21 @@ const tabs = [
       }
     };
 
-    toggle?.addEventListener('click', () => {
-      const buka = toggle.getAttribute('aria-expanded') !== 'true';
-      toggle.setAttribute('aria-expanded', String(buka));
+    // Pop-up filter: buka/tutup lewat tombol, tutup juga kalau klik di luar atau tekan Esc.
+    const setBuka = (buka: boolean) => {
+      toggle?.setAttribute('aria-expanded', String(buka));
       if (panel) panel.hidden = !buka;
+    };
+    toggle?.addEventListener('click', () => setBuka(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('click', (e) => {
+      if (panel?.hidden || !(e.target instanceof Node)) return;
+      if (!panel?.contains(e.target) && !toggle?.contains(e.target)) setBuka(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && panel && !panel.hidden) {
+        setBuka(false);
+        toggle?.focus();
+      }
     });
     kategori.forEach((b) =>
       b.addEventListener('click', () => {

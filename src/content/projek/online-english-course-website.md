@@ -3,6 +3,8 @@ title: Online English Course Website
 description: Redesign halaman kelas website kursus bahasa Inggris online. Program gampang dibandingin, harga kelihatan, dan satu tombol konsultasi gratis.
 date: 2026-06-01
 role: UI Design
+kategori:
+  - design
 tags:
   - UI Design
   - WordPress

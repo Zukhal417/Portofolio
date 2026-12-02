@@ -3,6 +3,9 @@ title: Kos Management App
 description: Aplikasi kelola kos untuk 4 gedung dan 42 kamar. Cek kamar kosong, tagihan, dan pembayaran langsung dari HP.
 date: 2026-09-18
 role: UI Design & Fullstack
+kategori:
+  - aplikasi
+  - design
 tags:
   - UI Design
   - Cloudflare Workers
