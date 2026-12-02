@@ -25,32 +25,48 @@ caseStudy:
   - /images/case-study/shadowing-app/08-outcome-thanks.webp
 ---
 
-Awalnya ini aplikasi belajar bahasa Inggris dari video YouTube: tempel link video, lalu belajar pelafalan, kosakata, tata bahasa, dan reading langsung dari transkripnya, lengkap dengan kuis dan catatan progres.
+Awalnya ini aplikasi belajar bahasa Inggris dari video YouTube. Tempel link video, lalu belajar pelafalan, kosakata, tata bahasa, dan reading langsung dari transkripnya. Ada kuis dan catatan progresnya juga.
 
-Fitur yang paling sering dipakai ternyata shadowing, jadi fitur itu aku pisah dan sederhanakan buat pemula. Alurnya: pilih video dari katalog, tonton potongan singkat, tirukan intonasinya sambil direkam, lalu bandingkan gelombang suaramu dengan suara native. Di akhir ada skor dan masukan singkat.
+Ternyata fitur yang paling sering dipakai itu shadowing. Jadi fitur itu aku pisah dan aku bikin lebih sederhana buat pemula. Caranya: pilih video dari katalog, tonton potongan pendeknya, tirukan intonasinya sambil direkam, lalu bandingin gelombang suaramu sama suara native. Di akhir ada skor dan masukan singkat.
 
 ## Penjelasan gambar
 
 ### 1. Sampul
-Tiga layar HP dari versi baru. Kiri itu beranda dengan kartu "Lanjutkan" ke kelas terakhir, ulasan harian, dan target mingguan. Tengah itu layar latihan: potongan video, kalimat "I'll get the bill." yang tiap katanya bisa diketuk buat lihat arti, skor terbaik suaramu (64, kurang 6 poin ke 70), dan tombol besar "Tahan utk Rekam". Kanan itu katalog kelas per tema dengan maskot katak, dan nama pengguna di layar itu data contoh.
+Tiga layar dari versi baru. Beranda punya kartu "Lanjutkan" ke kelas terakhir, ulasan harian, dan target mingguan. Di layar latihan ada potongan video dan kalimat "I'll get the bill.", tiap katanya bisa diketuk buat lihat arti. Skor terbaiknya 64, kurang 6 poin ke 70, dan ada tombol besar "Tahan utk Rekam".
 
-### 2. Overview
-Masalahnya: banyak pelajar bisa baca bahasa Inggris tapi langsung kaku pas harus ngomong. Jadi aku ambil fitur yang paling sering dipakai di aplikasi belajar yang lebih besar, yaitu shadowing, terus aku bangun ulang jadi aplikasi sederhana buat pemula. Di bawahnya ada kategori (mobile web app), peran, tahun, dan lima tahap prosesnya.
+Katalog kelasnya dikelompokin per tema, ditemenin maskot katak. Nama pengguna di layar cuma data contoh.
 
-### 3. Persona pengguna
-Kartu ungu itu pelajar pemula yang pemalu: dia bisa baca kalimatnya tapi gak tahu bunyinya kayak gimana. Dia pengin kedengeran natural, latihan sendiri tanpa tekanan, dan tahu kalau dia makin bagus, sementara yang bikin kesel itu audio buku yang kaku, aplikasi yang cuma bilang benar atau salah, dan video asli yang kepanjangan. Kartu kuning itu tutor yang ngajar kelompok kecil pakai laptop dan proyektor: dia mau seluruh kelas ikut ngomong, bisa mulai sesi pakai kode, lihat siapa yang udah latihan, dan gak perlu motong klip video manual.
+### 2. Ringkasan
+Banyak pelajar bisa baca bahasa Inggris, tapi langsung kaku pas harus ngomong. Jadi aku ambil fitur yang paling sering dipakai di aplikasi belajar yang lebih besar, yaitu shadowing, lalu aku bangun ulang jadi aplikasi sederhana buat pemula. Bentuknya web app buat HP. Gambar berikutnya ngikutin lima tahap kerja.
 
-### 4. Rumusan masalah
-Kotak putih isinya tiga masalah: audio buku gak kedengeran kayak orang beneran, masukan berhenti di benar atau salah, dan videonya terlalu panjang buat ditirukan. Kotak gelap itu pertanyaan "How might we" yang jadi arah desainnya: biarin pemula niruin bahasa Inggris asli satu kalimat sekali latihan, dan tunjukin persis seberapa dekat hasilnya. Catatan di atas ngerangkum intinya: materi bahasa Inggris di YouTube banyak, tapi gak ada yang dipotong seukuran yang bisa ditiru.
+### 3. Persona
+Persona pertama pelajar pemula yang pemalu. Dia bisa baca kalimatnya, tapi gak tahu bunyinya kayak gimana. Dia pengen kedengeran natural, latihan sendiri tanpa tekanan, dan tahu kalau dia makin bagus. Yang bikin dia kesel: audio buku yang kaku, aplikasi yang cuma bilang benar atau salah, dan video asli yang kepanjangan.
+
+Persona kedua tutor yang ngajar kelompok kecil pakai laptop dan proyektor. Dia pengen seluruh kelas ikut ngomong, bisa mulai sesi pakai kode, lihat siapa yang udah latihan, dan gak perlu motong klip video manual.
+
+### 4. Masalah
+Ada tiga masalah. Audio buku gak kedengeran kayak orang beneran. Masukan cuma sampai benar atau salah. Videonya kepanjangan buat ditirukan. Intinya, materi bahasa Inggris di YouTube banyak, tapi gak ada yang dipotong seukuran yang bisa ditiru.
+
+Pertanyaan yang aku pegang: gimana biar pemula bisa niruin bahasa Inggris asli satu kalimat sekali latihan, dan tahu persis seberapa dekat hasilnya?
 
 ### 5. Siklus latihan
-Kotak ungu isinya tiga ide utama: klip pendek dipotong dari video asli, tahan tombol buat rekam lalu bandingin dua gelombang suara, dan skor per kata pakai tiga warna sederhana. Baris di bawahnya urutan latihannya: pilih kelas, tonton klip pendek, tahan buat rekam, bandingin gelombang, terus dicek apakah skornya 70 atau lebih. Kotak kuning bergaris putus-putus itu titik keputusannya: kalau lolos lanjut ke klip berikutnya, kalau belum coba lagi, dan di akhir dapat nilai plus XP.
+Ide utamanya tiga. Klip pendek dipotong dari video asli. Pengguna tahan tombol buat rekam, lalu dua gelombang suara dibandingin. Skor per kata ditandai pakai tiga warna sederhana.
 
-### 6. Prototipe, sebelum dan sesudah
-Panel abu-abu di atas itu aplikasi lama yang udah jalan: beranda dengan empat kotak statistik yang sama besar dan kolom kode sesi live dari tutor, layar latihan dengan video dan gelombang suara native, dan daftar bab. Panel ungu di bawahnya hasil redesain dengan fitur yang sama tapi hirarkinya lebih jelas: beranda cuma punya satu kartu "lanjutkan", kalimat dan artinya tetap kelihatan di layar latihan, dan halaman kelas nampilin skor tiap kata dengan warna. Paling bawah ada warna utama ungu, latar lavender, warna skor (hijau di 70 ke atas, kuning di 40 ke atas, merah di bawah 40) buat nilai S/A/B/C, dan font yang dipakai.
+Urutan latihannya: pilih kelas, tonton klip pendek, tahan buat rekam, bandingin gelombang, lalu cek skornya. Kalau 70 atau lebih, lanjut ke klip berikutnya. Kalau belum, coba lagi. Di akhir dapat nilai plus XP.
 
-### 7. Review usability
-Aplikasinya dites di HP Android beneran, lalu direview dari lima sudut pandang: ahli UX, QA, dan tiga tipe pelajar. Empat kartu itu temuannya, tiga ditandai merah "Critical": video kepotong lewat tepi layar di HP, tombol tahan-buat-rekam gak punya tanda visual, dan teks di atas video susah dibaca. Satu lagi kuning "Medium": gak ada tanda apa-apa selama suara lagi dinilai. Semua temuan ini langsung masuk ke redesain di gambar sebelumnya.
+### 6. Sebelum dan sesudah
+Aplikasi lamanya udah jalan. Berandanya punya empat kotak statistik yang sama besar dan kolom buat kode sesi live dari tutor. Ada juga layar latihan dengan video dan gelombang suara native, plus daftar bab.
+
+Desain barunya pakai fitur yang sama, tapi mana yang penting lebih jelas. Beranda cuma punya satu kartu "lanjutkan". Kalimat dan artinya tetap kelihatan selama latihan. Halaman kelas nunjukin skor tiap kata pakai warna.
+
+Warna utamanya ungu dengan latar lavender. Warna skornya hijau buat 70 ke atas, kuning buat 40 ke atas, dan merah di bawah 40, dipakai buat nilai S/A/B/C.
+
+### 7. Uji coba
+Aplikasinya dites di HP Android beneran, lalu direview dari lima sudut pandang: ahli UX, QA, dan tiga tipe pelajar. Temuannya empat, tiga di antaranya kritis. Video kepotong lewat tepi layar di HP. Tombol tahan-buat-rekam gak punya tanda visual. Teks di atas video susah dibaca.
+
+Satu temuan lagi tingkatnya sedang: gak ada tanda apa-apa selama suara lagi dinilai. Semua temuan ini langsung masuk ke desain baru di gambar sebelumnya.
 
 ### 8. Isi aplikasi dan penutup
-Bagian atas nunjukin isi katalog dari proses yang motong video asli jadi kalimat yang bisa dilatih: 166 video, 9.744 kalimat hasil potongan, 6.207 di antaranya siap dipakai latihan, dan 34 pelajaran frasa pemula dengan 326 klip. Selisih antara 9.744 dan 6.207 itu kalimat yang belum siap dipakai. Bagian bawah itu slide penutup dengan nama dan alamat situsku.
+Video asli dipotong jadi kalimat yang bisa dilatih. Dari 166 video, hasilnya 9.744 kalimat. Yang udah siap dipakai latihan 6.207 kalimat, sisanya belum. Ada juga 34 pelajaran frasa pemula dengan 326 klip.
+
+Penutupnya slide dengan nama dan alamat situsku.

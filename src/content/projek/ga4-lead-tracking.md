@@ -19,26 +19,36 @@ caseStudy:
   - /images/case-study/ga4-lead-tracking/06-thanks.webp
 ---
 
-Di situs A, event lead kepicu tiap tombol kirim diklik, termasuk waktu form-nya gagal validasi. Di situs B, form-nya sempat nyimpen data lalu malah error server, jadi lead gak tercatat dan orang ngirim ulang berkali-kali.
+Angka leads di dua situs kursus ini gak bisa dipercaya, dan penyebabnya beda di tiap situs. Di situs A, event lead kepicu tiap tombol kirim diklik, termasuk waktu form-nya gagal validasi. Di situs B, form-nya sempat nyimpen data lalu error server. Lead-nya gak tercatat, dan orang jadi ngirim ulang berkali-kali.
 
-Aku samain definisinya: lead = form yang beneran terkirim atau klik ke chat, klik tombol lain bukan lead. Situs A dapat key event baru yang cuma nyala setelah form terkirim. Di situs B error servernya dibetulin dan tiap kiriman dicatat sekali, tanpa data pribadi. November 2026: situs A 8 form konsultasi, 9 pendaftaran event, dan 41 klik WhatsApp; situs B 7 form (sejak perbaikan 26 Nov) dan 14 klik WhatsApp.
+Jadi aku bikin satu definisi buat dua situs: lead itu form yang beneran terkirim atau klik ke chat. Klik tombol lain bukan lead. Situs A dapat konversi baru yang cuma nyala setelah form terkirim. Di situs B, error servernya aku benerin dan tiap kiriman sekarang dicatat sekali, tanpa data pribadi.
+
+Hasil November 2026: situs A dapat 8 form konsultasi, 9 pendaftaran event, dan 41 klik WhatsApp. Situs B dapat 7 form (sejak perbaikan 26 November) dan 14 klik WhatsApp.
 
 ## Penjelasan gambar
 
 ### 1. Sampul
-Judul projek dengan potongan tabel event GA4 situs A bulan November 2026. Tabel yang sama dibahas lengkap di gambar 5.
+Potongan tabel event GA4 situs A bulan November 2026. Tabel lengkapnya dibahas di gambar 5.
 
 ### 2. Ringkasan
-Inti projek dalam satu kalimat, kategori, peran, periode (Sep – Nov 2026), dan sumber data (GA4). Empat tahapnya Audit, Define, Rebuild, Verify.
+Periodenya September sampai November 2026, datanya dari GA4. Kerjanya empat tahap: Audit, Define, Rebuild, Verify.
 
-### 3. Problem statement
-Kotak kiri isinya tiga masalah: di situs A event lead kepicu tiap tombol kirim diklik walau form-nya gagal, di situs B form-nya nyimpen data lalu error server jadi lead gak tercatat dan orang ngirim ulang, dan akibatnya angka leads gak bisa dibandingin dari bulan ke bulan. Kotak gelap itu targetnya: satu enquiry dihitung satu lead di dua situs, tanpa ngirim data pribadi ke analytics.
+### 3. Masalah
+Ada tiga masalah. Di situs A, event lead kepicu tiap tombol kirim diklik walaupun form-nya gagal. Di situs B, form-nya nyimpen data lalu error server, jadi lead gak tercatat dan orang ngirim ulang. Akibatnya, angka leads gak bisa dibandingin dari bulan ke bulan.
+
+Targetnya: satu kali orang menghubungi dihitung satu lead di dua situs, tanpa ngirim data pribadi ke analytics.
 
 ### 4. Satu definisi buat dua situs
-Keterangan di kanan atas itu definisinya: lead = form yang beneran terkirim atau klik ke chat, klik tombol lain bukan lead. Dua kotak di bawahnya isinya apa yang aku ubah di situs A dan situs B. Screenshot paling bawah itu daftar key events situs A di admin GA4: form_konsultasi_kb, daftar_event_kb, dan order_placed aktif (ada ikon stream, nama stream-nya aku blur), sedangkan yang bertulisan "No stream data detected" itu event lama atau bawaan yang gak kepakai.
+Definisinya: lead itu form yang beneran terkirim atau klik ke chat. Klik tombol lain bukan lead. Gambar ini juga nunjukin apa aja yang aku ubah di situs A dan situs B.
+
+Screenshot-nya diambil dari daftar konversi situs A di admin GA4. form_konsultasi_kb, daftar_event_kb, dan order_placed udah aktif (nama stream-nya aku blur). Yang bertulisan "No stream data detected" itu event lama atau bawaan yang gak kepakai.
 
 ### 5. Leads November 2026
-Dua tabel event GA4 periode 1 sampai 30 November 2026: kiri situs A, kanan situs B. Kartu atas cuma ngambil event yang dihitung sebagai lead: situs A 8 form konsultasi (form_konsultasi_kb), 9 pendaftaran event (daftar_event_kb), 41 klik WhatsApp (wa_click); situs B 7 form (form_konsultasi_ge) dan 14 klik WhatsApp (wa_cta_ge). Di tabel situs A masih ada generate_lead, event lama berbasis klik yang disimpan cuma buat pembanding, dan event berawalan uji_ itu event uji. Event form situs B baru ada sejak perbaikannya tayang 26 November.
+Tabel event GA4 situs A dan situs B, 1 sampai 30 November 2026. Yang dihitung sebagai lead cuma event form dan klik WhatsApp.
+
+Situs A dapat 8 form konsultasi (form_konsultasi_kb), 9 pendaftaran event (daftar_event_kb), dan 41 klik WhatsApp (wa_click). Situs B dapat 7 form (form_konsultasi_ge) dan 14 klik WhatsApp (wa_cta_ge). Event form situs B baru ada sejak perbaikannya tayang 26 November.
+
+Di tabel situs A masih ada generate_lead. Itu event lama yang ngitung klik, dan sengaja aku simpan buat pembanding. Event yang namanya diawali uji_ itu event uji.
 
 ### 6. Penutup
-Catatan bahwa angkanya dari screenshot GA4, nama situs disembunyikan, dan gak ada data pribadi yang ikut dikirim di event lead.
+Semua angka di sini diambil dari screenshot GA4, dan nama situsnya aku sembunyikan. Event lead gak ngirim data pribadi apa pun.

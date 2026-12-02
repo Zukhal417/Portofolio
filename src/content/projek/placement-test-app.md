@@ -22,30 +22,46 @@ caseStudy:
   - /images/case-study/placement-test-app/08-thanks.webp
 ---
 
-Awalnya khusus buat tes gaya IELTS, lalu aku ubah jadi lebih umum: admin tinggal nentuin bagian tes apa aja yang dipakai di tiap ujian. Calon siswa daftar, ngerjain tes, dan hasilnya langsung tercatat.
+Awalnya aplikasi ini khusus buat tes gaya IELTS. Lalu aku ubah jadi lebih umum, jadi admin tinggal nentuin bagian tes apa aja yang dipakai di tiap ujian.
+
+Calon siswa daftar, ngerjain tes, dan hasilnya langsung tercatat. Nama dan email di gambar itu data contoh.
 
 ## Penjelasan gambar
 
 ### 1. Sampul
-Dua layar utama aplikasinya ditumpuk. Yang belakang itu halaman soal: bagian "Pronunciation & Vocabulary", soal pilihan ganda dengan audio yang cuma bisa diputar 3 kali, plus timer di pojok kanan atas. Yang depan itu laporan hasil: skor dalam lingkaran (contohnya 92 dari 100), label kelas yang direkomendasikan, dan ringkasan penilaian. Nama dan email di layar itu data contoh.
+Dua layar utama aplikasinya. Yang pertama halaman soal dari bagian "Pronunciation & Vocabulary": soal pilihan ganda dengan audio yang cuma bisa diputar 3 kali, plus timer. Yang kedua laporan hasil: skor (contohnya 92 dari 100), kelas yang direkomendasikan, dan ringkasan penilaian.
 
-### 2. Overview
-Ringkasan masalahnya dalam satu kalimat: dulu tim sales nebak-nebak kelas mana yang cocok buat calon siswa. Solusinya tes penempatan yang ngasih level objektif ke tiap calon siswa, ditambah pengatur ujian biar admin bisa ubah tesnya tanpa ngoding. Di bawahnya ada kategori, peran, tahun, dan lima tahap prosesnya dari Empathize sampai Test.
+### 2. Ringkasan
+Dulu tim sales nebak-nebak kelas mana yang cocok buat calon siswa. Solusinya tes penempatan yang ngasih level objektif ke tiap calon siswa. Ada juga pengatur ujian, jadi admin bisa ubah tesnya tanpa ngoding. Kerjanya lima tahap, dari Empathize sampai Test.
 
-### 3. Persona pengguna
-Ada dua orang yang aku pikirin. Kartu biru itu calon siswa: dia gak mau bayar kelas yang terlalu gampang atau terlalu susah, gak mau progresnya hilang atau bingung sama timer, dan ngerjainnya lewat HP atau komputer lab. Kartu kuning itu sales: dia butuh skor yang bisa dipercaya, daftar calon siswa lengkap dengan levelnya, laporan PDF buat dikirim, dan kerjanya di panel admin plus WhatsApp.
+### 3. Persona
+Ada dua orang yang aku pikirin. Calon siswa gak mau bayar kelas yang terlalu gampang atau terlalu susah. Dia juga gak mau progresnya hilang atau bingung sama timer. Tesnya dikerjain lewat HP atau komputer lab.
 
-### 4. Rumusan masalah
-Kotak putih isinya tiga masalah: rekomendasi kelas cuma pakai feeling, bagian tes dikunci di kode, dan calon siswa kehilangan progres di tengah tes. Kotak gelap di kanan itu pertanyaan "How might we" yang jadi arah kerjanya: gimana caranya tiap calon siswa dapat level objektif dalam sekali duduk, dan admin bisa ubah susunan tes tanpa nyentuh kode. Catatan di atasnya ngingetin kalau versi pertama cuma bisa buat satu jenis tes.
+Sales butuh skor yang bisa dipercaya, daftar calon siswa lengkap dengan levelnya, dan laporan PDF buat dikirim. Kerjanya di panel admin dan WhatsApp.
+
+### 4. Masalah
+Ada tiga masalah. Rekomendasi kelas cuma pakai feeling. Bagian tes dikunci di kode, dan versi pertamanya cuma bisa buat satu jenis tes. Calon siswa juga bisa kehilangan progres di tengah tes.
+
+Pertanyaannya: gimana caranya tiap calon siswa dapat level objektif dalam sekali duduk, dan admin bisa ubah susunan tes tanpa nyentuh kode?
 
 ### 5. Alur calon siswa
-Baris atas itu urutan langkah calon siswa: buka link dari sales, daftar sambil isi profil belajar, ngerjain bagian-bagian tes yang ada waktunya, dapat skor 0 sampai 100 yang dipetakan ke 1 dari 5 level, terus laporan PDF dikirim lewat sales. Kotak kuning bergaris putus-putus itu jalur cadangan: kalau berhenti di tengah, tesnya bisa dilanjut pakai kode 6 karakter. Kotak biru di bawah isinya tiga keputusan penting: struktur Section, Topic, Question yang diatur admin, timer disimpan di server dengan jeda antar bagian, dan tiap sales punya link sendiri biar tiap calon siswa jelas siapa yang pegang.
+Calon siswa buka link dari sales, daftar sambil isi profil belajar, lalu ngerjain bagian-bagian tes yang ada batas waktunya. Skornya 0 sampai 100, dipetakan ke salah satu dari 5 level. Laporan PDF-nya dikirim lewat sales. Kalau berhenti di tengah, tesnya bisa dilanjut pakai kode 6 karakter.
 
-### 6. Prototipe, sebelum dan sesudah
-Baris paling atas bandingin versi lama yang nampilin semua soal di satu halaman panjang dengan versi baru yang satu soal per layar, ada timer, dan nomor soal yang bisa diklik buat lompat. Baris kedua nunjukin form daftar yang cuma tiga isian tanpa perlu bikin akun, dan halaman hasil yang ngasih skor, level, dan kelas yang cocok. Layar besar di bawahnya itu pengatur ujian buat admin: kolom kiri daftar section (Listening, Reading, Grammar & Structure), kolom tengah topik dan soal yang bisa disusun ulang, kolom kanan form edit soal dengan satu kunci jawaban benar. Paling bawah ada palet warna (biru, kuning, pink, gelap) dan pasangan font yang dipakai.
+Ada tiga keputusan penting. Susunan tes pakai struktur Section, Topic, Question yang diatur admin. Timer disimpan di server, dengan jeda antar bagian. Tiap sales punya link sendiri, jadi jelas siapa yang pegang tiap calon siswa.
+
+### 6. Sebelum dan sesudah
+Versi lama nampilin semua soal di satu halaman panjang. Versi baru cuma satu soal per layar, ada timer, dan nomor soal bisa diklik buat lompat.
+
+Form daftarnya cuma tiga isian dan gak perlu bikin akun. Halaman hasil ngasih skor, level, dan kelas yang cocok.
+
+Admin punya pengatur ujian sendiri. Isinya daftar section (Listening, Reading, Grammar & Structure), topik dan soal yang bisa disusun ulang, dan form edit soal dengan satu kunci jawaban benar. Warnanya biru, kuning, pink, dan gelap, plus pasangan font yang dipakai.
 
 ### 7. Audit beban dan keamanan
-Targetnya 50 sampai 100 calon siswa ngerjain bareng di shared hosting, dan tiap perbaikan dikasih tes yang bakal gagal kalau perbaikannya dibatalin. Empat kartu itu hasilnya: 243 tes otomatis lolos (sebelumnya 150), batas tulis database naik 6 kali dari sekitar 35 ke sekitar 210 per detik, query buat menilai satu percobaan turun dari 86 ke 46, dan celah skor yang bisa tembus 440 ketutup jadi maksimal 100. Angka pink di kartu terakhir sengaja dibedain karena itu temuan keamanan, bukan soal kecepatan.
+Targetnya 50 sampai 100 calon siswa bisa ngerjain bareng di shared hosting. Tiap perbaikan dikasih tes yang bakal gagal kalau perbaikannya dibatalin.
+
+Hasilnya, 243 tes otomatis lolos (sebelumnya 150). Batas tulis database naik 6 kali, dari sekitar 35 jadi sekitar 210 per detik. Query buat menilai satu percobaan turun dari 86 jadi 46.
+
+Ada juga celah yang bikin skor bisa tembus 440. Celah itu udah ketutup, jadi skor maksimal tetap 100. Yang ini temuan keamanan, bukan soal kecepatan.
 
 ### 8. Penutup
-Slide penutup dengan nama dan alamat situsku. Catatan kecil di atas negesin kalau nama dan email di semua layar itu data contoh, bukan data calon siswa beneran.
+Slide penutup dengan nama dan alamat situsku. Nama dan email di semua layar itu data contoh, bukan data calon siswa beneran.

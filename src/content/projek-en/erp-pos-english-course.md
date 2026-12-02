@@ -1,32 +1,46 @@
 ---
-description: An internal system for cashier, payment checks, invoices, and product data. I handled the UI and features, alongside a separate database team.
+description: An internal system for the cashier, payment checks, invoices, and product data. I built the UI and features, and a separate team owned the database.
 role: UI & Features
 ---
 
-An internal app for daily operations: cashier, checking payments from the website, recording transactions, invoices, products, and users. I built the screens and features while another team owned the database. To stay in sync, every change went into one shared brief, flagged "touches the database: yes/no".
+An internal app for daily operations: cashier, checking payments from the website, transaction records, invoices, products, and users. I handled the screens and features. Another team owned the database.
+
+To keep the two teams from clashing, every change went into one shared brief, flagged "touches the database: yes/no". Names, emails, and numbers in the images are sample data.
 
 ## What the images show
 
 ### 1. Cover
-The app's cashier screen. On the left is the sidebar (Dashboard, POS cashier, transaction data, products/services, web payments, user management), at the top is the transaction type picker, and below it the "member data" and "transaction details" cards sit side by side. The line on the cover sums up the scope: cashier, web payment checks, invoices, and the daily cash handover in one internal app. Names, emails, and numbers on screen are sample data.
+The app's cashier screen. The menu has Dashboard, POS cashier, transaction data, products/services, web payments, and user management. Cashier, web payment checks, invoices, and the daily cash handover all live in one internal app.
 
 ### 2. Overview
-The starting problem: payments came in from the website, the front desk, and bank transfers, and were matched by hand. I designed and built the cashier screens and features while working alongside a separate database team. Below that are the category, role (UI & features), year, and the five stages of the process.
+Payments used to come in from three places: the website, the front desk, and bank transfers. Each one was matched by hand. I designed and built the cashier screens and features while working with a separate database team. The work had five stages, and the next images follow that order.
 
-### 3. User persona
-The blue card is the front desk cashier working on a desktop: they want to record any payment fast and send the invoice right away, and what slows them down is checking web orders by hand, split payments, and refunds. The green card is the finance staff member who closes the books: they want one handover per cashier each day and reports by period, hate paper handovers and numbers that change after the fact, and need edit rights ordinary staff don't have. The quote on each card shows their point of view, from "half by transfer, half in cash, where do I put that?" to "the cash in the drawer should match the report".
+### 3. Persona
+There are two users. The front desk cashier works on a desktop. They want to record any payment fast and send the invoice right away. What slows them down: checking web orders by hand, split payments, and refunds. A payment that's half transfer, half cash leaves them unsure how to record it.
 
-### 4. Problem statement
-The white box lists three problems: web orders matched to transfers by hand, one payment split across several methods, and the end-of-day cash handover done on paper. The dark blue box is the "How might we" question that set the direction: let a cashier record any payment on one screen, and let finance close the day without paper. The note above it says money came in through many doors that didn't talk to each other.
+The finance staff member closes the books. They want one handover per cashier each day, plus reports by period. They hate paper handovers and numbers that change after the fact. They also need edit rights ordinary staff don't have. For them, the cash in the drawer has to match the report.
+
+### 4. Problem
+Three problems. Web orders were matched to transfers by hand. One payment could be split across several methods. The end-of-day cash handover was done on paper. In short, money came in through many doors that didn't talk to each other.
+
+So the question was: how can a cashier record any payment on one screen, and how can finance close the day without paper?
 
 ### 5. Payment flow
-The top row is the path of one transaction: the web order syncs in, the cashier finds it, the "Validate web" button fills in the product, the payment can be split across methods, the invoice goes out as a PDF or email, and at the end the daily handover is locked (the green box). The blue box holds three key ideas: four transaction types as tabs (validate web, settle, extra, refund), one payment split across 8 methods with overpayment refunded automatically, and a confirmed daily handover saved as a snapshot that can't change. The bottom box explains how I worked with the database team: one shared brief, where every change is flagged "touches the database: yes/no" with the exact tables and the action the database team needs to take.
+Here's how one transaction moves. The web order syncs in, the cashier finds it, and the "Validate web" button fills in the product. The payment can be split across methods, the invoice goes out as a PDF or email, and at the end the daily handover gets locked.
 
-### 6. Cashier screen prototype
-The main screen is split in two: member data on the left (search web payments, name, order number, email, date, payment proof) and transaction details on the right (web payment data with a "settlement" status, product, notes, payment status), with one submit button. The bottom left card shows split payment: add a method with the "+ Split" button and the remaining balance updates live, down to Rp 0 in this example. The bottom right card lists three roles: Admin can do everything including users, Finance can edit and delete transactions, CS handles the cashier, invoices, and handover. At the very bottom is the palette: dark blue for the sidebar, blue for action buttons, green for paid status, and light grey for the page background.
+Three main ideas. The four transaction types became tabs: validate web, settle, extra, and refund. One payment can be split across 8 methods, and any overpayment is refunded automatically. A confirmed handover is saved as a snapshot that can't be changed.
+
+Working with the database team ran through one shared brief. Every change was flagged "touches the database: yes/no", with the tables it affects and what the database team needs to do.
+
+### 6. Cashier screen
+The main screen has two halves. One is member data: search web payments, name, order number, email, date, and payment proof. The other is transaction details: web payment data with a "settlement" status, product, notes, and payment status. One button saves it all.
+
+For a split payment, the cashier adds a method with the "+ Split" button and the remaining balance updates right away. In this example it goes down to Rp 0.
+
+There are three roles. Admin can do everything, including managing users. Finance can edit and delete transactions. CS handles the cashier, invoices, and handover. The colors: dark blue for the sidebar, blue for action buttons, green for paid status, and light grey for the page background.
 
 ### 7. Black-box testing
-Every cashier path was written down as a test case and checked by hand before release. The four cards sum it up: 33 black-box test cases for the cashier, 8 payment methods including 3 QRIS types, 3 roles with different access, and a 7-day refund deadline built into the rules. The 7 days is in green, the same color the palette uses for paid status.
+Every cashier path was written as a test case and checked by hand before release. The key numbers: 33 black-box test cases for the cashier, 8 payment methods including 3 QRIS types, 3 roles with different access, and a 7-day refund limit built right into the system rules.
 
 ### 8. Closing
-The closing slide with my name and site. The note at the top says the names and numbers in all the screens are sample data.
+The closing slide with my name and site. All names and numbers on the screens are sample data.

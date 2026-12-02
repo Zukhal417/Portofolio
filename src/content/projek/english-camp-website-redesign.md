@@ -23,32 +23,50 @@ caseStudy:
   - /images/case-study/english-camp-website-redesign/08-thanks.webp
 ---
 
-Aku mulai dari riset bahan kepercayaan (alumni, testimoni, fasilitas), lalu bikin beberapa arah desain yang beda karakter: dari yang ceria, semi-SaaS, sampai yang ngikutin gaya Instagram lembaganya.
+Aku mulai dari ngumpulin hal yang bikin orang percaya: alumni, testimoni, dan fasilitas. Habis itu aku bikin beberapa arah desain dengan karakter yang beda-beda. Ada yang ceria, ada yang semi-SaaS, ada juga yang ngikutin gaya Instagram lembaganya.
 
-Versi final fokus ke satu pesan, "Better English, Brighter Future", dengan dua tombol yang jelas: konsultasi gratis dan lihat paket. Foto di desain masih contoh dan nanti diganti foto asli.
+Versi finalnya fokus ke satu pesan, "Better English, Brighter Future". Tombolnya cuma dua: konsultasi gratis dan lihat paket. Foto di desain masih contoh, nanti diganti foto asli.
 
 ## Penjelasan gambar
 
 ### 1. Sampul
-Di kiri ada judul proyek, label "Website Redesign · 2026", dan satu kalimat: halaman awal buat program English camp di Pare, enam arah dieksplor, satu desain final lengkap dengan motion. Di kanan ada potongan hero versi final: headline "Better English, Brighter Future", tombol "Konsultasi program gratis" dan "Lihat paket & harga", lalu kolase di bawahnya. Kolase itu isinya gelembung chat "Hi! Where are you from?", kartu "Word of the day" (commute), foto kegiatan, stiker "Welcome to English Area!", dan kartu kelas baru tiap tanggal 10 & 25. Logo lembaganya sengaja di-blur.
+Projek ini dalam satu kalimat: halaman awal buat program English camp di Pare, enam arah desain dicoba, satu desain final lengkap dengan animasi.
 
-### 2. Overview
-Kalimat utamanya ngejelasin titik awal proyek: halaman lama punya klaim yang udah gak update dan gak ada jalur yang jelas, jadi aku coba enam arah desain dan akhirnya milih kolase yang ceria tapi tetap kerasa brand yang sama. Di bawahnya ada info proyek (kategori Website Redesign, peran UI Design & Motion, tahun 2026). Baris paling bawah nunjukin lima tahap kerja, Empathize sampai Test, yang jadi urutan gambar-gambar berikutnya.
+Yang ditampilin potongan hero versi final. Headline-nya "Better English, Brighter Future", tombolnya "Konsultasi program gratis" dan "Lihat paket & harga". Kolase di bawahnya ngasih gambaran suasana camp: obrolan "Hi! Where are you from?", kosakata harian (commute), foto kegiatan, tulisan "Welcome to English Area!", dan info kelas baru tiap tanggal 10 dan 25.
 
-### 3. Persona pengguna
-Ada dua persona dengan alasan datang yang beda banget. "The Holiday Student" datang pas libur sekolah, pengen liburannya berguna tapi tetap seru, bingung bedain program dan belum kebayang hidup di camp, jadi yang dicek duluan tanggal, harga, dan gambaran satu hari di sana. "The Career Starter" butuh bahasa Inggris buat kerja, pengen program intensif dengan harga wajar, gak percaya klaim yang kerasa dilebih-lebihin, dan yang dicek duluan rekam jejak, tutor, dan pilihan pembayaran. Baris "Checks first" ini yang paling ngaruh ke desain, karena isinya jadi daftar hal yang harus kelihatan di halaman awal.
+### 2. Ringkasan
+Halaman lama punya klaim yang udah gak update dan gak punya jalur yang jelas buat pengunjung. Jadi aku coba enam arah desain, lalu milih kolase yang ceria tapi tetap kerasa brand yang sama. Peranku di sini UI Design dan animasi. Gambar-gambar berikutnya ngikutin lima tahap kerja, dari Empathize sampai Test.
 
-### 4. Rumusan masalah
-Kartu kiri berisi tiga masalah halaman lama: angka-angka di situs lama udah gak update, program cuma didaftar tanpa jalur sesuai tujuan, dan tampilannya mirip situs kursus lain. Kartu gelap di kanan adalah pertanyaan "How might we": gimana bantu pengunjung nemu program sesuai tujuannya dan ngerasain suasana camp sebelum mereka nanya apa pun. Catatan di atasnya jadi batasan desain: brand-nya dikembangin, bukan diganti, dan harus beda dari kompetitor.
+### 3. Persona
+Pengunjungnya ada dua tipe, dan alasan datangnya beda jauh. "The Holiday Student" datang pas libur sekolah. Dia pengen liburannya berguna tapi tetap seru. Masalahnya, dia bingung bedain program dan belum kebayang hidup di camp kayak apa. Jadi yang dia cek duluan: tanggal, harga, dan gambaran satu hari di sana.
+
+"The Career Starter" butuh bahasa Inggris buat kerja. Dia nyari program intensif dengan harga wajar, dan gak gampang percaya klaim yang kedengeran lebay. Yang dia cek duluan: rekam jejak, tutor, dan pilihan pembayaran.
+
+Daftar "yang dicek duluan" ini paling ngaruh ke desain. Isinya jadi daftar hal yang wajib ada di halaman awal.
+
+### 4. Masalah
+Halaman lama punya tiga masalah. Angka-angkanya udah gak update. Programnya cuma didaftar, gak ada jalur sesuai tujuan. Tampilannya juga mirip situs kursus lain.
+
+Pertanyaan yang aku pegang: gimana bantu pengunjung nemu program yang cocok sama tujuannya, dan ngerasain suasana camp sebelum mereka nanya apa pun? Batasannya dua. Brand-nya dikembangin, bukan diganti, dan hasilnya harus beda dari kompetitor.
 
 ### 5. Enam arah desain
-Ini enam versi hero halaman awal yang aku bikin sebelum milih: 01 Cheerful & guided, 02 Playful but serious, 03 Semi-SaaS, 04 Bold color blocks, 05 Editorial poster, dan 06 Instagram-native yang ngikutin gaya Instagram lembaganya. Masing-masing punya headline, warna, dan susunan yang beda, dari yang kuning penuh sampai yang mirip poster editorial. Catatan di kanan atas penting: versi final bukan satu arah utuh, tapi gabungan hero dari satu arah dengan bagian-bagian dari arah lain.
+Sebelum milih, aku bikin enam versi hero halaman awal: Cheerful & guided, Playful but serious, Semi-SaaS, Bold color blocks, Editorial poster, dan Instagram-native yang ngikutin gaya Instagram lembaganya. Tiap versi punya headline, warna, dan susunan sendiri.
+
+Versi finalnya bukan salah satu dari enam ini. Hero-nya diambil dari satu arah, lalu digabung sama bagian-bagian dari arah lain.
 
 ### 6. Desain final
-Gambar panjang ini nunjukin halaman final dari atas ke bawah: hero kolase miring dengan dua tombol, empat kartu jalur sesuai tujuan (libur sekolah, mulai dari nol, kejar skor IELTS, butuh bahasa Inggris buat kerja), lalu "Keseharian di English Area" berupa kalender satu hari di camp dengan garis merah penanda jam sekarang. Di sebelahnya ada "Paket populer, harga jelas, bisa DP" dengan tiga kartu paket yang masing-masing punya foto, daftar fasilitas, dan harga, lalu bagian "Tiketmu ke Kampung Inggris Pare" berbentuk tiket: pilih kota asal dan tanggal mulai, dan sobekan tiketnya bakal membuka chat WhatsApp dengan pesan yang udah terisi. Di bawahnya ada palet warna (Brand blue #1A9AD6, Action #0F7DC2, Sun #FFD84D, Pink accent #E0457B) dan font Plus Jakarta Sans. Panel gelap "Motion" paling bawah adalah spesifikasi animasinya: potongan kolase lurus dan naik pas di-hover, gelembung chat di hero muncul satu-satu kayak diketik, kalender nyentang yang udah lewat, kartu tutor dibalik buat lihat pencapaian, dan semua animasi jadi kalem kalau pengguna nyalain reduced motion.
+Halaman finalnya dibuka sama hero kolase miring dan dua tombol. Lalu ada empat jalur sesuai tujuan: libur sekolah, mulai dari nol, kejar skor IELTS, dan butuh bahasa Inggris buat kerja. Bagian "Keseharian di English Area" nunjukin jadwal satu hari di camp, lengkap dengan penanda jam sekarang.
+
+Harga paket langsung kelihatan di bagian "Paket populer, harga jelas, bisa DP". Ada tiga paket, masing-masing dengan foto, fasilitas, dan harga. Halamannya ditutup bagian "Tiketmu ke Kampung Inggris Pare" yang bentuknya kayak tiket. Pengunjung pilih kota asal dan tanggal mulai, lalu sobekan tiketnya ngebuka chat WhatsApp dengan pesan yang udah terisi.
+
+Warnanya Brand blue #1A9AD6, Action #0F7DC2, Sun #FFD84D, dan Pink accent #E0457B. Font-nya Plus Jakarta Sans.
+
+Animasinya juga aku tulis spesifikasinya. Potongan kolase jadi lurus dan naik pas disorot kursor. Obrolan di hero muncul satu-satu kayak lagi diketik. Jadwal harian nyentang kegiatan yang udah lewat. Kartu tutor bisa dibalik buat lihat pencapaiannya. Kalau pengguna nyalain reduced motion, semua animasinya jadi kalem.
 
 ### 7. Review dan iterasi
-Empat kartu atas nunjukin berapa versi yang aku bikin buat bagian-bagian penting sebelum dipilih berdampingan: 6 arah halaman awal, 10 variasi kalender "a day at camp", 5 gaya kartu tutor (yang kepilih kartu flip), dan 3 konsep CTA (yang menang tiket). Kotak "Cut after review" isinya hal yang dibuang atau diubah setelah review: promo musiman dicabut dari hero, kotak chat di bawah kartu jalur dipindah ke CTA, panel foto di samping kalender dihapus, dan angka lama yang gak terverifikasi diganti angka yang udah dicek. Bagian ini nunjukin bahwa desain finalnya hasil milih dan buang, bukan versi pertama.
+Buat bagian yang penting, aku bikin beberapa versi dulu, lalu dibandingin berdampingan. Halaman awal ada 6 arah, jadwal "a day at camp" 10 variasi, kartu tutor 5 gaya (yang kepilih kartu yang bisa dibalik), dan CTA 3 konsep (yang menang bentuk tiket).
+
+Setelah review, ada yang dibuang dan diubah. Promo musiman dicabut dari hero. Kotak chat di bawah kartu jalur dipindah ke CTA. Panel foto di samping kalender dihapus. Angka lama yang gak terverifikasi diganti angka yang udah dicek. Jadi desain finalnya hasil milih dan buang, bukan versi pertama.
 
 ### 8. Penutup
-Slide terakhir ini penutup dengan "Thank you", nama, dan link situs aku. Catatan kecil di atasnya ngingetin hal yang sama kayak di teks atas: foto di desain masih contoh dan nanti diganti foto asli.
+Slide penutup dengan nama dan link situsku. Sekali lagi: foto di desain masih contoh dan nanti diganti foto asli.

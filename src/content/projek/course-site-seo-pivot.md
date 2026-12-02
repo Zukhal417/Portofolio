@@ -1,6 +1,6 @@
 ---
 title: Course Site SEO Pivot
-description: Geser situs kursus bahasa Inggris dari trafik kamus ke orang yang memang nyari kursus. Klik dari Google sempat naik 8× (Agu → Nov 2025), lalu halaman kamusnya sengaja dipangkas.
+description: Ngubah arah situs kursus bahasa Inggris, dari trafik kamus ke orang yang emang nyari kursus. Klik dari Google sempat naik 8× dari Agustus ke November 2025, lalu halaman kamusnya sengaja aku pangkas.
 date: 2025-08-01
 role: SEO Specialist
 kategori:
@@ -22,32 +22,40 @@ caseStudy:
   - /images/case-study/course-site-seo-pivot/08-thanks.webp
 ---
 
-Agustus sampai November 2025 klik dari Google naik dari 1,03 rb jadi 8,3 rb per bulan. Masalahnya, sebagian besar datang dari artikel "X artinya", dan pembacanya hampir gak pernah nanya soal kursus.
+Agustus sampai November 2025, klik dari Google naik dari 1,03 rb jadi 8,3 rb per bulan. Kedengarannya bagus. Masalahnya, sebagian besar klik itu datang dari artikel "X artinya", dan pembacanya hampir gak ada yang nyari kursus.
 
-Jadi aku ambil langkah yang gak populer: 61 halaman di luar niche dikeluarin dari Google (noindex) bertahap, artikel grammar dan pelajaran tetap dipertahankan dan ditautkan ke halaman kursus, dan klaster TOEFL yang saling rebutan digabung jadi satu halaman. Harganya kelihatan di grafik: klik turun tajam mulai Juli 2026. Yang membaik, rasio engagement pengunjung organik naik dari 36,2% ke 48,0%, walau peristiwa utama dari organik masih turun (11 → 6). Semua angka diambil dari screenshot Search Console dan GA4.
+Jadi aku pangkas. 61 halaman di luar topik kursus aku keluarin dari Google secara bertahap (noindex). Artikel grammar dan pelajaran tetap dipertahankan dan ditautkan ke halaman kursus. Empat halaman TOEFL yang saling rebutan kata kunci aku gabung jadi satu.
+
+Hasilnya, klik turun tajam mulai Juli 2026, dan ini emang udah aku perkirakan. Pengunjung organik yang tersisa bacanya lebih lama: rasio engagement naik dari 36,2% ke 48,0%. Tapi konversi dari organik belum ikut naik, malah turun dari 11 ke 6. Semua angka di sini diambil dari screenshot Search Console dan GA4.
 
 ## Penjelasan gambar
 
 ### 1. Sampul
-Judul projek, dan di sebelah kanannya potongan grafik Search Console 16 bulan terakhir. Garis biru itu klik, garis ungu itu impresi. Bentuknya udah nyeritain semuanya: naik, memuncak di sekitar pergantian tahun, terus turun.
+Grafik Search Console 16 bulan terakhir. Garis biru itu klik, garis ungu itu impresi. Dua-duanya naik, puncaknya sekitar pergantian tahun, lalu turun.
 
 ### 2. Ringkasan
-Inti projek dalam satu kalimat, plus peran, periode (Agu 2025 – Nov 2026), dan sumber data (Search Console dan GA4). Empat kotak gelap di bawah itu urutan kerjanya: Grow, Diagnose, Prune, Measure. Gambar-gambar berikutnya ngikutin urutan ini.
+Periodenya Agustus 2025 sampai November 2026, datanya dari Search Console dan GA4. Kerjanya empat tahap: Grow, Diagnose, Prune, Measure.
 
 ### 3. Klik naik 8×
-Screenshot mode Bandingkan di Search Console: November 2025 (garis tegas) dibandingin Agustus 2025 (garis putus-putus). Tiga kartu di atas aku salin langsung dari kartu biru dan ungu di screenshot: klik 1,03 rb → 8,3 rb per bulan, impresi 171 rb → 2,1 jt, dan posisi rata-rata 13,4 → 6,3. Garis putus-putus yang nempel di bawah grafik nunjukin seberapa kecil trafik bulan Agustus.
+November 2025 dibandingin sama Agustus 2025. Klik naik dari 1,03 rb jadi 8,3 rb per bulan, impresi dari 171 rb jadi 2,1 jt, dan posisi rata-rata membaik dari 13,4 ke 6,3.
 
-### 4. Problem statement
-Kotak kiri isinya masalah yang ketemu waktu aku bedah sumber kliknya: mayoritas datang dari artikel "X artinya", jawabannya udah muncul langsung di hasil Google, pembacanya gak nanya soal kursus, dan pencarian soal kursus hampir gak pernah nampilin situsnya. Kotak gelap di kanan itu pertanyaan yang jadi arah projek: gimana caranya situs ini dikenal sebagai tempat kursus, bukan kamus, tanpa buang artikel yang beneran ngajarin.
+### 4. Masalah
+Pas aku cek sumber kliknya, kebanyakan dari artikel "X artinya". Jawabannya udah muncul langsung di halaman Google, jadi orang jarang lanjut baca, apalagi nanya soal kursus. Kalau orang nyari kursus, situs ini malah hampir gak pernah muncul.
+
+Pertanyaannya jadi: gimana caranya situs ini dikenal sebagai tempat kursus, bukan kamus, tanpa buang artikel yang beneran ngajarin?
 
 ### 5. Pangkas, pertahankan, sambungkan
-Dua kolom ini sengaja dipisah. Kiri (titik biru) yang udah dikerjain: 61 halaman di luar niche di-noindex bertahap mulai dari yang hampir nol klik, artikel grammar dan pelajaran dipertahankan lalu ditautkan ke halaman kursus, klaster TOEFL 4 halaman digabung jadi satu pakai redirect 301, dan focus keyword serta anchor text yang bikin artikel rebutan sama pilarnya sendiri dibetulin. Kanan (titik kosong) yang masih rencana: empat panduan pilar dan aturan tautannya.
+Yang udah dikerjain: 61 halaman di luar topik di-noindex bertahap, mulai dari yang kliknya hampir nol. Artikel grammar dan pelajaran ditautkan ke halaman kursus. Empat halaman TOEFL digabung jadi satu pakai redirect 301. Artikel yang rebutan kata kunci sama halaman utamanya juga aku benerin.
 
-### 6. Harganya
-Grafik Search Console 16 bulan penuh (total 39,7 rb klik, 13,9 jt impresi). Cara bacanya: naik pelan Agustus sampai Oktober 2025, memuncak Desember sampai Januari, turun di awal 2026, lalu anjlok mulai Juli 2026 dan rata sampai sekarang. Penurunan Juli itu sebagian memang rencananya, karena halaman kamus yang aku keluarin dari indeks justru sumber trafik terbesar.
+Yang masih rencana: empat panduan utama dan aturan tautan antarhalamannya.
 
-### 7. Kunjungan berkurang, baca lebih lama
-Tabel GA4 Traffic acquisition, baris Organic Search, September 2026 dibandingin Juni 2026 (sebelum dan sesudah pemangkasan). Kartu biru yang membaik: rasio engagement 36,2% → 48,0% dan rata-rata waktu engagement 25 detik → 35 detik. Kartu merah muda yang memburuk: sesi organik turun 60,5% (3.275 → 1.293) dan peristiwa utama dari organik 11 → 6. Jadi pengunjung yang tersisa baca lebih lama, tapi leads dari organik belum ikut naik.
+### 6. Konsekuensinya
+Grafik 16 bulan penuh, totalnya 39,7 rb klik dan 13,9 jt impresi. Kliknya naik pelan sampai Oktober 2025, puncaknya Desember sampai Januari, turun di awal 2026, lalu anjlok mulai Juli 2026. Penurunan di Juli udah aku perkirakan, soalnya halaman kamus yang aku keluarin dari Google justru penyumbang trafik terbesar.
+
+### 7. Kunjungan turun, baca lebih lama
+Data GA4 dari Organic Search, September 2026 dibandingin sama Juni 2026. Yang membaik: rasio engagement naik dari 36,2% ke 48,0%, dan rata-rata waktu baca naik dari 25 jadi 35 detik. Yang memburuk: sesi organik turun 60,5% (3.275 jadi 1.293), dan konversi dari organik turun dari 11 jadi 6.
+
+Pengunjungnya lebih betah, tapi belum jadi leads.
 
 ### 8. Penutup
-Catatan bahwa semua angka diambil dari screenshot Search Console dan GA4, nama situsnya disembunyikan, plus pelajaran dari projek ini: buat situs kursus, yang dipantau itu peringkat dan klik di pencarian soal kursus, bukan total trafik.
+Pelajaran dari projek ini: buat situs kursus, yang perlu dipantau itu peringkat dan klik di pencarian soal kursus, bukan total trafik.
