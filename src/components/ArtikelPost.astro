@@ -1,8 +1,8 @@
 ---
 // Satu artikel = satu postingan di feed beranda.
 import Post from './Post.astro';
-import { menitBaca, tanggal, type Artikel } from '../lib/artikel';
-import { t, type Lang } from '../i18n/ui';
+import { tanggal, type Artikel } from '../lib/artikel';
+import type { Lang } from '../i18n/ui';
 
 interface Props {
   artikel: Artikel;
@@ -22,11 +22,9 @@ const href = `/article/${artikel.id}/`;
       <img src={d.cover} alt="" loading="lazy" width="1200" height="630" />
     </div>
   )}
-  <p class="ap__meta">{[d.tags[0], `${menitBaca(artikel)} ${t(lang, 'article.minutes')}`, t(lang, 'article.langNote')].filter(Boolean).join(' · ')}</p>
 </Post>
 
 <style>
   .ap__media { display: block; margin-top: 10px; overflow: hidden; border-radius: 14px; border: 1px solid var(--border); }
   .ap__media img { width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; }
-  .ap__meta { font-size: 13px; color: var(--muted); margin-top: 10px; }
 </style>

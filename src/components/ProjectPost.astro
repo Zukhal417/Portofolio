@@ -4,6 +4,7 @@ import Post from './Post.astro';
 import ProjectGallery from './ProjectGallery.astro';
 import type { Projek } from '../lib/projek';
 import { localePath, type Lang } from '../i18n/ui';
+import { tanggal } from '../lib/artikel';
 
 interface Props {
   projek: Projek;
@@ -17,7 +18,7 @@ const { projek, tab = 'work', id, eager = false, lang = 'id' } = Astro.props;
 const { title, description, date, kategori } = projek.data;
 const href = localePath(lang, `/project/${projek.id}/`);
 ---
-<Post tab={tab} label={`Work · ${date.getFullYear()}`} id={id} title={title} href={href} date={date} tags={kategori}>
+<Post tab={tab} label={`Work · ${tanggal(date, lang)}`} id={id} title={title} href={href} date={date} tags={kategori}>
   {description && <p class="post__body">{description}</p>}
   <ProjectGallery projek={projek} lang={lang} eager={eager} />
 </Post>

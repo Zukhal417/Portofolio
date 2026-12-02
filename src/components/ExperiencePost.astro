@@ -8,9 +8,10 @@ interface Props {
   id?: string;
 }
 const { item, tab = 'about', id } = Astro.props;
-const tahun = item.periode.match(/\d{4}/)?.[0];
+// tanggal mulai, mis. "Jul 2026" dari "Jul 2026 – Sekarang"
+const mulai = item.periode.split(/[–-]/)[0]?.trim();
 ---
-<Post tab={tab} label={tahun ? `About · ${tahun}` : 'About'} id={id} title={item.peran}>
+<Post tab={tab} label={mulai ? `About · ${mulai}` : 'About'} id={id} title={item.peran}>
   <p class="xp__co">{item.perusahaan} · {item.periode}</p>
   {item.poin.length > 0 && <ul class="xp__pts">{item.poin.map((p) => <li>{p}</li>)}</ul>}
 </Post>

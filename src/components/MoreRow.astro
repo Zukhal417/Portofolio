@@ -18,5 +18,6 @@ const { label, href, openTab, tab = 'all' } = Astro.props;
 
 <style>
   .more { padding: 14px 24px 14px 72px; border-bottom: 1px solid var(--border); }
+  .more[hidden] { display: none !important; }
   @media (max-width: 560px) { .more { padding: 14px 16px 14px 62px; } }
 </style>
