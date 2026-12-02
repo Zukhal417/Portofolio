@@ -184,3 +184,29 @@ content:
           - { name: jurusan, label: Jurusan, type: string }
           - { name: periode, label: Periode, type: string }
           - { name: kampus, label: Kampus & IPK, type: string }
+
+  # ---------- Pengalaman (English) ----------
+  - name: pengalaman-en
+    label: Pengalaman & Pendidikan (English)
+    type: file
+    path: src/data/pengalaman.en.json
+    format: json
+    fields:
+      - name: pengalaman
+        label: Pengalaman kerja (urut dari terbaru)
+        type: object
+        list: true
+        fields:
+          - { name: perusahaan, label: Perusahaan, type: string }
+          - { name: periode, label: Periode, type: string }
+          - { name: peran, label: Posisi, type: string }
+          - { name: poin, label: Poin pencapaian, type: text, list: true }
+      - name: pendidikan
+        label: Pendidikan
+        type: object
+        list: true
+        fields:
+          - { name: gelar, label: Gelar, type: string }
+          - { name: jurusan, label: Jurusan, type: string }
+          - { name: periode, label: Periode, type: string }
+          - { name: kampus, label: Kampus & IPK, type: string }

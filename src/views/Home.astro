@@ -11,7 +11,8 @@ import MoreRow from '../components/MoreRow.astro';
 import SortBar from '../components/SortBar.astro';
 import { getProfil } from '../lib/profil';
 import { t, localePath, type Lang } from '../i18n/ui';
-import { pengalaman } from '../data/pengalaman.json';
+import pengalamanId from '../data/pengalaman.json';
+import pengalamanEn from '../data/pengalaman.en.json';
 import foto from '../assets/profile.png';
 import { getArtikel } from '../lib/artikel';
 import { getProjek } from '../lib/projek';
@@ -24,6 +25,8 @@ const profil = getProfil(lang);
 const L = (path: string) => localePath(lang, path);
 
 // Berapa item yang ikut tampil di tab All.
+// Pengalaman kerja per bahasa (ID: pengalaman.json, EN: pengalaman.en.json)
+const { pengalaman } = lang === 'en' ? pengalamanEn : pengalamanId;
 const RINGKAS = { projek: 3, artikel: 2, pengalaman: 3 };
 const projek = await getProjek(lang);
 const artikel = await getArtikel();

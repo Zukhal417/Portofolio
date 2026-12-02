@@ -2,59 +2,60 @@
   "pengalaman": [
     {
       "perusahaan": "Kampung Inggris AI",
-      "periode": "Jul 2026 – Present",
+      "periode": "Jul 2026 – Sekarang",
       "peran": "Product Manager & Frontend Developer",
       "poin": [
-        "Plan features and priorities for the English-learning apps, from idea to release.",
-        "Build the frontend with React and Tailwind, including Repeat, a shadowing app.",
-        "Work between design, backend, and content so each release ships complete."
+        "Nyusun fitur dan prioritas aplikasi belajar bahasa Inggris, dari ide sampai rilis.",
+        "Bikin frontend pakai React dan Tailwind, termasuk Repeat, aplikasi latihan shadowing.",
+        "Jadi penghubung antara desain, backend, dan konten biar tiap rilis keluar utuh."
       ]
     },
     {
       "perusahaan": "Kelas Bahasa",
-      "periode": "Nov 2025 – Present",
+      "periode": "Nov 2025 – Sekarang",
       "peran": "SEO Specialist & WordPress Developer",
       "poin": [
-        "Grew Google Search clicks from 1.03K to 8.3K a month (Aug → Nov 2025).",
-        "Grew referring domains from 80 to 229 and brought in ~50 leads a month.",
-        "Build and maintain the WordPress site and landing pages."
+        "Naikin klik dari Google Search dari 1,03 rb jadi 8,3 rb per bulan antara Agustus dan November 2025.",
+        "Naikin referring domain dari 80 jadi 229, dan bawa sekitar 50 leads per bulan.",
+        "Bangun dan ngurus situs WordPress beserta landing page-nya."
       ]
     },
     {
       "perusahaan": "Global English",
-      "periode": "Nov 2025 – Present",
+      "periode": "Nov 2025 – Sekarang",
       "peran": "SEO Specialist & WordPress Developer",
       "poin": [
-        "Keyword research, content planning, and technical SEO audits.",
-        "Build and maintain the WordPress site and landing pages.",
-        "Redesigned the homepage, from moodboard to motion spec."
+        "Riset keyword, nyusun rencana konten, dan audit SEO teknis.",
+        "Bangun dan ngurus situs WordPress beserta landing page-nya.",
+        "Desain ulang halaman awal, dari moodboard sampai spesifikasi animasi."
       ]
     },
     {
       "perusahaan": "Digibos Creative Studio",
       "periode": "Jul 2026 – Nov 2026",
-      "peran": "SEO Content Writer · Contract",
+      "peran": "SEO Content Writer · Kontrak",
       "poin": [
-        "Wrote ~350 SEO articles for agency clients in travel, gold investment, property, optics, and construction.",
-        "Handled each article end to end: keyword targeting, writing, plagiarism check, and indexing."
+        "Nulis 438 artikel SEO (sekitar 430.000 kata) buat enam klien agensi di bidang optik, emas, properti, rental mobil, dan pemanas air.",
+        "Pegang tiap artikel dari keyword, cek plagiasi, sampai indexing, lalu lapor ke tim tiap hari.",
+        "Di satu situs optik baru, 42 artikelku nyumbang 75% tayangan Google-nya dalam dua bulan."
       ]
     },
     {
       "perusahaan": "Kelas Bahasa",
-      "periode": "Apr 2025 – Oct 2025",
+      "periode": "Apr 2025 – Okt 2025",
       "peran": "Content Writer · Freelance",
       "poin": [
-        "Wrote SEO-friendly articles and landing page copy for English courses.",
-        "Did keyword research and wrote a content brief for each article."
+        "Nulis artikel SEO dan copy landing page buat kursus bahasa Inggris.",
+        "Riset keyword dan bikin brief konten buat tiap artikel."
       ]
     },
     {
       "perusahaan": "Digibos Creative Studio",
       "periode": "Jan 2025 – Mar 2025",
-      "peran": "Web Content Writer Intern",
+      "peran": "Magang Web Content Writer",
       "poin": [
-        "Wrote SEO-optimized articles on digital marketing and business topics.",
-        "Researched keywords and structured content with proper SEO elements."
+        "Nulis artikel SEO soal digital marketing dan bisnis.",
+        "Riset keyword dan nyusun struktur tiap artikel."
       ]
     },
     {
@@ -62,32 +63,32 @@
       "periode": "Jan 2025 – Mar 2025",
       "peran": "Web Content Writer · Freelance",
       "poin": [
-        "Wrote SEO-friendly articles for an English course website, with clear headings, internal links, and CTAs to course pages."
+        "Nulis artikel SEO buat website kursus bahasa Inggris, lengkap dengan heading yang jelas, internal link, dan ajakan ke halaman kursus."
       ]
     },
     {
       "perusahaan": "Skilvul",
-      "periode": "Aug 2022 – Dec 2022",
-      "peran": "UI Designer Intern",
+      "periode": "Agu 2022 – Des 2022",
+      "peran": "Magang UI Designer",
       "poin": [
-        "Designed web and mobile interfaces in Figma, from user flows and wireframes to high-fidelity prototypes."
+        "Desain layar web dan mobile di Figma, dari user flow dan wireframe sampai prototipe high-fidelity."
       ]
     },
     {
       "perusahaan": "Sanggar Corp",
       "periode": "Jan 2022 – Feb 2022",
-      "peran": "Web UI Designer Intern",
+      "peran": "Magang Web UI Designer",
       "poin": [
-        "Designed website layouts in Figma and built them as a responsive WordPress site with Elementor."
+        "Desain layout website di Figma, lalu dibangun jadi situs WordPress responsif pakai Elementor."
       ]
     }
   ],
   "pendidikan": [
     {
-      "gelar": "Bachelor of Engineering",
-      "jurusan": "BE, Information Technology",
-      "periode": "Aug 2019 – Feb 2025",
-      "kampus": "University of Muhammadiyah Malang · GPA 3.75 / 4.00"
+      "gelar": "Sarjana Teknik (S.T.)",
+      "jurusan": "S1 Teknologi Informasi",
+      "periode": "Agu 2019 – Feb 2025",
+      "kampus": "Universitas Muhammadiyah Malang · IPK 3,75 / 4,00"
     }
   ]
 }
