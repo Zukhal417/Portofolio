@@ -19,10 +19,12 @@ interface Props {
   as?: 'h1' | 'h2';
   /** tanggal projek/artikel, dipakai buat urutkan Terbaru/Terlama di beranda */
   date?: Date;
+  /** tag/kategori, dipakai filter di beranda */
+  tags?: string[];
 }
-const { tab, label, pinned = false, id, title, href, as: Heading = 'h2', date } = Astro.props;
+const { tab, label, pinned = false, id, title, href, as: Heading = 'h2', date, tags } = Astro.props;
 ---
-<article class:list={['post', { 'post--link': href }]} data-tab={tab} id={id} data-date={date?.toISOString()}>
+<article class:list={['post', { 'post--link': href }]} data-tab={tab} id={id} data-date={date?.toISOString()} data-tags={tags?.length ? tags.join('|') : undefined}>
   <Image src={foto} alt="" width={36} height={36} densities={[1, 2]} class="post__avatar" />
   <div class="post__main">
     <p class="post__meta">

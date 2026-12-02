@@ -86,7 +86,7 @@ const tabs = [
     </Post>
 
     <!-- Projek -->
-    <SortBar tab="work" dates={projek.map((p) => p.data.date)} featured lang={lang} />
+    <SortBar tab="work" dates={projek.map((p) => p.data.date)} tags={projek.flatMap((p) => p.data.tags)} featured lang={lang} />
     {projek.map((p, i) => (
       <ProjectPost projek={p} tab={di(i, RINGKAS.projek, 'work')} id={i === 0 ? 'work' : undefined} eager={i === 0} lang={lang} />
     ))}
@@ -97,7 +97,7 @@ const tabs = [
     <!-- Artikel -->
     {artikel.length > 0 ? (
       <>
-        {artikel.length > 1 && <SortBar tab="articles" dates={artikel.map((a) => a.data.date)} lang={lang} />}
+        <SortBar tab="articles" dates={artikel.map((a) => a.data.date)} tags={artikel.flatMap((a) => a.data.tags)} lang={lang} />
         {artikel.map((a, i) => (
           <ArtikelPost artikel={a} tab={di(i, RINGKAS.artikel, 'articles')} id={i === 0 ? 'artikel' : undefined} lang={lang} />
         ))}
@@ -166,7 +166,7 @@ const tabs = [
     window.addEventListener('load', () => requestAnimationFrame(() => dariHash(false)), { once: true });
   }
 
-  // Urutkan + rentang tanggal Work/Articles. Urutan cuma lewat CSS order (--o) dan yang di luar rentang
+  // Urutkan + filter (rentang tanggal, kategori) Work/Articles. Urutan cuma lewat CSS order (--o) dan yang di luar rentang
   // dapat data-out; DOM tidak dipindah, jadi tab All tidak ikut berubah.
   // "featured" = urutan asli dari build (artikel memang sudah urut terbaru).
   document.querySelectorAll<HTMLElement>('[data-sort]').forEach((bar) => {
@@ -177,6 +177,10 @@ const tabs = [
     const dari = bar.querySelector<HTMLSelectElement>('select[data-range="from"]');
     const sampai = bar.querySelector<HTMLSelectElement>('select[data-range="to"]');
     const reset = bar.querySelector<HTMLButtonElement>('button[data-range="reset"]');
+    const kategori = bar.querySelectorAll<HTMLButtonElement>('button[data-tag]');
+    const toggle = bar.querySelector<HTMLButtonElement>('[data-filter-toggle]');
+    const panel = toggle && document.getElementById(toggle.getAttribute('aria-controls') ?? '');
+    const badge = bar.querySelector<HTMLElement>('[data-filter-count]');
     let mode = 'featured';
 
     const terapkan = () => {
@@ -187,16 +191,36 @@ const tabs = [
 
       let [lo, hi] = [dari?.value ?? '', sampai?.value ?? ''];
       if (lo && hi && lo > hi) [lo, hi] = [hi, lo];
+      const dipilih = [...kategori].filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.tag!);
       let tampil = 0;
       posts.forEach((el) => {
         const bln = el.dataset.date!.slice(0, 7);
-        const luar = (lo && bln < lo) || (hi && bln > hi);
+        const tag = (el.dataset.tags ?? '').split('|');
+        const luar = (lo && bln < lo) || (hi && bln > hi) || (dipilih.length > 0 && !dipilih.some((k) => tag.includes(k)));
         el.toggleAttribute('data-out', Boolean(luar));
         if (!luar) tampil++;
       });
       if (kosong) kosong.hidden = tampil > 0;
-      if (reset) reset.hidden = dari?.value === dari?.dataset.default && sampai?.value === sampai?.dataset.default;
+      const tanggalUbah = dari?.value !== dari?.dataset.default || sampai?.value !== sampai?.dataset.default;
+      const aktif = dipilih.length + (tanggalUbah ? 1 : 0);
+      if (reset) reset.hidden = aktif === 0;
+      if (badge) {
+        badge.hidden = aktif === 0;
+        badge.textContent = String(aktif);
+      }
     };
+
+    toggle?.addEventListener('click', () => {
+      const buka = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(buka));
+      if (panel) panel.hidden = !buka;
+    });
+    kategori.forEach((b) =>
+      b.addEventListener('click', () => {
+        b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+        terapkan();
+      }),
+    );
 
     pilihan.forEach((b) =>
       b.addEventListener('click', () => {
@@ -210,6 +234,7 @@ const tabs = [
     reset?.addEventListener('click', () => {
       if (dari) dari.value = dari.dataset.default ?? '';
       if (sampai) sampai.value = sampai.dataset.default ?? '';
+      kategori.forEach((b) => b.setAttribute('aria-pressed', 'false'));
       terapkan();
     });
   });

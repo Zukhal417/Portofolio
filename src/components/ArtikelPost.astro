@@ -15,7 +15,7 @@ const { artikel, id, lang = 'id', tab = 'articles' } = Astro.props;
 const d = artikel.data;
 const href = `/article/${artikel.id}/`;
 ---
-<Post tab={tab} label={`Articles · ${tanggal(d.date, lang)}`} id={id} title={d.title} href={href} date={d.date}>
+<Post tab={tab} label={`Articles · ${tanggal(d.date, lang)}`} id={id} title={d.title} href={href} date={d.date} tags={d.tags}>
   {d.description && <p class="post__body">{d.description}</p>}
   {d.cover && (
     <div class="ap__media">

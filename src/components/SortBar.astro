@@ -1,6 +1,7 @@
 ---
-// Bilah urutkan + rentang tanggal untuk tab Work / Articles di beranda.
+// Bilah urutkan + tombol Filter (rentang tanggal & kategori) untuk tab Work / Articles di beranda.
 // Cuma markup; logikanya di script Home.astro (cari [data-sort]).
+import Icon from './Icon.astro';
 import { t, type Lang } from '../i18n/ui';
 import { bulanTahun } from '../lib/projek';
 
@@ -9,11 +10,19 @@ interface Props {
   tab: string;
   /** tanggal semua item di tab itu, buat isi pilihan bulan */
   dates: Date[];
+  /** semua tag item di tab itu (boleh dobel), buat pilihan kategori */
+  tags?: string[];
   /** tampilkan pilihan "Pilihan" (urutan unggulan); kalau tidak, default = Terbaru */
   featured?: boolean;
   lang?: Lang;
 }
-const { tab, dates, featured = false, lang = 'id' } = Astro.props;
+const { tab, dates, tags = [], featured = false, lang = 'id' } = Astro.props;
+
+// Kategori diurutkan dari yang paling sering dipakai.
+const hitung = new Map<string, number>();
+tags.forEach((x) => hitung.set(x, (hitung.get(x) ?? 0) + 1));
+const kategori = [...hitung].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([k]) => k);
+const panelId = `filter-${tab}`;
 
 // Daftar bulan dari yang paling awal sampai paling akhir (bulan kosong di tengah tetap ada).
 const kunci = (d: Date) => d.toISOString().slice(0, 7);
@@ -31,37 +40,51 @@ const awal = bulan[0]?.value;
 const akhir = bulan[bulan.length - 1]?.value;
 ---
 <div class="sortbar" data-tab={tab} data-sort={tab}>
-  <div class="sortbar__row" role="group" aria-label={t(lang, 'sort.label')}>
-    <span class="sr-only">{t(lang, 'sort.label')}</span>
-    {featured && <button type="button" data-order="featured" aria-pressed="true">{t(lang, 'sort.featured')}</button>}
-    <button type="button" data-order={featured ? 'new' : 'featured'} aria-pressed={featured ? 'false' : 'true'}>{t(lang, 'sort.new')}</button>
-    <button type="button" data-order="old" aria-pressed="false">{t(lang, 'sort.old')}</button>
-  </div>
-  {bulan.length > 1 && (
-    <div class="sortbar__row sortbar__row--range" role="group" aria-label={t(lang, 'sort.range')}>
-      <span class="sr-only">{t(lang, 'sort.range')}</span>
-      <select data-range="from" aria-label={t(lang, 'sort.from')} data-default={awal}>
-        {bulan.map((b) => <option value={b.value} selected={b.value === awal}>{b.label}</option>)}
-      </select>
-      <span class="sortbar__dash">–</span>
-      <select data-range="to" aria-label={t(lang, 'sort.to')} data-default={akhir}>
-        {bulan.map((b) => <option value={b.value} selected={b.value === akhir}>{b.label}</option>)}
-      </select>
-      <button type="button" class="sortbar__reset" data-range="reset" hidden>{t(lang, 'sort.reset')}</button>
+  <div class="sortbar__top">
+    <div class="sortbar__row" role="group" aria-label={t(lang, 'sort.label')}>
+      <span class="sr-only">{t(lang, 'sort.label')}</span>
+      {featured && <button type="button" data-order="featured" aria-pressed="true">{t(lang, 'sort.featured')}</button>}
+      <button type="button" data-order={featured ? 'new' : 'featured'} aria-pressed={featured ? 'false' : 'true'}>{t(lang, 'sort.new')}</button>
+      <button type="button" data-order="old" aria-pressed="false">{t(lang, 'sort.old')}</button>
     </div>
-  )}
+    <button type="button" class="sortbar__toggle" data-filter-toggle aria-expanded="false" aria-controls={panelId}>
+      <Icon name="filter" size={16} /> {t(lang, 'sort.filter')}
+      <span class="sortbar__count" data-filter-count hidden></span>
+    </button>
+  </div>
+  <div class="sortbar__panel" id={panelId} hidden>
+    {bulan.length > 0 && (
+      <div class="sortbar__group" role="group" aria-label={t(lang, 'sort.range')}>
+        <span class="sortbar__label">{t(lang, 'sort.range')}</span>
+        <div class="sortbar__opts">
+          <select data-range="from" aria-label={t(lang, 'sort.from')} data-default={awal}>
+            {bulan.map((b) => <option value={b.value} selected={b.value === awal}>{b.label}</option>)}
+          </select>
+          <span class="sortbar__dash">–</span>
+          <select data-range="to" aria-label={t(lang, 'sort.to')} data-default={akhir}>
+            {bulan.map((b) => <option value={b.value} selected={b.value === akhir}>{b.label}</option>)}
+          </select>
+        </div>
+      </div>
+    )}
+    {kategori.length > 0 && (
+      <div class="sortbar__group" role="group" aria-label={t(lang, 'sort.tags')}>
+        <span class="sortbar__label">{t(lang, 'sort.tags')}</span>
+        <div class="sortbar__opts">
+          {kategori.map((k) => <button type="button" data-tag={k} aria-pressed="false">{k}</button>)}
+        </div>
+      </div>
+    )}
+    <button type="button" class="sortbar__reset" data-range="reset" hidden>{t(lang, 'sort.reset')}</button>
+  </div>
 </div>
 <p class="sortbar__empty" data-tab={tab} data-empty={tab} hidden>{t(lang, 'sort.empty')}</p>
 
 <style>
-  /* Satu baris: urutan di kiri, rentang tanggal di kanan. Kalau layar sempit, bisa digeser ke samping. */
-  .sortbar {
-    display: flex; align-items: center; gap: 6px 16px; padding: 12px 24px; border-bottom: 1px solid var(--border);
-    order: -1; overflow-x: auto; scrollbar-width: none;
-  }
-  .sortbar::-webkit-scrollbar { display: none; }
-  .sortbar__row { display: flex; align-items: center; gap: 6px; flex: none; }
-  .sortbar__row--range { margin-left: auto; }
+  .sortbar { display: grid; gap: 12px; padding: 12px 24px; border-bottom: 1px solid var(--border); order: -1; }
+  .sortbar__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .sortbar__row, .sortbar__opts { display: flex; align-items: center; gap: 6px; }
+  .sortbar__opts { flex-wrap: wrap; }
   .sortbar button, .sortbar select {
     flex: none; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border);
     background: #fff; color: var(--text-2); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
@@ -72,19 +95,24 @@ const akhir = bulan[bulan.length - 1]?.value;
   }
   .sortbar button:hover, .sortbar select:hover { border-color: #cbd5e1; }
   .sortbar button[aria-pressed='true'] { background: var(--text); border-color: var(--text); color: #fff; }
+  .sortbar .sortbar__toggle { display: inline-flex; align-items: center; gap: 6px; }
+  .sortbar .sortbar__toggle[aria-expanded='true'] { border-color: var(--text); color: var(--text); }
+  .sortbar__count {
+    min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--primary); color: #fff;
+    font-size: 11px; font-weight: 600; line-height: 18px; text-align: center;
+  }
+  .sortbar__count[hidden] { display: none; }
+  .sortbar__panel { display: grid; gap: 12px; padding-top: 12px; border-top: 1px dashed var(--border); }
+  .sortbar__panel[hidden] { display: none; }
+  .sortbar__group { display: grid; gap: 6px; }
+  .sortbar__label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
   .sortbar__dash { color: var(--muted); }
-  .sortbar__reset { border: 0 !important; color: var(--primary) !important; padding: 0 4px !important; }
+  .sortbar .sortbar__reset { justify-self: start; border: 0; color: var(--primary); padding: 0; height: auto; background: none; }
   .sortbar__reset[hidden] { display: none; }
   .sortbar__empty { order: 9999; padding: 32px 24px; text-align: center; color: var(--muted); font-size: 15px; }
   .sortbar__empty[hidden] { display: none; }
 
   @media (max-width: 560px) {
-    /* Di HP barisnya lebih lebar dari layar: geser ke samping, ujung kanan dipudarkan sebagai petunjuk. */
-    .sortbar {
-      padding: 12px 16px; gap: 6px 10px;
-      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
-      mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
-    }
-    .sortbar__row--range { margin-left: 0; }
+    .sortbar { padding: 12px 16px; }
   }
 </style>

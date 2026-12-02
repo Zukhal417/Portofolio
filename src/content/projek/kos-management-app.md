@@ -6,7 +6,6 @@ role: UI Design & Fullstack
 tags:
   - UI Design
   - Cloudflare Workers
-  - Hono
   - D1
 cover: /images/projek/kos-management-app-1.jpg
 gallery:
@@ -30,4 +29,4 @@ caseStudy:
 
 Dibuat buat pemilik kos yang sebelumnya nyatat semua di buku. Halaman awalnya langsung nunjukin uang masuk bulan ini, kamar terisi, dan siapa aja yang belum bayar.
 
-Desainnya aku bikin dulu di FigCraft, lalu dibangun jadi aplikasi web yang ringan buat HP. Data di gambar adalah data contoh.
+Desainnya aku bikin dulu, lalu dibangun jadi aplikasi web yang ringan buat HP. Data di gambar adalah data contoh.
