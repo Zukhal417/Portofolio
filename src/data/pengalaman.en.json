@@ -32,7 +32,6 @@
       "poin": [
         "Doubled organic sessions in GA4 in eight months, from 2,259 to 4,589 a month (December 2025 to August 2026).",
         "Fixed redirects, structured data, and page speed until 550 URLs passed Core Web Vitals on desktop.",
-        "Found a consultation form that saved data and then errored, and fixed it so every lead is counted once in GA4.",
         "Redesigned the homepage from 6 design directions to a final version, complete with an animation spec.",
         "Do keyword research and content planning, and run the WordPress site and its landing pages."
       ]
