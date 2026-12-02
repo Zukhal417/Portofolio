@@ -3,3 +3,13 @@
 /projek/*          /project/:splat    301
 /artikel           /article/          301
 /artikel/*         /article/:splat    301
+
+# Projek SEO yang dipecah per situs (2 Des 2026): slug lama ke versi situs kursus
+/project/ga4-lead-tracking           /project/course-site-lead-tracking/      301
+/project/ga4-lead-tracking/          /project/course-site-lead-tracking/      301
+/en/project/ga4-lead-tracking        /en/project/course-site-lead-tracking/   301
+/en/project/ga4-lead-tracking/       /en/project/course-site-lead-tracking/   301
+/project/technical-seo-site-rebuild  /project/course-site-technical-seo/      301
+/project/technical-seo-site-rebuild/ /project/course-site-technical-seo/      301
+/en/project/technical-seo-site-rebuild  /en/project/course-site-technical-seo/  301
+/en/project/technical-seo-site-rebuild/ /en/project/course-site-technical-seo/  301

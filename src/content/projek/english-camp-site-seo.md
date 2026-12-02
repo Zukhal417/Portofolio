@@ -16,8 +16,7 @@ caseStudy:
   - /images/case-study/english-camp-site-seo/03-define-problem.webp
   - /images/case-study/english-camp-site-seo/04-fix.webp
   - /images/case-study/english-camp-site-seo/05-measure-search.webp
-  - /images/case-study/english-camp-site-seo/06-measure-cwv.webp
-  - /images/case-study/english-camp-site-seo/07-thanks.webp
+  - /images/case-study/english-camp-site-seo/06-thanks.webp
 ---
 
 Blognya besar, dan masalahnya udah numpuk. Ada post kembar yang rebutan pencarian yang sama, redirect yang muter-muter, satu meta description yang di-copy ke 175 post, dan halaman tanpa data terstruktur.
@@ -26,7 +25,7 @@ Aku beresin satu per satu. 11 post kembar aku gabung pakai redirect 301, redirec
 
 Aku bandingin tiga bulan pertama data (Desember sampai Februari) sama tiga bulan terakhir (September sampai November). Impresi turun dari 1,42 jt ke 918 rb, tapi klik naik dari 5,16 rb ke 5,99 rb, dan CTR naik dari 0,4% ke 0,7%.
 
-Yang belum beres ada dua. Posisi rata-rata memburuk dari 7,1 ke 9,1, dan Core Web Vitals mobile masih "needs improvement". Itu kerjaan berikutnya.
+Yang belum beres: posisi rata-rata memburuk dari 7,1 ke 9,1. Sisi teknisnya, termasuk Core Web Vitals, aku tulis terpisah di projek English Camp Technical SEO.
 
 ## Penjelasan gambar
 
@@ -51,10 +50,5 @@ Bandingan di Search Console: tiga bulan terakhir (September sampai November 2026
 
 Klik naik dari 5,16 rb jadi 5,99 rb, dan CTR dari 0,4% jadi 0,7%. Impresi turun dari 1,42 jt jadi 918 rb, dan posisi rata-rata memburuk dari 7,1 ke 9,1. Di grafiknya, impresi turun pelan, sedangkan CTR mulai naik dari pertengahan 2026.
 
-### 6. Core Web Vitals desktop
-Laporan Core Web Vitals desktop di Search Console, 3 September sampai 30 November 2026. Sekitar 400 URL yang tadinya "needs improvement" pindah ke "good" di akhir September, dan sekarang ada 550 URL yang good.
-
-Mobile belum ikut hijau. Itu masuk kerjaan berikutnya.
-
-### 7. Penutup
+### 6. Penutup
 Semua angka di sini diambil dari screenshot Search Console. Nama situsnya sengaja aku sembunyikan.

@@ -9,7 +9,7 @@ I fixed them one by one. I merged 11 duplicate posts with 301 redirects, broke t
 
 I compared the first three months of data (December to February) with the last three (September to November). Impressions fell from 1.42M to 918K, but clicks rose from 5.16K to 5.99K, and CTR went from 0.4% to 0.7%.
 
-Two things aren't fixed yet. Average position got worse, from 7.1 to 9.1, and mobile Core Web Vitals are still "needs improvement". Those are next.
+One thing isn't fixed yet: average position got worse, from 7.1 to 9.1. The technical side, including Core Web Vitals, is its own project: English Camp Technical SEO.
 
 ## What the images show
 
@@ -34,10 +34,5 @@ A Search Console comparison: the last three months (September to November 2026) 
 
 Clicks went from 5.16K to 5.99K, and CTR from 0.4% to 0.7%. Impressions fell from 1.42M to 918K, and average position got worse, from 7.1 to 9.1. On the chart, impressions slowly go down while CTR starts rising from mid-2026.
 
-### 6. Desktop Core Web Vitals
-The desktop Core Web Vitals report in Search Console, September 3 to November 30, 2026. Around 400 URLs that were "needs improvement" moved to "good" in late September, and 550 URLs are good now.
-
-Mobile hasn't turned green yet. That's the next job.
-
-### 7. Closing
+### 6. Closing
 Every number here comes from Search Console screenshots. I hid the site name on purpose.
