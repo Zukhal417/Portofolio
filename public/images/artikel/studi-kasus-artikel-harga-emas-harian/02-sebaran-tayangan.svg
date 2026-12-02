@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif">
+<rect width="1200" height="630" fill="#ffffff"/>
+<text x="96" y="62" font-size="30" font-weight="700" fill="#0f172a">Sebagian besar artikel harga harian nyaris tanpa tayangan</text>
+<text x="96" y="98" font-size="18" fill="#64748b">Sebaran tayangan per artikel selama periode data. Data: export Google Search Console.</text>
+<rect x="96" y="112" width="16" height="16" rx="3" fill="#cbd5e1"/><text x="120" y="126" font-size="16" fill="#334155">0 (tak ada di tab Halaman)</text>
+<rect x="377.6" y="112" width="16" height="16" rx="3" fill="#93c5fd"/><text x="401.6" y="126" font-size="16" fill="#334155">1 sampai 4</text>
+<rect x="521.6" y="112" width="16" height="16" rx="3" fill="#3b82f6"/><text x="545.6" y="126" font-size="16" fill="#334155">5 sampai 19</text>
+<rect x="674.2" y="112" width="16" height="16" rx="3" fill="#1e40af"/><text x="698.2" y="126" font-size="16" fill="#334155">20 atau lebih</text>
+<text x="344" y="220" font-size="18" font-weight="600" fill="#334155" text-anchor="end">Harian bertanggal</text>
+<text x="344" y="244" font-size="15" fill="#64748b" text-anchor="end">24 artikel</text>
+<rect x="360.0" y="190" width="124.0" height="64" fill="#cbd5e1"/>
+<text x="422.0" y="229" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">4</text>
+<rect x="484.0" y="190" width="372.0" height="64" fill="#93c5fd"/>
+<text x="670.0" y="229" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">12</text>
+<rect x="856.0" y="190" width="217.0" height="64" fill="#3b82f6"/>
+<text x="964.5" y="229" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
+<rect x="1073.0" y="190" width="31.0" height="64" fill="#1e40af"/>
+<text x="344" y="340" font-size="18" font-weight="600" fill="#334155" text-anchor="end">Harga pendek tanpa tanggal</text>
+<text x="344" y="364" font-size="15" fill="#64748b" text-anchor="end">62 artikel</text>
+<rect x="360.0" y="310" width="204.0" height="64" fill="#cbd5e1"/>
+<text x="462.0" y="349" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">17</text>
+<rect x="564.0" y="310" width="336.0" height="64" fill="#93c5fd"/>
+<text x="732.0" y="349" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">28</text>
+<rect x="900.0" y="310" width="180.0" height="64" fill="#3b82f6"/>
+<text x="990.0" y="349" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">15</text>
+<rect x="1080.0" y="310" width="24.0" height="64" fill="#1e40af"/>
+<text x="344" y="460" font-size="18" font-weight="600" fill="#334155" text-anchor="end">Edukasi panjang</text>
+<text x="344" y="484" font-size="15" fill="#64748b" text-anchor="end">72 artikel</text>
+<rect x="360.0" y="430" width="124.0" height="64" fill="#cbd5e1"/>
+<text x="422.0" y="469" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">12</text>
+<rect x="484.0" y="430" width="237.7" height="64" fill="#93c5fd"/>
+<text x="602.8" y="469" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">23</text>
+<rect x="721.7" y="430" width="206.7" height="64" fill="#3b82f6"/>
+<text x="825.0" y="469" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">20</text>
+<rect x="928.3" y="430" width="175.7" height="64" fill="#1e40af"/>
+<text x="1016.2" y="469" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">17</text>
+<text x="360.0" y="560" font-size="15" fill="#64748b" text-anchor="middle">0%</text>
+<text x="546.0" y="560" font-size="15" fill="#64748b" text-anchor="middle">25%</text>
+<text x="732.0" y="560" font-size="15" fill="#64748b" text-anchor="middle">50%</text>
+<text x="918.0" y="560" font-size="15" fill="#64748b" text-anchor="middle">75%</text>
+<text x="1104.0" y="560" font-size="15" fill="#64748b" text-anchor="middle">100%</text>
+<text x="732.0" y="600" font-size="14" fill="#64748b" text-anchor="middle">Porsi artikel di kelompok itu (angka di batang = jumlah artikel)</text>
+</svg>

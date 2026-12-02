@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif">
+<rect width="1200" height="630" fill="#ffffff"/>
+<text x="96" y="62" font-size="30" font-weight="700" fill="#0f172a">Median tayangan per kelompok panjang artikel</text>
+<text x="96" y="98" font-size="18" fill="#64748b">396 artikel di 6 situs yang ada di tab Halaman. Data: export Google Search Console.</text>
+<line x1="96" y1="520.0" x2="1104" y2="520.0" stroke="#e2e8f0"/>
+<text x="84" y="525.0" font-size="15" fill="#64748b" text-anchor="end">0</text>
+<line x1="96" y1="432.5" x2="1104" y2="432.5" stroke="#e2e8f0"/>
+<text x="84" y="437.5" font-size="15" fill="#64748b" text-anchor="end">10</text>
+<line x1="96" y1="345.0" x2="1104" y2="345.0" stroke="#e2e8f0"/>
+<text x="84" y="350.0" font-size="15" fill="#64748b" text-anchor="end">20</text>
+<line x1="96" y1="257.5" x2="1104" y2="257.5" stroke="#e2e8f0"/>
+<text x="84" y="262.5" font-size="15" fill="#64748b" text-anchor="end">30</text>
+<line x1="96" y1="170.0" x2="1104" y2="170.0" stroke="#e2e8f0"/>
+<text x="84" y="175.0" font-size="15" fill="#64748b" text-anchor="end">40</text>
+<rect x="180.0" y="476.2" width="168.0" height="43.8" rx="6" fill="#0081fb"/>
+<text x="264.0" y="464.2" font-size="20" font-weight="700" fill="#334155" text-anchor="middle">5</text>
+<text x="264.0" y="550" font-size="17" fill="#334155" text-anchor="middle">&lt; 800 kata</text>
+<text x="264.0" y="574" font-size="15" fill="#64748b" text-anchor="middle">82 artikel, median klik 0</text>
+<rect x="516.0" y="283.8" width="168.0" height="236.2" rx="6" fill="#0081fb"/>
+<text x="600.0" y="271.8" font-size="20" font-weight="700" fill="#334155" text-anchor="middle">27</text>
+<text x="600.0" y="550" font-size="17" fill="#334155" text-anchor="middle">800 sampai 1.199 kata</text>
+<text x="600.0" y="574" font-size="15" fill="#64748b" text-anchor="middle">181 artikel, median klik 0</text>
+<rect x="852.0" y="318.8" width="168.0" height="201.2" rx="6" fill="#0081fb"/>
+<text x="936.0" y="306.8" font-size="20" font-weight="700" fill="#334155" text-anchor="middle">23</text>
+<text x="936.0" y="550" font-size="17" fill="#334155" text-anchor="middle">1.200 sampai 1.599 kata</text>
+<text x="936.0" y="574" font-size="15" fill="#64748b" text-anchor="middle">133 artikel, median klik 0</text>
+<rect x="96" y="120" width="16" height="16" rx="3" fill="#0081fb"/><text x="120" y="134" font-size="16" fill="#334155">Median tayangan per artikel (16 bulan)</text>
+</svg>

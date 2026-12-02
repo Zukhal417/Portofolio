@@ -1,0 +1,40 @@
+# Terbitkan artikel terjadwal tiap 07.00 WIB (00.00 UTC). Keputusan user 2 Des 2026 ("Langsung tayang otomatis", 07.00 WIB).
+# Cuma artikel dengan `terbit_otomatis: true` + `draft: true` + tanggal <= hari ini. Commit ke main -> Cloudflare Pages build.
+# Catatan: jadwal GitHub Actions bisa telat beberapa menit sampai ±30 menit saat antrean ramai.
+name: Terbit artikel terjadwal
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: terbit-terjadwal
+  cancel-in-progress: false
+
+jobs:
+  terbit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ubah draft jadi terbit untuk artikel yang sudah jatuh tempo
+        id: terbit
+        run: |
+          JUDUL="$(python3 scripts/terbit-terjadwal.py src/content/artikel)"
+          echo "$JUDUL"
+          {
+            echo "judul<<EOF"
+            echo "$JUDUL"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+      - name: Commit dan push
+        if: steps.terbit.outputs.judul != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/artikel
+          git commit -m "Terbitkan artikel terjadwal: $(echo "${{ steps.terbit.outputs.judul }}" | head -1)"
+          git push

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif">
+<rect width="1200" height="630" fill="#ffffff"/>
+<text x="96" y="62" font-size="30" font-weight="700" fill="#0f172a">Artikel harga harian dapat tayangan paling sedikit</text>
+<text x="96" y="98" font-size="18" fill="#64748b">Rata-rata tayangan per artikel, 3 Agu sampai 30 Nov 2026. Data: export Google Search Console.</text>
+<line x1="96" y1="534.0" x2="1104" y2="534.0" stroke="#e2e8f0"/>
+<text x="84" y="539.0" font-size="15" fill="#64748b" text-anchor="end">0</text>
+<line x1="96" y1="459.2" x2="1104" y2="459.2" stroke="#e2e8f0"/>
+<text x="84" y="464.2" font-size="15" fill="#64748b" text-anchor="end">5</text>
+<line x1="96" y1="384.4" x2="1104" y2="384.4" stroke="#e2e8f0"/>
+<text x="84" y="389.4" font-size="15" fill="#64748b" text-anchor="end">10</text>
+<line x1="96" y1="309.6" x2="1104" y2="309.6" stroke="#e2e8f0"/>
+<text x="84" y="314.6" font-size="15" fill="#64748b" text-anchor="end">15</text>
+<line x1="96" y1="234.8" x2="1104" y2="234.8" stroke="#e2e8f0"/>
+<text x="84" y="239.8" font-size="15" fill="#64748b" text-anchor="end">20</text>
+<line x1="96" y1="160.0" x2="1104" y2="160.0" stroke="#e2e8f0"/>
+<text x="84" y="165.0" font-size="15" fill="#64748b" text-anchor="end">25</text>
+<rect x="174.0" y="424.3" width="180" height="109.7" rx="6" fill="#93c5fd"/>
+<text x="264.0" y="412.3" font-size="26" font-weight="700" fill="#0f172a" text-anchor="middle">7,3</text>
+<text x="264.0" y="562" font-size="17" font-weight="600" fill="#334155" text-anchor="middle">Harian bertanggal</text>
+<text x="264.0" y="586" font-size="15" fill="#64748b" text-anchor="middle">24 artikel, 176 tayangan total</text>
+<rect x="510.0" y="458.7" width="180" height="75.3" rx="6" fill="#93c5fd"/>
+<text x="600.0" y="446.7" font-size="26" font-weight="700" fill="#0f172a" text-anchor="middle">5,0</text>
+<text x="600.0" y="562" font-size="17" font-weight="600" fill="#334155" text-anchor="middle">Harga pendek</text>
+<text x="600.0" y="586" font-size="15" fill="#64748b" text-anchor="middle">62 artikel, 312 tayangan total</text>
+<rect x="846.0" y="275.3" width="180" height="258.7" rx="6" fill="#0081fb"/>
+<text x="936.0" y="263.3" font-size="26" font-weight="700" fill="#0f172a" text-anchor="middle">17,3</text>
+<text x="936.0" y="562" font-size="17" font-weight="600" fill="#334155" text-anchor="middle">Edukasi panjang</text>
+<text x="936.0" y="586" font-size="15" fill="#64748b" text-anchor="middle">72 artikel, 1.245 tayangan total</text>
+<rect x="96" y="112" width="16" height="16" rx="3" fill="#93c5fd"/><text x="120" y="126" font-size="16" fill="#334155">Artikel harga harian (rata-rata 5,7 per artikel, median 2,5)</text>
+<rect x="676" y="112" width="16" height="16" rx="3" fill="#0081fb"/><text x="700" y="126" font-size="16" fill="#334155">Artikel edukasi (median 5,0)</text>
+</svg>

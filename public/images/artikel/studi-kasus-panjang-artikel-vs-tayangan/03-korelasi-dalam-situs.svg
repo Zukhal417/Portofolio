@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif">
+<rect width="1200" height="630" fill="#ffffff"/>
+<text x="96" y="62" font-size="30" font-weight="700" fill="#0f172a">Korelasinya menyusut sampai hampir nol</text>
+<text x="96" y="98" font-size="18" fill="#64748b">Spearman ρ jumlah kata vs tayangan dan klik per artikel. Data: export Google Search Console.</text>
+<line x1="96" y1="500.0" x2="1104" y2="500.0" stroke="#e2e8f0"/><text x="84" y="505.0" font-size="15" fill="#64748b" text-anchor="end">-0,1</text>
+<line x1="96" y1="417.5" x2="1104" y2="417.5" stroke="#94a3b8"/><text x="84" y="422.5" font-size="15" fill="#64748b" text-anchor="end">0,0</text>
+<line x1="96" y1="335.0" x2="1104" y2="335.0" stroke="#e2e8f0"/><text x="84" y="340.0" font-size="15" fill="#64748b" text-anchor="end">0,1</text>
+<line x1="96" y1="252.5" x2="1104" y2="252.5" stroke="#e2e8f0"/><text x="84" y="257.5" font-size="15" fill="#64748b" text-anchor="end">0,2</text>
+<line x1="96" y1="170.0" x2="1104" y2="170.0" stroke="#e2e8f0"/><text x="84" y="175.0" font-size="15" fill="#64748b" text-anchor="end">0,3</text>
+<rect x="168.0" y="231.0" width="90" height="186.5" rx="6" fill="#0081fb"/>
+<text x="213.0" y="221.0" font-size="18" font-weight="700" fill="#334155" text-anchor="middle">0,226</text>
+<rect x="270.0" y="306.3" width="90" height="111.2" rx="6" fill="#f59e0b"/>
+<text x="315.0" y="296.3" font-size="18" font-weight="700" fill="#334155" text-anchor="middle">0,135</text>
+<text x="264.0" y="540" font-size="17" fill="#334155" text-anchor="middle">Gabungan semua situs</text>
+<rect x="504.0" y="317.2" width="90" height="100.3" rx="6" fill="#0081fb"/>
+<text x="549.0" y="307.2" font-size="18" font-weight="700" fill="#334155" text-anchor="middle">0,122</text>
+<rect x="606.0" y="365.8" width="90" height="51.7" rx="6" fill="#f59e0b"/>
+<text x="651.0" y="355.8" font-size="18" font-weight="700" fill="#334155" text-anchor="middle">0,063</text>
+<text x="600.0" y="540" font-size="17" fill="#334155" text-anchor="middle">Di dalam tiap situs</text>
+<rect x="840.0" y="414.7" width="90" height="2.8" rx="6" fill="#0081fb"/>
+<text x="885.0" y="404.7" font-size="18" font-weight="700" fill="#334155" text-anchor="middle">0,003</text>
+<rect x="942.0" y="417.5" width="90" height="13.5" rx="6" fill="#f59e0b"/>
+<text x="987.0" y="453.0" font-size="18" font-weight="700" fill="#334155" text-anchor="middle">-0,016</text>
+<text x="936.0" y="540" font-size="17" fill="#334155" text-anchor="middle">Di dalam situs, cuma 800+ kata</text>
+<rect x="96" y="120" width="16" height="16" rx="3" fill="#0081fb"/><text x="120" y="134" font-size="16" fill="#334155">Tayangan</text>
+<rect x="230" y="120" width="16" height="16" rx="3" fill="#f59e0b"/><text x="254" y="134" font-size="16" fill="#334155">Klik</text>
+</svg>

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif">
+<rect width="1200" height="630" fill="#ffffff"/>
+<text x="96" y="62" font-size="30" font-weight="700" fill="#0f172a">Klaster terbaik bisa 3x rata-rata situsnya</text>
+<text x="96" y="98" font-size="18" fill="#64748b">Tayangan per artikel klaster dibagi rata-rata situs (1x = rata-rata), klaster min. 5 artikel. Data: export Google Search Console.</text>
+<rect x="96" y="112" width="16" height="16" rx="3" fill="#0081fb"/><text x="120" y="126" font-size="16" fill="#334155">Di atas rata-rata situs</text>
+<rect x="330" y="112" width="16" height="16" rx="3" fill="#94a3b8"/><text x="354" y="126" font-size="16" fill="#334155">Di bawah rata-rata situs</text>
+<line x1="330.0" y1="150" x2="330.0" y2="584" stroke="#e2e8f0"/>
+<text x="330.0" y="606" font-size="15" fill="#64748b" text-anchor="middle">0x</text>
+<line x1="401.9" y1="150" x2="401.9" y2="584" stroke="#94a3b8" stroke-dasharray="6 4"/>
+<text x="401.9" y="606" font-size="15" fill="#64748b" text-anchor="middle">1x</text>
+<line x1="473.8" y1="150" x2="473.8" y2="584" stroke="#e2e8f0"/>
+<text x="473.8" y="606" font-size="15" fill="#64748b" text-anchor="middle">2x</text>
+<line x1="545.6" y1="150" x2="545.6" y2="584" stroke="#e2e8f0"/>
+<text x="545.6" y="606" font-size="15" fill="#64748b" text-anchor="middle">3x</text>
+<text x="96" y="168.6" font-size="14" font-weight="700" fill="#0f172a">OPTIK</text>
+<text x="320" y="195.7" font-size="14" fill="#334155" text-anchor="end">bentuk wajah (6)</text>
+<rect x="330" y="181.1" width="218.5" height="19.1" rx="4" fill="#0081fb"/>
+<text x="554.5" y="195.7" font-size="13" fill="#334155">3,04x</text>
+<text x="320" y="222.8" font-size="14" fill="#334155" text-anchor="end">lensa (11)</text>
+<rect x="330" y="208.2" width="65.2" height="19.1" rx="4" fill="#94a3b8"/>
+<text x="401.2" y="222.8" font-size="13" fill="#334155">0,91x</text>
+<text x="320" y="249.9" font-size="14" fill="#334155" text-anchor="end">silinder (5)</text>
+<rect x="330" y="235.4" width="61.0" height="19.1" rx="4" fill="#94a3b8"/>
+<text x="397.0" y="249.9" font-size="13" fill="#334155">0,85x</text>
+<text x="320" y="277.1" font-size="14" fill="#334155" text-anchor="end">minus mata (18)</text>
+<rect x="330" y="262.5" width="36.9" height="19.1" rx="4" fill="#94a3b8"/>
+<text x="372.9" y="277.1" font-size="13" fill="#334155">0,51x</text>
+<text x="96" y="304.2" font-size="14" font-weight="700" fill="#0f172a">BERITA EMAS</text>
+<text x="320" y="331.3" font-size="14" fill="#334155" text-anchor="end">cek harga (evergreen) (51)</text>
+<rect x="330" y="316.8" width="111.4" height="19.1" rx="4" fill="#0081fb"/>
+<text x="447.4" y="331.3" font-size="13" fill="#334155">1,55x</text>
+<text x="320" y="358.4" font-size="14" fill="#334155" text-anchor="end">produk &amp; jual-beli (29)</text>
+<rect x="330" y="343.9" width="98.3" height="19.1" rx="4" fill="#0081fb"/>
+<text x="434.3" y="358.4" font-size="13" fill="#334155">1,37x</text>
+<text x="320" y="385.6" font-size="14" fill="#334155" text-anchor="end">harga harian bertanggal (24)</text>
+<rect x="330" y="371.0" width="48.1" height="19.1" rx="4" fill="#94a3b8"/>
+<text x="384.1" y="385.6" font-size="13" fill="#334155">0,67x</text>
+<text x="320" y="412.7" font-size="14" fill="#334155" text-anchor="end">investasi &amp; tabungan (13)</text>
+<rect x="330" y="398.1" width="40.3" height="19.1" rx="4" fill="#94a3b8"/>
+<text x="376.3" y="412.7" font-size="13" fill="#334155">0,56x</text>
+<text x="320" y="439.8" font-size="14" fill="#334155" text-anchor="end">berita &amp; pergerakan pasar (38)</text>
+<rect x="330" y="425.2" width="24.7" height="19.1" rx="4" fill="#94a3b8"/>
+<text x="360.7" y="439.8" font-size="13" fill="#334155">0,34x</text>
+<text x="96" y="466.9" font-size="14" font-weight="700" fill="#0f172a">PROPERTI</text>
+<text x="320" y="494.1" font-size="14" fill="#334155" text-anchor="end">gaya rumah american classic (7)</text>
+<rect x="330" y="479.5" width="122.6" height="19.1" rx="4" fill="#0081fb"/>
+<text x="458.6" y="494.1" font-size="13" fill="#334155">1,71x</text>
+<text x="320" y="521.2" font-size="14" fill="#334155" text-anchor="end">lokasi dekat tol (6)</text>
+<rect x="330" y="506.6" width="102.9" height="19.1" rx="4" fill="#0081fb"/>
+<text x="438.9" y="521.2" font-size="13" fill="#334155">1,43x</text>
+<text x="320" y="548.3" font-size="14" fill="#334155" text-anchor="end">investasi &amp; harga properti (8)</text>
+<rect x="330" y="533.8" width="80.6" height="19.1" rx="4" fill="#0081fb"/>
+<text x="416.6" y="548.3" font-size="13" fill="#334155">1,12x</text>
+<text x="320" y="575.4" font-size="14" fill="#334155" text-anchor="end">cari &amp; beli rumah (24)</text>
+<rect x="330" y="560.9" width="46.4" height="19.1" rx="4" fill="#94a3b8"/>
+<text x="382.4" y="575.4" font-size="13" fill="#334155">0,65x</text>
+<line x1="874.0" y1="150" x2="874.0" y2="584" stroke="#e2e8f0"/>
+<text x="874.0" y="606" font-size="15" fill="#64748b" text-anchor="middle">0x</text>
+<line x1="945.9" y1="150" x2="945.9" y2="584" stroke="#94a3b8" stroke-dasharray="6 4"/>
+<text x="945.9" y="606" font-size="15" fill="#64748b" text-anchor="middle">1x</text>
+<line x1="1017.8" y1="150" x2="1017.8" y2="584" stroke="#e2e8f0"/>
+<text x="1017.8" y="606" font-size="15" fill="#64748b" text-anchor="middle">2x</text>
+<line x1="1089.6" y1="150" x2="1089.6" y2="584" stroke="#e2e8f0"/>
+<text x="1089.6" y="606" font-size="15" fill="#64748b" text-anchor="middle">3x</text>
+<text x="640" y="168.6" font-size="14" font-weight="700" fill="#0f172a">RENTAL MOBIL</text>
+<text x="864" y="195.7" font-size="14" fill="#334155" text-anchor="end">rental mobil umum (40)</text>
+<rect x="874" y="181.1" width="101.1" height="19.1" rx="4" fill="#0081fb"/>
+<text x="981.1" y="195.7" font-size="13" fill="#334155">1,41x</text>
+<text x="864" y="222.8" font-size="14" fill="#334155" text-anchor="end">rental per jenis mobil (19)</text>
+<rect x="874" y="208.2" width="76.9" height="19.1" rx="4" fill="#0081fb"/>
+<text x="956.9" y="222.8" font-size="13" fill="#334155">1,07x</text>
+<text x="864" y="249.9" font-size="14" fill="#334155" text-anchor="end">wisata &amp; kuliner (58)</text>
+<rect x="874" y="235.4" width="50.1" height="19.1" rx="4" fill="#94a3b8"/>
+<text x="930.1" y="249.9" font-size="13" fill="#334155">0,70x</text>
+<text x="640" y="277.1" font-size="14" font-weight="700" fill="#0f172a">PEMANAS AIR</text>
+<text x="864" y="304.2" font-size="14" fill="#334155" text-anchor="end">water heater umum (9)</text>
+<rect x="874" y="289.6" width="90.8" height="19.1" rx="4" fill="#0081fb"/>
+<text x="970.8" y="304.2" font-size="13" fill="#334155">1,26x</text>
+<text x="864" y="331.3" font-size="14" fill="#334155" text-anchor="end">spesifikasi satu merek (9)</text>
+<rect x="874" y="316.8" width="83.9" height="19.1" rx="4" fill="#0081fb"/>
+<text x="963.9" y="331.3" font-size="13" fill="#334155">1,17x</text>
+<text x="864" y="358.4" font-size="14" fill="#334155" text-anchor="end">perawatan &amp; masalah (9)</text>
+<rect x="874" y="343.9" width="80.4" height="19.1" rx="4" fill="#0081fb"/>
+<text x="960.4" y="358.4" font-size="13" fill="#334155">1,12x</text>
+<text x="864" y="385.6" font-size="14" fill="#334155" text-anchor="end">heat pump (16)</text>
+<rect x="874" y="371.0" width="49.7" height="19.1" rx="4" fill="#94a3b8"/>
+<text x="929.7" y="385.6" font-size="13" fill="#334155">0,69x</text>
+<text x="640" y="412.7" font-size="14" font-weight="700" fill="#0f172a">TOKO EMAS</text>
+<text x="864" y="439.8" font-size="14" fill="#334155" text-anchor="end">hukum &amp; syariah (11)</text>
+<rect x="874" y="425.2" width="191.0" height="19.1" rx="4" fill="#0081fb"/>
+<text x="1071.0" y="439.8" font-size="13" fill="#334155">2,66x</text>
+<text x="864" y="466.9" font-size="14" fill="#334155" text-anchor="end">harga harian bertanggal (17)</text>
+<rect x="874" y="452.4" width="12.5" height="19.1" rx="4" fill="#94a3b8"/>
+<text x="892.5" y="466.9" font-size="13" fill="#334155">0,17x</text>
+<text x="864" y="494.1" font-size="14" fill="#334155" text-anchor="end">tips &amp; investasi (5)</text>
+<rect x="874" y="479.5" width="11.6" height="19.1" rx="4" fill="#94a3b8"/>
+<text x="891.6" y="494.1" font-size="13" fill="#334155">0,16x</text>
+<text x="600.0" y="626" font-size="14" fill="#64748b" text-anchor="middle">Angka dalam kurung = jumlah artikel di klaster</text>
+</svg>
