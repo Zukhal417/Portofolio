@@ -2,8 +2,7 @@
 title: "Studi Kasus SEO: Artikel Ngaruh di Situs Baru, tapi Gak Kerasa di Situs Lama?"
 description: Dari 438 artikel di 6 situs, artikel nyumbang 80,6% tayangan di 3 situs baru, tapi cuma 3,3% di 3 situs lama.
 date: 2026-12-03
-draft: true
-terbit_otomatis: true
+draft: false
 tags:
   - Studi Kasus
   - SEO
