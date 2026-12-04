@@ -97,6 +97,15 @@ const nav = [
     <meta name="twitter:card" content="summary_large_image" />
 
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+
+    <!-- Google Analytics 4 (property asazukhal.me, akun khelarchive), dipasang 4 Des 2026 -->
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-XQL53SKPZT"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-XQL53SKPZT");
+    </script>
   </head>
   <body>
     <a class="sr-only" href="#konten">{t(lang, 'skip')}</a>
