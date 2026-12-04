@@ -2,8 +2,7 @@
 title: "Studi Kasus SEO: Apakah Artikel Lebih Panjang Dapat Tayangan Lebih Banyak?"
 description: Dari 396 artikel di 6 situs, korelasi jumlah kata dengan tayangan cuma ρ = 0,226, dan praktis nol (ρ = 0,003) kalau yang dibandingin sesama artikel 800 kata ke atas di situs yang sama.
 date: 2026-12-04
-draft: true
-terbit_otomatis: true
+draft: false
 tags:
   - Studi Kasus
   - SEO
