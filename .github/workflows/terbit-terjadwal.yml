@@ -5,7 +5,11 @@ name: Terbit artikel terjadwal
 
 on:
   schedule:
+    # 4 Des 2026: cron 00:00 UTC tidak pernah jalan (jam sibuk GitHub). Tambah cadangan 07.20 & 07.45 WIB;
+    # aman diulang karena skrip cuma menerbitkan draf yang tanggalnya <= hari ini dan belum terbit.
     - cron: "0 0 * * *"
+    - cron: "20 0 * * *"
+    - cron: "45 0 * * *"
   workflow_dispatch:
 
 permissions:
