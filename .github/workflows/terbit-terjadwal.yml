@@ -6,7 +6,7 @@ name: Terbit artikel terjadwal
 on:
   schedule:
     # 4 Des 2026: cron 00:00 UTC tidak pernah jalan (jam sibuk GitHub). Tambah cadangan 07.20 & 07.45 WIB;
-    # aman diulang karena skrip cuma menerbitkan draf yang tanggalnya <= hari ini dan belum terbit.
+    # aman diulang: skrip mencatat tanggal terbit di .github/terbit-terakhir.txt dan berhenti kalau hari ini sudah terbit.
     - cron: "0 0 * * *"
     - cron: "20 0 * * *"
     - cron: "45 0 * * *"
@@ -39,6 +39,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/content/artikel
+          git add src/content/artikel .github/terbit-terakhir.txt
           git commit -m "Terbitkan artikel terjadwal: $(echo "${{ steps.terbit.outputs.judul }}" | head -1)"
           git push

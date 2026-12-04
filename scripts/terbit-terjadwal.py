@@ -5,6 +5,8 @@ MAKSIMAL 1 ARTIKEL PER JALAN (user 2 Des: "harus per hari 1"): yang tanggalnya p
 berikutnya, jadi walau tanggal-tanggal sudah lewat, tetap terbit satu per hari.
 Ubah `draft: true` -> `draft: false` dan buang baris `terbit_otomatis`. Draf lain (tanpa tanda) tidak disentuh.
 Cetak judul artikel yang diterbitkan (satu per baris). Keputusan user 2 Des 2026: studi kasus SEO 1/hari, 07.00 WIB.
+4 Des 2026 (user: "Ya, pasang"): workflow jalan 3x pagi (07.00/07.20/07.45). Supaya tetap MAKS 1 PER HARI, tanggal
+terbit terakhir dicatat di PENANDA; kalau isinya sudah hari ini, skrip keluar tanpa menerbitkan apa pun.
 """
 import datetime as dt
 import pathlib
@@ -14,6 +16,9 @@ import sys
 WIB = dt.timezone(dt.timedelta(hours=7))
 hari_ini = dt.datetime.now(WIB).date()
 akar = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "src/content/artikel")
+PENANDA = pathlib.Path(".github/terbit-terakhir.txt")
+if PENANDA.exists() and PENANDA.read_text(encoding="utf-8").strip() == hari_ini.isoformat():
+    sys.exit(0)  # hari ini sudah ada yang terbit
 calon = []
 for p in sorted(akar.glob("**/*.md")):
     teks = p.read_text(encoding="utf-8")
@@ -34,3 +39,4 @@ for _, _, p, teks, fm in sorted(calon)[:1]:
     p.write_text(teks.replace(fm, fm2, 1), encoding="utf-8")
     judul = re.search(r"^title:\s*['\"]?(.*?)['\"]?\s*$", fm, re.M)
     print(judul.group(1) if judul else p.stem)
+    PENANDA.write_text(hari_ini.isoformat() + "\n", encoding="utf-8")
