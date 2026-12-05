@@ -2,8 +2,7 @@
 title: "Studi Kasus SEO: Di Posisi Berapa Artikel Mulai Dapat Klik?"
 description: Dari 399 artikel di 6 situs, CTR-nya cuma 0,52% dan cuma 90 artikel (22,6%) yang dapat minimal satu klik, dengan klik yang hampir hilang begitu posisi rata-ratanya lewat 20.
 date: 2026-12-05
-draft: true
-terbit_otomatis: true
+draft: false
 tags:
   - Studi Kasus
   - SEO
