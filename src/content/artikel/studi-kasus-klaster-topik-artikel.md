@@ -2,8 +2,7 @@
 title: "Studi Kasus SEO: Klaster Topik Mana yang Paling Jalan?"
 description: Dari 438 artikel di 6 situs klien, klaster topik terbaik di tiap situs cuma 28,3% dari semua artikel, tapi nyumbang 45,7% tayangan dan 52,6% klik.
 date: 2026-12-06
-draft: true
-terbit_otomatis: true
+draft: false
 tags:
   - Studi Kasus
   - SEO
