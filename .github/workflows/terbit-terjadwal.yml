@@ -5,11 +5,14 @@ name: Terbit artikel terjadwal
 
 on:
   schedule:
-    # 4 Des 2026: cron 00:00 UTC tidak pernah jalan (jam sibuk GitHub). Tambah cadangan 07.20 & 07.45 WIB;
-    # aman diulang: skrip mencatat tanggal terbit di .github/terbit-terakhir.txt dan berhenti kalau hari ini sudah terbit.
-    - cron: "0 0 * * *"
-    - cron: "20 0 * * *"
-    - cron: "45 0 * * *"
+    # 4 Des 2026: cron 00:00 UTC tidak pernah jalan (jam sibuk GitHub). Tambah cadangan 07.20 & 07.45 WIB.
+    # 7 Des 2026 (rapat Senin, ACC user): 5–7 Des tetap jalan tapi telat 4,5–5 jam (11.26–11.50 WIB).
+    # Menit bulat (:00/:20/:45) = jam paling sibuk GitHub, jadi pakai menit ganjil + satu run lebih awal.
+    # Aman diulang: skrip mencatat tanggal terbit di .github/terbit-terakhir.txt dan berhenti kalau hari ini sudah terbit.
+    - cron: "53 23 * * *"   # 06.53 WIB
+    - cron: "17 0 * * *"    # 07.17 WIB
+    - cron: "41 0 * * *"    # 07.41 WIB
+    - cron: "29 2 * * *"    # 09.29 WIB
   workflow_dispatch:
 
 permissions:
