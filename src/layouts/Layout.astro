@@ -83,6 +83,7 @@ const nav = [
       </>
     )}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title={`Artikel ${profil.nama}`} href="/rss.xml" />
     <meta name="theme-color" content="#004b85" />
@@ -120,7 +121,7 @@ const nav = [
           ))}
         </nav>
       </details>
-      <a href={L('/')} class="logo">asazukhal<span>.</span></a>
+      <a href={L('/')} class="logo"><img src="/logo.svg" alt="" width="24" height="24" />asazukhal<span>.</span></a>
       <div class="topbar__right">
         <LangSwitch size="sm" current={lang} idHref={switchHref.id} enHref={switchHref.en} />
         <a href="/article/#cari" aria-label={t(lang, 'nav.search')}><Icon name="search" size={22} /></a>
@@ -130,7 +131,7 @@ const nav = [
     <div class="shell">
       <!-- Rel navigasi (desktop) -->
       <nav class="rail" aria-label="Navigasi">
-        <a href={L('/')} class="rail__logo">asazukhal<span>.</span></a>
+        <a href={L('/')} class="rail__logo"><img src="/logo.svg" alt="" width="30" height="30" />asazukhal<span>.</span></a>
         {['beranda', 'projek', 'artikel', 'about', 'cari'].map((key) => {
           const n = nav.find((x) => x.key === key)!;
           return (
@@ -202,7 +203,7 @@ const nav = [
         color: var(--primary);
       }
       .topbar__right { display: flex; align-items: center; gap: 12px; }
-      .logo { font-weight: 800; font-size: 18px; letter-spacing: -0.03em; color: var(--text); }
+      .logo { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 18px; letter-spacing: -0.03em; color: var(--text); }
       .logo span { color: var(--accent); }
 
       .menu { position: relative; }
@@ -246,7 +247,7 @@ const nav = [
           display: flex; flex-direction: column; gap: 4px;
           position: sticky; top: 0; height: 100vh; padding: 20px 0;
         }
-        .rail__logo { font-weight: 800; font-size: 22px; letter-spacing: -0.03em; color: var(--text); padding: 0 4px 22px; }
+        .rail__logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 22px; letter-spacing: -0.03em; color: var(--text); padding: 0 4px 22px; }
         .rail__logo span { color: var(--accent); }
         .rail__item {
           display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px;
