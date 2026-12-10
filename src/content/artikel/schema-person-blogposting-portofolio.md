@@ -2,8 +2,7 @@
 title: "Schema Person, BlogPosting, dan CreativeWork di Situs Portofolio: Apa yang Aku Pasang dan Kenapa"
 description: Tiga jenis structured data yang dipasang di situs portofolio ini, isi field-nya, dan alasan memilih field itu. Plus cara mengeceknya sendiri.
 date: 2026-12-10
-draft: true
-terbit_otomatis: true
+draft: false
 tags:
   - SEO Teknis
   - Schema
