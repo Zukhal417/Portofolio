@@ -2,8 +2,7 @@
 title: "Mengelola Konten Situs Astro Pakai Pages CMS: Konfigurasi di Situs Ini"
 description: Situs ini statis, tapi isinya tetap bisa diedit dari browser lewat Pages CMS. Ini isi file .pages.yml-nya, cara field di CMS dicocokkan dengan schema Astro, dan beberapa hal yang sengaja gak lewat CMS.
 date: 2026-12-12
-draft: true
-terbit_otomatis: true
+draft: false
 tags:
   - Astro
   - Pages CMS
