@@ -2,8 +2,7 @@
 title: "Struktur Halaman Studi Kasus di Portofolio Ini: Dari Frontmatter sampai Lightbox"
 description: Satu file Markdown per projek, dua tata letak tergantung ada atau tidaknya modul studi kasus, dan gambar 1400px yang punya versi 2x untuk di-zoom. Begini halaman projek di situs ini disusun.
 date: 2026-12-13
-draft: true
-terbit_otomatis: true
+draft: false
 tags:
   - Portofolio
   - Studi Kasus
