@@ -3,8 +3,7 @@ title: "Menulis Artikel dengan Bantuan AI tanpa Salah Fakta: Proses Cek yang Aku
 seoTitle: "Menulis Artikel dengan AI tanpa Salah Fakta"
 description: "AI mempercepat menulis, tapi juga pintar mengarang dengan yakin. Ini proses cek fakta untuk artikel bisnis, dari memilah jenis klaim sampai review manusia."
 date: 2026-12-17
-draft: true
-terbit_otomatis: true
+draft: false
 tags:
   - Penulisan
   - AI
