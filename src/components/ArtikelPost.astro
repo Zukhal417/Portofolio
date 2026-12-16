@@ -2,7 +2,7 @@
 // Satu artikel = satu postingan di feed beranda.
 import Post from './Post.astro';
 import { tanggal, type Artikel } from '../lib/artikel';
-import type { Lang } from '../i18n/ui';
+import { t, type Lang } from '../i18n/ui';
 
 interface Props {
   artikel: Artikel;
@@ -14,8 +14,10 @@ interface Props {
 const { artikel, id, lang = 'id', tab = 'articles' } = Astro.props;
 const d = artikel.data;
 const href = `/article/${artikel.id}/`;
+// Artikel cuma ada versi Indonesia; di beranda EN dikasih keterangan biar pembaca gak kaget.
+const catatan = t(lang, 'article.langNote');
 ---
-<Post tab={tab} label={`Articles · ${tanggal(d.date, lang)}`} id={id} title={d.title} href={href} date={d.date} tags={d.kategori}>
+<Post tab={tab} label={`Articles · ${tanggal(d.date, lang)}${catatan ? ` · ${catatan}` : ''}`} id={id} title={d.title} href={href} date={d.date} tags={d.kategori}>
   {d.description && <p class="post__body">{d.description}</p>}
   {d.cover && (
     <div class="ap__media">

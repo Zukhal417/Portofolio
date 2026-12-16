@@ -1,5 +1,6 @@
 {
   "bio": "UI, SEO, and frontend. I like building websites that look good, work smoothly, and actually show up on Google.",
+  "status": "Open to remote roles · UI/UX, SEO, frontend",
   "tentang": [
     "I build websites that look good, are easy to use, and actually get found on Google. I design the interface, write the content, and code the frontend myself.",
     "These days I handle SEO and WordPress for two English course brands, and work as a product manager and frontend developer on a set of English learning apps."
@@ -10,6 +11,11 @@
     "judul": "Need a website that shows up on Google?",
     "teks": "Tell me about your business. The first consultation is free, no strings attached.",
     "tombol": "Get in touch"
+  },
+  "kerja": {
+    "judul": "Hiring?",
+    "teks": "I'm open to remote and contract roles in UI/UX, SEO and frontend. Based in Indonesia (UTC+7).",
+    "tombol": "View CV"
   },
   "pendidikanSingkat": "Graduated with a Bachelor of Engineering in Information Technology, University of Muhammadiyah Malang (2019–2025), GPA 3.75 🎓"
 }

@@ -64,6 +64,7 @@ const tabs = [
       </div>
       <Image src={foto} alt={`${t(lang, 'photo')} ${profil.nama}`} width={84} height={84} densities={[1, 2]} loading="eager" class="profile__photo" />
     </div>
+    {profil.status && <p class="status"><span class="status__dot" aria-hidden="true"></span>{profil.status}</p>}
     <p class="bio">{profil.bio}</p>
     <p class="links">
       <a href={`https://instagram.com/${profil.instagram}`} target="_blank" rel="me noopener">Instagram</a>
@@ -277,6 +278,8 @@ const tabs = [
   .handle { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 15px; color: var(--text); }
   .handle__chip { font-size: 12px; font-weight: 500; color: var(--muted); background: #f1f5f9; padding: 3px 9px; border-radius: 999px; }
   .profile :global(.profile__photo) { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; flex: none; border: 1px solid var(--border); background: var(--page); }
+  .status { display: inline-flex; align-items: center; gap: 8px; justify-self: start; font-size: 13px; font-weight: 600; color: #166534; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 5px 12px; border-radius: 999px; }
+  .status__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); flex: none; }
   .bio { font-size: 15px; line-height: 1.55; color: var(--text); }
   .links { display: flex; flex-wrap: wrap; gap: 6px 8px; font-size: 14px; color: var(--muted); }
   .links a:hover { color: var(--primary); }

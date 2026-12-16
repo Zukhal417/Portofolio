@@ -3,6 +3,7 @@
   "handle": "asazukhal",
   "peran": "UI · SEO · Frontend",
   "bio": "UI, SEO, dan frontend. Aku suka bikin website yang enak dilihat, lancar dipakai, dan beneran muncul di Google.",
+  "status": "Siap kerja remote · UI/UX, SEO, frontend",
   "tentang": [
     "Aku bikin website yang enak dilihat, gampang dipakai, dan beneran ketemu di Google. Dari desain tampilannya, nulis kontennya, sampai ngoding frontend-nya, aku kerjain sendiri.",
     "Sekarang aku pegang SEO dan WordPress di Kelas Bahasa dan Global English, plus jadi PM sekaligus frontend developer di Kampung Inggris AI."
@@ -12,7 +13,7 @@
   "email": "hello@asazukhal.me",
   "kontakUrl": "mailto:hello@asazukhal.me",
   "kontakLabel": "Konsultasi",
-  "cvUrl": "https://www.linkedin.com/in/asa-zukhal/",
+  "cvUrl": "/cv/CV-Asa-Zukhal.pdf",
   "cvLabel": "Lihat CV",
   "keahlian": [
     "UI/UX Design",
@@ -28,6 +29,11 @@
     "judul": "Butuh website yang muncul di Google?",
     "teks": "Ceritain kebutuhan bisnismu. Konsultasi awal gratis, tanpa komitmen.",
     "tombol": "Konsultasi Sekarang"
+  },
+  "kerja": {
+    "judul": "Lagi cari orang?",
+    "teks": "Aku terbuka untuk posisi remote atau kontrak di UI/UX, SEO, dan frontend. Zona waktu WIB (UTC+7).",
+    "tombol": "Lihat CV"
   },
   "pendidikanSingkat": "Lulus S1 Teknologi Informasi, University of Muhammadiyah Malang (2019–2025), IPK 3.75 🎓"
 }

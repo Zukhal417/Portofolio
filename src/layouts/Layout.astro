@@ -173,6 +173,14 @@ const nav = [
         <LangSwitch current={lang} idHref={switchHref.id} enHref={switchHref.en} />
         </div>
 
+        {profil.kerja && (
+          <section class="card card--kerja">
+            <h2 class="card__title card__title--sm">{profil.kerja.judul}</h2>
+            <p class="card__text">{profil.kerja.teks}</p>
+            <a class="btn btn--secondary btn--block" href={profil.cvUrl} target="_blank" rel="noopener">{profil.kerja.tombol}</a>
+          </section>
+        )}
+
         <section class="card">
           <h2 class="card__title">{profil.cta.judul}</h2>
           <p class="card__text">{profil.cta.teks}</p>
@@ -285,6 +293,7 @@ const nav = [
       .card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; }
       .card__title { font-size: 20px; line-height: 1.28; letter-spacing: -0.01em; margin-bottom: 10px; }
       .card__title--sm { font-size: 17px; margin-bottom: 14px; }
+      .card--kerja .card__title--sm { margin-bottom: 8px; }
       .card__text { font-size: 15px; color: var(--text-2); margin-bottom: 18px; }
       .side__links { padding: 0 8px; font-size: 13px; color: var(--muted); line-height: 1.8; }
       .side__links a:hover { color: var(--text); }

@@ -65,7 +65,6 @@ const jsonLd = {
 
     {studi.length > 0 ? (
       <div class="cs__flow">
-        <div class="prose cs__story"><Content /></div>
         <div class="cs__info cs__info--top">
         <dl>
           {d.role && (<div><dt>{t(lang, 'project.role')}</dt><dd>{d.role}</dd></div>)}
@@ -78,6 +77,7 @@ const jsonLd = {
           )}
         </dl>
         </div>
+        <div class="prose cs__story"><Content /></div>
 
         <section class="study" aria-labelledby="studi">
           <div class="study__head">

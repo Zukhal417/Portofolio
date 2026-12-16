@@ -66,6 +66,7 @@ content:
       - { name: handle, label: Username (tanpa @), type: string }
       - { name: peran, label: Peran singkat, type: string }
       - { name: bio, label: Bio, type: text }
+      - { name: status, label: Status cari kerja (badge di bawah nama), type: string }
       - { name: tentang, label: Tentang Saya (per paragraf), type: text, list: true }
       - { name: pendidikanSingkat, label: Pendidikan (satu kalimat di beranda), type: text }
       - { name: instagram, label: Username Instagram, type: string }
@@ -78,6 +79,13 @@ content:
       - { name: keahlian, label: Keahlian, type: string, list: true }
       - name: cta
         label: Kartu ajakan (sidebar & akhir artikel)
+        type: object
+        fields:
+          - { name: judul, label: Judul, type: string }
+          - { name: teks, label: Teks, type: text }
+          - { name: tombol, label: Teks tombol, type: string }
+      - name: kerja
+        label: Kartu buat rekruter (sidebar, tombolnya ke CV)
         type: object
         fields:
           - { name: judul, label: Judul, type: string }
@@ -147,12 +155,20 @@ content:
     format: json
     fields:
       - { name: bio, label: Bio, type: text }
+      - { name: status, label: Job-search status (badge under the name), type: string }
       - { name: tentang, label: About me (one paragraph per item), type: text, list: true }
       - { name: pendidikanSingkat, label: Education (one sentence on the home page), type: text }
       - { name: kontakLabel, label: Contact button text, type: string }
       - { name: cvLabel, label: CV button text, type: string }
       - name: cta
         label: Call-to-action card
+        type: object
+        fields:
+          - { name: judul, label: Title, type: string }
+          - { name: teks, label: Text, type: text }
+          - { name: tombol, label: Button text, type: string }
+      - name: kerja
+        label: Recruiter card (sidebar, button opens the CV)
         type: object
         fields:
           - { name: judul, label: Title, type: string }
