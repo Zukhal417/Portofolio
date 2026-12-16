@@ -1,6 +1,7 @@
 ---
 title: "Kontras Warna Situs Ini Menurut Rumus WCAG: Angka per Token dan yang Masih Gagal"
-description: Token warna situs ini aku hitung satu per satu dengan rumus rasio kontras WCAG 2. Sebagian besar lolos AAA, tapi ada satu kombinasi teks di desktop yang gagal AA dan beberapa warna grafik yang terlalu pucat.
+seoTitle: "Kontras Warna Situs Ini Menurut Rumus WCAG"
+description: "Token warna situs ini aku hitung dengan rumus kontras WCAG 2. Sebagian besar lolos AAA, tapi satu teks di desktop gagal AA dan beberapa warna grafik pucat."
 date: 2026-12-14
 draft: false
 tags:

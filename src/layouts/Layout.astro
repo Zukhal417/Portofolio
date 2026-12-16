@@ -9,6 +9,7 @@ import LangSwitch from '../components/LangSwitch.astro';
 import { getProfil } from '../lib/profil';
 import { t, localePath, basePath, htmlLang, ogLocale, type Lang } from '../i18n/ui';
 import foto from '../assets/profile.png';
+import { imageSize } from '../lib/imageSize';
 
 interface Props {
   title?: string;
@@ -42,8 +43,13 @@ const description = Astro.props.description ?? profil.bio;
 
 const fullTitle = title ? `${title} · ${profil.nama}` : `${profil.nama} · ${profil.peran}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const og = await getImage({ src: foto, width: 600, height: 600, format: 'jpg' });
-const ogImage = new URL(image ?? og.src, Astro.site);
+// Gambar pratinjau link: JPG 1200×630 dari public/og/ (dibuat `npm run og`). Halaman projek/artikel kirim path-nya
+// lewat `image`; yang lain pakai og/default.jpg. Kalau file-nya belum ada, jatuh ke foto profil persegi.
+const ogPath = [image, '/og/default.jpg'].find((p) => p && imageSize(p));
+const og = ogPath ? null : await getImage({ src: foto, width: 600, height: 600, format: 'jpg' });
+const ogImage = new URL(ogPath ?? og!.src, Astro.site);
+const ogSize = ogPath ? imageSize(ogPath)! : { width: 600, height: 600 };
+const ogAlt = title ? `${title} · ${profil.nama}` : `${profil.nama}, ${profil.peran}`;
 
 // hreflang hanya kalau halaman ini memang ada di dua bahasa.
 const hreflang = alternates.id && alternates.en ? alternates : null;
@@ -95,6 +101,9 @@ const nav = [
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content={String(ogSize.width)} />
+    <meta property="og:image:height" content={String(ogSize.height)} />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
 
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
@@ -155,7 +164,8 @@ const nav = [
           <p>
             <a href={profil.kontakUrl}>{profil.kontakLabel}</a>{' · '}
             <a href={`https://instagram.com/${profil.instagram}`} rel="me noopener" target="_blank">Instagram</a>{' · '}
-            <a href={`https://www.linkedin.com/in/${profil.linkedin}/`} rel="me noopener" target="_blank">LinkedIn</a>
+            <a href={`https://www.linkedin.com/in/${profil.linkedin}/`} rel="me noopener" target="_blank">LinkedIn</a>{' · '}
+            <a href="https://github.com/Zukhal417/Portofolio" rel="noopener" target="_blank">{t(lang, 'footer.source')}</a>
           </p>
           <p>© {new Date().getFullYear()} {profil.nama} · asazukhal.me</p>
         </footer>
@@ -192,7 +202,8 @@ const nav = [
           <p>
             <a href={profil.kontakUrl}>{profil.kontakLabel}</a>{' · '}
             <a href={`https://instagram.com/${profil.instagram}`} rel="me noopener" target="_blank">Instagram</a>{' · '}
-            <a href={`https://www.linkedin.com/in/${profil.linkedin}/`} rel="me noopener" target="_blank">LinkedIn</a>
+            <a href={`https://www.linkedin.com/in/${profil.linkedin}/`} rel="me noopener" target="_blank">LinkedIn</a>{' · '}
+            <a href="https://github.com/Zukhal417/Portofolio" rel="noopener" target="_blank">{t(lang, 'footer.source')}</a>
           </p>
           <p>© {new Date().getFullYear()} {profil.nama} · asazukhal.me</p>
         </footer>

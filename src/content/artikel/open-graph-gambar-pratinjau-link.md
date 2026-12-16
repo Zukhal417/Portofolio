@@ -1,6 +1,7 @@
 ---
-title: "Gambar Pratinjau Link (Open Graph) di Situs Ini: Isi Tag-nya per Halaman dan yang Perlu Dibenahi"
-description: Aku periksa og:image di 43 halaman hasil build. Hasilnya ada tiga format berbeda, ada foto persegi di kartu yang meminta gambar lebar, dan ada sampul potret. Ini rinciannya dan rencana perbaikannya.
+title: "Gambar Pratinjau Link (Open Graph) di Situs Ini: Masalah yang Aku Temukan dan Cara Membenahinya"
+seoTitle: "Gambar Pratinjau Link (Open Graph) di Situs Ini"
+description: "Aku periksa og:image di 43 halaman: tiga format berbeda, foto persegi di kartu lebar, dan satu sampul potret. Ini rinciannya dan cara aku membenahinya."
 date: 2026-12-24
 draft: true
 terbit_otomatis: true
@@ -83,13 +84,22 @@ Layout belum memasang `og:image:width`, `og:image:height`, dan `og:image:alt`. D
 
 Ketiganya gampang ditambahkan, tapi baru berguna setelah gambar pratinjaunya konsisten ukurannya.
 
-## Rencana perbaikan
+## Yang aku benahi
 
-Yang paling rapi menurutku adalah memisahkan gambar pratinjau dari sampul halaman. Sampul boleh WebP atau SVG karena dipakai di dalam halaman. Gambar pratinjau dibuat khusus: JPG atau PNG, 1200 × 630, satu per halaman.
+Perbaikannya aku kerjakan pada 16 Desember 2026. Intinya memisahkan gambar pratinjau dari sampul halaman. Sampul boleh tetap WebP atau SVG karena dipakai di dalam halaman. Gambar pratinjau dibuat khusus: JPG, 1200 × 630, satu per halaman, disimpan di `public/og/`.
 
-Karena situs ini dibangun dengan Astro, gambar itu bisa dihasilkan saat build. Untuk sampul WebP, cukup lewatkan lewat `getImage` dengan format `jpg`, seperti yang sudah dilakukan untuk foto profil. Untuk sampul SVG, perlu langkah tambahan untuk mengubahnya jadi gambar raster. Grafiknya sendiri sudah berukuran 1200 × 630, jadi tinggal dikonversi.
+Rencana awalku memakai `getImage` saat build. Aku batalkan karena dua hal. Sampul studi kasus ada di folder `public/`, jadi gak lewat pipeline gambar Astro. Lalu grafik SVG memakai font Inter, dan server build belum tentu punya font itu, jadi hasil rendernya bisa beda dari yang aku lihat di laptop.
 
-Urutannya: perbaiki halaman projek dan beranda dulu karena paling sering dibagikan, baru artikel.
+Akhirnya aku bikin skrip terpisah, `scripts/og-images.mjs`, yang dijalankan manual lewat `npm run og`. Hasilnya ikut di-commit, jadi build di Cloudflare gak perlu menjalankannya. Isinya:
+
+- **Projek:** sampul dipotong jadi 1200 × 630 pakai sharp. Kalau sampulnya potret, seperti Kos Management App, skrip memakai `01-cover.webp` dari folder studi kasus.
+- **Artikel bersampul SVG:** SVG-nya ditempel ke halaman HTML yang memuat font Inter, lalu difoto pakai Chrome headless.
+- **Artikel tanpa sampul:** dibuatkan kartu berisi judul, kategori, dan nama, dengan cara yang sama.
+- **Beranda, halaman daftar, dan 404:** satu gambar lebar berisi nama, peran, dan foto, menggantikan foto persegi 600 × 600.
+
+Layout sekarang juga memasang `og:image:width`, `og:image:height`, dan `og:image:alt`. Kalau file pratinjau sebuah halaman belum ada, layout jatuh ke gambar default, jadi gak ada halaman yang kosong gambarnya.
+
+Hasilnya, semua 45 gambar pratinjau sekarang JPG 1200 × 630, totalnya sekitar 2 MB untuk seluruh situs. Kekurangannya: tiap nambah artikel atau projek, aku harus ingat menjalankan `npm run og`. Kalau lupa, halaman baru itu memakai gambar default dulu.
 
 ## Cara cek cepat di situsmu
 

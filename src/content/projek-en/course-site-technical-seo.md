@@ -1,6 +1,6 @@
 ---
 title: Course Site Technical SEO
-description: Every URL on this course site was stuck in "needs improvement" for Core Web Vitals. Now 168 URLs are good on mobile and desktop, and they stayed green after the site was rebuilt.
+description: "Every URL on this course site was stuck at \"needs improvement\" in Core Web Vitals. Now 168 URLs are good on mobile and desktop, even after a rebuild."
 role: SEO & WordPress
 ---
 

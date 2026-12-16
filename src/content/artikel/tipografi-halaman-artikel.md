@@ -1,6 +1,7 @@
 ---
 title: "Tipografi Halaman Artikel di Situs Ini: Inter 16px, Line-height 1.75, dan Sekitar 70 Karakter per Baris"
-description: Ukuran huruf, jarak baris, lebar kolom, dan font cadangan di halaman artikel situs ini, diambil langsung dari CSS-nya. Plus alasan di balik tiap angka dan hasil ukur panjang baris yang sebenarnya.
+seoTitle: "Tipografi Halaman Artikel: Inter 16px, Line-height 1.75"
+description: "Ukuran huruf, jarak baris, lebar kolom, dan font cadangan di halaman artikel ini, langsung dari CSS-nya. Plus alasan tiap angka dan panjang baris terukur."
 date: 2026-12-15
 draft: false
 tags:

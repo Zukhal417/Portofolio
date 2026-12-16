@@ -1,5 +1,6 @@
 ---
 title: "Studi Kasus SEO: Seberapa Besar Artikel Ngaruh ke Trafik Situs Optik Baru?"
+seoTitle: "Seberapa Besar Artikel Ngaruh ke Situs Optik Baru?"
 description: 42 artikel di situs optik yang baru jalan, dicocokin ke data Search Console. Artikelnya nyumbang 75% tayangan dan 51% klik seluruh situs.
 date: 2026-12-02
 tags:

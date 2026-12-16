@@ -1,6 +1,7 @@
 ---
 title: "Terbit Artikel Terjadwal di Situs Statis Pakai GitHub Actions, Tanpa Dobel Terbit"
-description: Cron GitHub Actions jam 00.00 UTC di situs ini ternyata gak pernah jalan sendiri. Ini cara aku bikin penerbitan harian yang tetap jalan walau jadwalnya telat, dan tetap cuma 1 artikel per hari.
+seoTitle: "Terbit Artikel Terjadwal Pakai GitHub Actions"
+description: "Cron GitHub Actions jam 00.00 UTC di situs ini gak pernah jalan sendiri. Cara aku bikin terbit harian yang tetap jalan walau telat, tetap 1 artikel per hari."
 date: 2026-12-08
 draft: false
 tags:

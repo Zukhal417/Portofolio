@@ -1,6 +1,7 @@
 ---
 title: "Situs Dua Bahasa di Astro tanpa Plugin i18n: Cara Situs Ini Menyusun /id dan /en"
-description: Kamus teks antarmuka, dua fungsi kecil untuk path, terjemahan projek yang jatuh ke bahasa Indonesia kalau belum ada, dan tombol bahasa berupa link biasa. Plus bagian yang masih cuma satu bahasa.
+seoTitle: "Situs Dua Bahasa di Astro tanpa Plugin i18n"
+description: "Kamus teks antarmuka, dua fungsi path, terjemahan projek yang jatuh ke bahasa Indonesia, dan tombol bahasa berupa link biasa. Plus yang masih satu bahasa."
 date: 2026-12-19
 draft: true
 terbit_otomatis: true
@@ -103,12 +104,12 @@ Tag `hreflang` di `<head>` mengikuti aturan yang sama: cuma dipasang kalau halam
 
 Waktu menelusuri kodenya untuk tulisan ini, aku menemukan beberapa hal yang belum rapi:
 
-- **Artikel di beranda Inggris menuju halaman berbahasa Indonesia tanpa keterangan.** Kamus sebenarnya sudah punya kunci `article.langNote` berisi "In Indonesian", tapi belum dipakai di komponen mana pun.
+- **Artikel di beranda Inggris menuju halaman berbahasa Indonesia.** Awalnya tanpa keterangan: kamus sudah punya kunci `article.langNote` berisi "In Indonesian", tapi belum dipakai di komponen mana pun. Sejak 16 Desember 2026 label itu tampil di kartu artikel versi Inggris, misalnya "Articles · December 24, 2026 · In Indonesian".
 - **Menu "Search" di versi Inggris menuju `/article/#cari`**, halaman bahasa Indonesia. Hasil pencarian projeknya pun menautkan ke `/project/...`, bukan `/en/project/...`.
 - **Halaman 404 cuma bahasa Indonesia.** Aku cek dengan `curl` pada 5 Desember 2026: URL ngasal di bawah `/en/` tetap mengembalikan halaman dengan `<html lang="id">`.
 - **Label tab beranda** (All, Work, Articles, About) memakai bahasa Inggris di kedua versi. Ini tertulis begitu di kamus versi Indonesia, jadi kelihatannya pilihan gaya, tapi tetap perlu aku pastikan konsisten dengan label lain.
 
-Gak ada yang merusak, tapi pengunjung yang memilih bahasa Inggris bisa tiba-tiba mendarat di halaman Indonesia tanpa diberi tahu. Yang paling murah diperbaiki adalah memakai `article.langNote` di kartu artikel.
+Gak ada yang merusak, tapi pengunjung yang memilih bahasa Inggris bisa tiba-tiba mendarat di halaman Indonesia tanpa diberi tahu. Yang paling murah diperbaiki, label `article.langNote` di kartu artikel, sudah terpasang. Sisanya masih antre.
 
 ## Kenapa gak pakai fitur i18n bawaan Astro
 

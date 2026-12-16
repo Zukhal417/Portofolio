@@ -1,6 +1,6 @@
 ---
 title: Course Site SEO Pivot
-description: Ngubah arah situs kursus bahasa Inggris, dari trafik kamus ke orang yang emang nyari kursus. Klik dari Google sempat naik 8× dari Agustus ke November 2025, lalu halaman kamusnya sengaja aku pangkas.
+description: "Situs kursus bahasa Inggris aku arahkan dari trafik kamus ke orang yang nyari kursus. Klik Google naik 8× (Agu–Nov 2025), lalu halaman kamusnya aku pangkas."
 date: 2025-08-01
 role: SEO Specialist
 kategori:

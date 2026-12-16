@@ -1,6 +1,7 @@
 ---
 title: "Grafik SVG Ringan di Halaman Artikel: Cara Aku Membuatnya dan Kekurangannya"
-description: Grafik di artikel studi kasus situs ini berupa file SVG 2,5 sampai 33 KB, dibuat dari skrip Python tanpa library grafik. Ini alasannya, cara memasangnya di Markdown Astro, dan tiga hal yang masih perlu diperbaiki.
+seoTitle: "Grafik SVG Ringan di Artikel: Cara dan Kekurangannya"
+description: "Grafik studi kasus di situs ini berupa SVG 2,5–33 KB, dibuat skrip Python tanpa library grafik. Alasannya, cara pasang di Markdown Astro, dan 3 kekurangannya."
 date: 2026-12-18
 draft: true
 terbit_otomatis: true

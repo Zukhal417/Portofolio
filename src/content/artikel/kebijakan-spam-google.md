@@ -1,6 +1,7 @@
 ---
 title: "Kebijakan Spam Google untuk Pemilik Situs Kecil: Bagian yang Paling Relevan"
-description: Ringkasan halaman resmi kebijakan spam Google Search, dipilih yang paling sering bersinggungan dengan situs bisnis kecil dan blog. Lengkap dengan tautan sumber dan apa yang terjadi kalau melanggar.
+seoTitle: "Kebijakan Spam Google untuk Pemilik Situs Kecil"
+description: "Ringkasan kebijakan spam Google Search yang paling sering kena ke situs bisnis kecil dan blog, lengkap dengan tautan sumber dan akibatnya kalau melanggar."
 date: 2026-12-16
 draft: false
 tags:

@@ -1,6 +1,6 @@
 ---
 title: Course Site Technical SEO
-description: Semua URL situs kursus ini nyangkut di "needs improvement" Core Web Vitals. Sekarang 168 URL good di mobile dan desktop, dan tetap hijau setelah situsnya dibangun ulang.
+description: "Semua URL situs kursus ini nyangkut di \"needs improvement\" Core Web Vitals. Sekarang 168 URL good di mobile dan desktop, tetap hijau setelah dibangun ulang."
 date: 2026-09-01
 role: SEO & WordPress
 kategori:

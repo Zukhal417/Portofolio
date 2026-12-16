@@ -24,8 +24,11 @@ content:
         label: Judul
         type: string
         required: true
+      - name: seoTitle
+        label: Judul pendek buat Google (maks ±55 karakter, kosongin kalau judul udah pendek)
+        type: string
       - name: description
-        label: Deskripsi singkat (muncul di Google & daftar artikel)
+        label: Deskripsi singkat (muncul di Google & daftar artikel, idealnya 120–155 karakter)
         type: text
       - name: date
         label: Tanggal terbit

@@ -23,17 +23,17 @@ const jsonLd = {
   datePublished: d.date.toISOString(),
   inLanguage: 'id-ID',
   mainEntityOfPage: url,
-  ...(d.cover && { image: new URL(d.cover, Astro.site).toString() }),
+  image: new URL(`/og/article/${artikel.id}.jpg`, Astro.site).toString(),
   author: { '@type': 'Person', name: profil.nama, url: 'https://asazukhal.me/' },
   keywords: d.tags.join(', '),
 };
 ---
 <Layout
-  title={d.title}
+  title={d.seoTitle || d.title}
   description={d.description || undefined}
   active="artikel"
   type="article"
-  image={d.cover}
+  image={`/og/article/${artikel.id}.jpg`}
   jsonLd={jsonLd}
   noindex={d.draft}
 >
@@ -58,7 +58,7 @@ const jsonLd = {
 </Layout>
 
 <style>
-  .artikel { padding: 24px 20px 8px; display: grid; gap: 14px; }
+  .artikel { padding: 24px 20px 8px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .back { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); justify-self: start; }
   .back:hover { color: var(--text); }
   h1 { font-size: 30px; line-height: 1.2; letter-spacing: -0.03em; font-weight: 800; }

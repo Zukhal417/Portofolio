@@ -1,6 +1,7 @@
 ---
 title: "Struktur Halaman Studi Kasus di Portofolio Ini: Dari Frontmatter sampai Lightbox"
-description: Satu file Markdown per projek, dua tata letak tergantung ada atau tidaknya modul studi kasus, dan gambar 1400px yang punya versi 2x untuk di-zoom. Begini halaman projek di situs ini disusun.
+seoTitle: "Struktur Halaman Studi Kasus di Portofolio Ini"
+description: "Satu file Markdown per projek, dua tata letak tergantung ada modul studi kasus atau tidak, dan gambar 1400px dengan versi 2x untuk zoom. Begini susunannya."
 date: 2026-12-13
 draft: false
 tags:
@@ -62,7 +63,7 @@ Halaman projek dirender oleh `src/views/ProjectDetail.astro`. Komponen ini punya
 )}
 ```
 
-**Kalau `caseStudy` diisi**, urutannya: judul dan deskripsi, cerita singkat, kotak info (peran, bulan mulai, tools), lalu tumpukan gambar studi kasus. Gambar ditumpuk rapat tanpa jarak, mirip presentasi di Behance, jadi terbaca seperti satu dokumen panjang.
+**Kalau `caseStudy` diisi**, urutannya: judul dan deskripsi, kotak info (peran, bulan mulai, tools), cerita singkat, lalu tumpukan gambar studi kasus. Gambar ditumpuk rapat tanpa jarak, mirip presentasi di Behance, jadi terbaca seperti satu dokumen panjang.
 
 **Kalau gak ada**, halaman memakai sampul, galeri screenshot, cerita, dan kotak info di samping.
 
@@ -106,7 +107,7 @@ Kenapa gak digabung jadi satu file gambar panjang saja? Komentar di komponennya 
 
 ## Info, ajakan, dan projek lain
 
-Kotak info memakai `<dl>`: Peran, Mulai, dan Tools & bidang. Ini bagian yang paling sering dicari orang yang sedang menilai siapa mengerjakan apa, jadi letaknya di atas tumpukan gambar, bukan di bawah.
+Kotak info memakai `<dl>`: Peran, Mulai, dan Tools & bidang. Ini bagian yang paling sering dicari orang yang sedang menilai siapa mengerjakan apa, jadi letaknya langsung di bawah judul, sebelum cerita dan tumpukan gambar. Awalnya kotak ini ada sesudah cerita, sekitar 2.250 piksel dari atas di layar desktop. Pada 16 Desember 2026 aku naikkan, karena orang yang menilai portofolio jarang menggulir sejauh itu.
 
 Di bawah gambar ada tombol "Buka projek" (hanya kalau projeknya punya URL publik) dan kartu ajakan dengan teks "Mau dibikinin yang kayak gini?". Paling bawah ada dua projek lain sebagai bacaan berikutnya.
 

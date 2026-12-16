@@ -1,6 +1,7 @@
 ---
 title: "robots.txt, Sitemap, dan RSS di Astro: Konfigurasi Minimum yang Aku Pakai"
-description: Tiga file kecil yang menentukan apakah situs statis gampang ditemukan mesin pencari. Ini konfigurasi lengkap di situs ini, termasuk hreflang dua bahasa dan redirect URL lama.
+seoTitle: "robots.txt, Sitemap, dan RSS di Astro"
+description: "Tiga file kecil yang menentukan apakah situs statis gampang ditemukan mesin pencari. Konfigurasinya di sini, termasuk hreflang dan redirect URL lama."
 date: 2026-12-11
 draft: false
 tags:

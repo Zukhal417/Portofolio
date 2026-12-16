@@ -7,6 +7,8 @@ const artikel = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/artikel' }),
   schema: z.object({
     title: z.string(),
+    /** judul pendek khusus tab browser & Google (maks ±55 karakter); kosong = pakai title */
+    seoTitle: z.string().optional(),
     description: z.string().default(''),
     date: z.coerce.date(),
     tags: z.array(z.string()).default([]),

@@ -1,5 +1,5 @@
 ---
-description: Moving an English course site away from dictionary traffic toward people who are actually looking for a course. Google clicks grew 8× from August to November 2025, then I cut the dictionary pages on purpose.
+description: "Turning an English course site from dictionary traffic to people looking for a course. Google clicks grew 8× (Aug–Nov 2025), then I cut the dictionary pages."
 role: SEO Specialist
 ---
 

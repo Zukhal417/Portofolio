@@ -1,6 +1,7 @@
 ---
 title: "Pencarian di Situs Statis tanpa Server dan tanpa Pustaka: Cara Kerja Kolom Cari di Situs Ini"
-description: Kolom cari di situs ini cuma mencocokkan teks yang sudah ada di HTML, dengan skrip sekitar 500 karakter. Cara kerjanya, kenapa cukup untuk sekarang, dan batasnya yang perlu aku akui.
+seoTitle: "Pencarian di Situs Statis tanpa Server dan Pustaka"
+description: "Kolom cari di situs ini cuma mencocokkan teks yang sudah ada di HTML, pakai skrip sekitar 500 karakter. Cara kerjanya, kenapa cukup, dan batasnya."
 date: 2026-12-25
 draft: true
 terbit_otomatis: true

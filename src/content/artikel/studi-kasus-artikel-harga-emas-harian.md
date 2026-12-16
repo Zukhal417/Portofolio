@@ -1,6 +1,7 @@
 ---
 title: "Studi Kasus SEO: Kenapa 86 Artikel Harga Emas Harian Cuma Dapat 488 Tayangan?"
-description: 86 artikel harga emas harian di situs berita emas cuma dapat 488 tayangan dan 1 klik dalam 121 hari, rata-rata 5,7 tayangan per artikel atau sepertiga artikel edukasi di situs yang sama.
+seoTitle: "86 Artikel Harga Emas Harian Cuma Dapat 488 Tayangan"
+description: "86 artikel harga emas harian cuma dapat 488 tayangan dan 1 klik dalam 121 hari: rata-rata 5,7 per artikel, sepertiga artikel edukasi di situs yang sama."
 date: 2026-12-07
 draft: false
 tags:

@@ -1,6 +1,6 @@
 ---
 title: "Checklist On-Page yang Aku Pakai Sebelum Artikel Terbit"
-description: Daftar cek singkat sebelum satu artikel dipencet terbit, dari judul dan meta sampai tautan internal, gambar, dan klaim yang harus bisa dibuktikan. Lengkap dengan alasan tiap poin.
+description: "Daftar cek sebelum artikel terbit: judul dan meta, tautan internal, gambar, sampai klaim yang harus bisa dibuktikan. Lengkap dengan alasan tiap poin."
 date: 2026-12-09
 draft: false
 tags:

@@ -1,6 +1,6 @@
 ---
 title: English Camp Lead Tracking
-description: The consultation form on this English camp site saved each entry and then crashed, so no lead was ever recorded. I fixed the error, and now each submission counts once.
+description: "The consultation form on this English camp site saved each entry, then crashed, so no lead was recorded. I fixed it, and now each submission counts once."
 role: SEO & Analytics
 ---
 

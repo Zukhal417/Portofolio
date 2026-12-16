@@ -1,6 +1,6 @@
 ---
 title: English Camp Lead Tracking
-description: Form konsultasi di situs English camp ini nyimpen data lalu error, jadi lead-nya gak pernah tercatat. Error-nya aku benerin, dan sekarang tiap kiriman dihitung sekali.
+description: "Form konsultasi di situs English camp ini nyimpen data lalu error, jadi lead-nya gak tercatat. Error-nya aku benerin, sekarang tiap kiriman dihitung sekali."
 date: 2026-11-01
 role: SEO & Analytics
 kategori:

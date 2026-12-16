@@ -1,6 +1,7 @@
 ---
 title: "Beranda Bertab ala Threads tanpa Framework: Satu Daftar Elemen, Empat Tampilan"
-description: Tab All, Work, Articles, dan About di beranda situs ini memakai elemen yang sama tanpa konten dobel. Isinya diatur lewat atribut data dan CSS, plus sedikit JavaScript untuk urutan dan filter. Begini caranya, dan bagian aksesibilitas yang masih kurang.
+seoTitle: "Tab Beranda tanpa Framework: 1 Daftar, 4 Tampilan"
+description: "Empat tab di beranda ini memakai elemen yang sama, diatur lewat atribut data, CSS, dan sedikit JavaScript. Begini caranya, plus celah aksesibilitasnya."
 date: 2026-12-23
 draft: true
 terbit_otomatis: true
