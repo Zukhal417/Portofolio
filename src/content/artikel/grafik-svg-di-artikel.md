@@ -3,8 +3,7 @@ title: "Grafik SVG Ringan di Halaman Artikel: Cara Aku Membuatnya dan Kekurangan
 seoTitle: "Grafik SVG Ringan di Artikel: Cara dan Kekurangannya"
 description: "Grafik studi kasus di situs ini berupa SVG 2,5–33 KB, dibuat skrip Python tanpa library grafik. Alasannya, cara pasang di Markdown Astro, dan 3 kekurangannya."
 date: 2026-12-18
-draft: true
-terbit_otomatis: true
+draft: false
 tags:
   - SVG
   - Visualisasi Data
