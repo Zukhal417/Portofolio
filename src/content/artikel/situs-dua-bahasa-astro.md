@@ -3,8 +3,7 @@ title: "Situs Dua Bahasa di Astro tanpa Plugin i18n: Cara Situs Ini Menyusun /id
 seoTitle: "Situs Dua Bahasa di Astro tanpa Plugin i18n"
 description: "Kamus teks antarmuka, dua fungsi path, terjemahan projek yang jatuh ke bahasa Indonesia, dan tombol bahasa berupa link biasa. Plus yang masih satu bahasa."
 date: 2026-12-19
-draft: true
-terbit_otomatis: true
+draft: false
 tags:
   - Astro
   - Multibahasa
