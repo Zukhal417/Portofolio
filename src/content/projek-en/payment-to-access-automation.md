@@ -1,9 +1,11 @@
 ---
-description: Automated class access. As soon as a buyer pays, access to the online class and learning app opens without manual work.
+description: A safety check for class access. Every paid order is checked, missing accounts or classes are repaired automatically, and support sees who still can't log in.
 role: Backend
 ---
 
-A small service that receives payment notifications, checks they're genuine, then grants access to the products that were bought. Each notification is recorded only once. So buyers never get duplicate access, and nobody gets missed.
+A small service that makes sure people who paid can actually get into their learning apps. It receives payment notifications, checks they're genuine, then looks at the buyer's accounts. If something is missing, it repairs it.
+
+The first version created accounts straight from the payment notification. Since November 2026, another system creates them, and this service does the checking and the repairs.
 
 Account data and message content in the images are blurred on purpose.
 
@@ -15,7 +17,7 @@ Two screens from the admin panel the support team uses. The app status page show
 The goal: from paid order to a working login in minutes, with no one copying passwords by hand.
 
 ### 2. Overview
-The service turns every payment notification (webhook) into access across several learning apps. Support can also see who slipped through. The category is Backend & Admin Tool, and the year is 2026. The work had four stages: Empathize, Define, Ideate, Test. The dashboard for the support team is its own case study, Support Dashboard.
+The service checks that every paid order really opened the learning apps that were bought, then repairs what's missing. Support can also see who still can't log in. The category is Backend & Admin Tool, and the year is 2026. The work had four stages: Empathize, Define, Ideate, Test. The dashboard for the support team is its own case study, Support Dashboard.
 
 ### 3. Persona
 There are two sides. The buyer just paid through a checkout page on a phone. They want to start learning right away, with one login per app. What frustrates them: waiting for access to be set up by hand, a login email that's lost or late, or paying and then not seeing the class.
@@ -32,19 +34,19 @@ The question I worked from: how can every buyer get access within minutes, and h
 ### 5. Ideas and principles
 The starting rule: assume every step can fail, and make the failure visible.
 
-Three main ideas. Verify first, then store each event once. Put every access delivery in a queue, and retry when it fails. Check again after 5 and 10 minutes, then patch what's missing.
+Three main ideas. Verify first, then store each event once. Put every check and access delivery in a queue, and retry when it fails. Check the buyer's accounts at minute 5 and minute 10, then patch what's missing.
 
 Six extra rules. The service never sends email itself; each app sends its own login email. Which product opens which app is set in the admin, not in code. Every attempt is logged with its response. App API keys are stored encrypted with AES-GCM and never shown again. The last two are for support: the dashboard opens on the people who need help logging in, and WhatsApp replies come with the login info already filled in.
 
 ### 6. System flow
 The buyer pays, then the webhook arrives and goes through two checks. If the signature is invalid, the request is rejected (401). If the event was already received, it's ignored with a 200 OK. A new event is saved once in the database.
 
-Next, the order and payment are merged, and the product is matched to its apps. Each access delivery goes into a queue with up to 5 retries. It can go to the online course platform, the speaking practice app, or any other app through a JSON API.
+The accounts themselves are created by another system. Five minutes after payment, this service checks that the buyer has an account on the online course platform and the speaking practice app, with the right classes. If not, it checks again at minute 10 and patches the gap. All of this runs through a queue with up to 5 retries.
 
-There's also a safety net that runs on a schedule. The buyer's accounts are checked at minute 5 and minute 10. Recent orders are pulled every hour to catch missed webhooks. Every day at 03:17, the last 48 hours get swept again. Each app's uptime is checked every 5 minutes, with an alert.
+There's also a safety net. If something is still missing at minute 15, support gets a Telegram alert. Recent orders are pulled every hour to catch missed webhooks. Every day at 03:17, the last 48 hours get swept again. Each app's uptime is checked every 5 minutes, with an alert.
 
 ### 7. Test
-The principle is "Built to Fail Safely". Every access delivery has to meet four rules, all covered by 47 automated test files. One event is stored once even if it's sent twice. Each delivery gets 5 retries before it's flagged. A missing account is patched within 10 minutes. A missed webhook is caught within 1 hour at most.
+The principle is "Built to Fail Safely". Four rules guide it, and the logic behind them is covered by 47 automated test files. One event is stored once even if it's sent twice. Each delivery gets 5 retries before it's flagged. A missing account is patched at around minute 10. A missed webhook is caught within 1 hour at most.
 
 These numbers tie straight back to the queue and the safety net in the system flow.
 
