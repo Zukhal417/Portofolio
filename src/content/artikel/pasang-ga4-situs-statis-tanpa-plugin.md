@@ -3,8 +3,7 @@ title: "Memasang Google Analytics 4 di Situs Astro tanpa Plugin: 9 Baris dan Tig
 seoTitle: "Memasang GA4 di Situs Astro tanpa Plugin"
 description: "GA4 di situs ini dipasang langsung di layout pakai gtag.js. Kodenya, alasan pakai is:inline, dan 3 hal yang belum beres, termasuk kunjungan dari laptopku."
 date: 2026-12-20
-draft: true
-terbit_otomatis: true
+draft: false
 tags:
   - Google Analytics 4
   - Astro
