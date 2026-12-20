@@ -3,8 +3,7 @@ title: "Halaman 404 dan Redirect di Cloudflare Pages: Yang Aku Pasang dan Hasil 
 seoTitle: "Halaman 404 dan Redirect di Cloudflare Pages"
 description: "Kenapa situs statis di Cloudflare Pages wajib punya 404.html, cara mengalihkan slug projek yang dipecah dua, dan hasil cek status kodenya pakai curl."
 date: 2026-12-21
-draft: true
-terbit_otomatis: true
+draft: false
 tags:
   - Cloudflare Pages
   - SEO Teknis
