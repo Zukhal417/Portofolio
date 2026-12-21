@@ -3,8 +3,7 @@ title: "Mengukur Berat Situs Ini dari Folder dist: HTML, CSS, JavaScript, Font, 
 seoTitle: "Mengukur Berat Situs Astro dari Folder dist"
 description: "Tanpa skor PageSpeed, cuma hasil build yang aku ukur sendiri pakai skrip Python: ukuran tiap halaman, yang dimuat di awal, dan dua temuan tak terduga."
 date: 2026-12-22
-draft: true
-terbit_otomatis: true
+draft: false
 tags:
   - Performa Web
   - Astro
