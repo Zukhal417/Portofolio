@@ -3,8 +3,7 @@ title: "Beranda Bertab ala Threads tanpa Framework: Satu Daftar Elemen, Empat Ta
 seoTitle: "Tab Beranda tanpa Framework: 1 Daftar, 4 Tampilan"
 description: "Empat tab di beranda ini memakai elemen yang sama, diatur lewat atribut data, CSS, dan sedikit JavaScript. Begini caranya, plus celah aksesibilitasnya."
 date: 2026-12-23
-draft: true
-terbit_otomatis: true
+draft: false
 tags:
   - UI Design
   - CSS
