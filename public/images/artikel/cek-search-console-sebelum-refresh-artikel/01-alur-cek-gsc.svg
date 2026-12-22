@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Inter, -apple-system, 'Segoe UI', Arial, sans-serif">
+<defs>
+<marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+</defs>
+<rect width="1200" height="630" fill="#ffffff"/>
+<text x="60" y="58" font-size="30" font-weight="700" fill="#0f172a">Alur cek Search Console sebelum menimpa artikel lama</text>
+<text x="60" y="94" font-size="18" fill="#64748b">Dijalankan per kartu refresh, pada hari slotnya. Angka ambang diambil dari kode.</text>
+
+<rect x="60" y="150" width="250" height="84" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="80" y="180" font-size="17" font-weight="700" fill="#0f172a">1. Query utama</text>
+<text x="80" y="204" font-size="15" fill="#334155">impresi terbanyak</text>
+<text x="80" y="224" font-size="15" fill="#334155">di halaman itu</text>
+
+<line x1="185" y1="234" x2="185" y2="284" stroke="#64748b" stroke-width="2" marker-end="url(#p)"/>
+
+<rect x="60" y="288" width="250" height="84" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="80" y="318" font-size="17" font-weight="700" fill="#0f172a">2. Dua rentang</text>
+<text x="80" y="342" font-size="15" fill="#334155">sejak 17 Nov vs rentang</text>
+<text x="80" y="362" font-size="15" fill="#334155">sama panjang sebelumnya</text>
+
+<line x1="310" y1="330" x2="376" y2="330" stroke="#64748b" stroke-width="2" marker-end="url(#p)"/>
+
+<rect x="380" y="280" width="300" height="100" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="530" y="322" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">Impresi di bawah 30 di</text>
+<text x="530" y="346" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">salah satu rentang?</text>
+
+<line x1="530" y1="380" x2="530" y2="426" stroke="#64748b" stroke-width="2" marker-end="url(#p)"/>
+<text x="542" y="410" font-size="15" fill="#64748b">ya</text>
+
+<rect x="380" y="430" width="300" height="150" rx="10" fill="#fffbeb" stroke="#d97706"/>
+<text x="400" y="460" font-size="17" font-weight="700" fill="#0f172a">Data kurang</text>
+<text x="400" y="488" font-size="15" fill="#334155">Mode tombol: pemilik situs</text>
+<text x="400" y="508" font-size="15" fill="#334155">yang memutuskan.</text>
+<text x="400" y="536" font-size="15" fill="#334155">Mode otomatis: posisi membaik</text>
+<text x="400" y="556" font-size="15" fill="#334155">0,5 atau lebih = TAHAN.</text>
+
+<line x1="680" y1="330" x2="746" y2="330" stroke="#64748b" stroke-width="2" marker-end="url(#p)"/>
+<text x="690" y="318" font-size="15" fill="#64748b">tidak</text>
+
+<rect x="750" y="280" width="380" height="100" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="940" y="314" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">CTR turun 10% relatif atau lebih,</text>
+<text x="940" y="338" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">atau posisi memburuk 0,5</text>
+<text x="940" y="362" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">atau lebih?</text>
+
+<line x1="837" y1="380" x2="837" y2="426" stroke="#64748b" stroke-width="2" marker-end="url(#p)"/>
+<text x="849" y="410" font-size="15" fill="#64748b">ya</text>
+<line x1="1042" y1="380" x2="1042" y2="426" stroke="#64748b" stroke-width="2" marker-end="url(#p)"/>
+<text x="1054" y="410" font-size="15" fill="#64748b">tidak</text>
+
+<rect x="750" y="430" width="175" height="80" rx="10" fill="#ecfdf5" stroke="#059669"/>
+<text x="837" y="466" font-size="18" font-weight="700" fill="#065f46" text-anchor="middle">BOLEH</text>
+<text x="837" y="490" font-size="15" fill="#065f46" text-anchor="middle">ditimpa</text>
+
+<rect x="955" y="430" width="175" height="80" rx="10" fill="#fef2f2" stroke="#dc2626"/>
+<text x="1042" y="466" font-size="18" font-weight="700" fill="#991b1b" text-anchor="middle">TAHAN</text>
+<text x="1042" y="490" font-size="15" fill="#991b1b" text-anchor="middle">jangan ditimpa</text>
+
+<line x1="1042" y1="510" x2="1042" y2="536" stroke="#64748b" stroke-width="2" marker-end="url(#p)"/>
+
+<rect x="750" y="540" width="380" height="60" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="940" y="566" font-size="15" fill="#334155" text-anchor="middle">Jatah hari itu belum terisi: coba kartu</text>
+<text x="940" y="586" font-size="15" fill="#334155" text-anchor="middle">berikutnya di situs yang sama (maks 4 kartu)</text>
+</svg>
