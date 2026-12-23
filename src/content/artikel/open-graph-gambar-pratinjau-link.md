@@ -3,8 +3,7 @@ title: "Gambar Pratinjau Link (Open Graph) di Situs Ini: Masalah yang Aku Temuka
 seoTitle: "Gambar Pratinjau Link (Open Graph) di Situs Ini"
 description: "Aku periksa og:image di 43 halaman: tiga format berbeda, foto persegi di kartu lebar, dan satu sampul potret. Ini rinciannya dan cara aku membenahinya."
 date: 2026-12-24
-draft: true
-terbit_otomatis: true
+draft: false
 tags:
   - Open Graph
   - SEO Teknis
