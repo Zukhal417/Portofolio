@@ -3,8 +3,7 @@ title: "Pencarian di Situs Statis tanpa Server dan tanpa Pustaka: Cara Kerja Kol
 seoTitle: "Pencarian di Situs Statis tanpa Server dan Pustaka"
 description: "Kolom cari di situs ini cuma mencocokkan teks yang sudah ada di HTML, pakai skrip sekitar 500 karakter. Cara kerjanya, kenapa cukup, dan batasnya."
 date: 2026-12-25
-draft: true
-terbit_otomatis: true
+draft: false
 tags:
   - Frontend
   - JavaScript
