@@ -3,8 +3,7 @@ title: "Studi Kasus SEO: Halaman yang Dikeluarkan Google dari Indeks, dan Apa ya
 seoTitle: "Halaman Dikeluarkan Google dari Indeks: Studi Kasus"
 description: "Halaman latihan soal di posisi 5 sampai 8 hilang dari Google dalam sehari. Penyebabnya bukan teknis, tapi isi. Ini diagnosis, perbaikan, dan hasilnya."
 date: 2026-12-26
-draft: true
-terbit_otomatis: true
+draft: false
 tags:
   - Studi Kasus
   - Search Console
