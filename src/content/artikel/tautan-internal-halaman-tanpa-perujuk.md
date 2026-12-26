@@ -3,8 +3,7 @@ title: '"Halaman Perujuk: Tidak Ada yang Terdeteksi": Menambal Tautan Internal k
 seoTitle: "Menambal Tautan Internal ke Halaman Tanpa Perujuk"
 description: "Halaman latihan soal di situs klien cuma punya 1 tautan internal masuk. Aku tambah 9 dari klaster yang sama, lalu crawl ulang buat ngecek hasilnya."
 date: 2026-12-27
-draft: true
-terbit_otomatis: true
+draft: false
 tags:
   - SEO On-Page
   - Search Console
