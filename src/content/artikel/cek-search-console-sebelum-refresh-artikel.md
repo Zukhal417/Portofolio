@@ -3,8 +3,7 @@ title: "Sebelum Menimpa Artikel Lama: Aturan Cek Search Console yang Aku Pakai"
 seoTitle: "Cek Search Console Sebelum Refresh Artikel Lama"
 description: "Refresh gak selalu menolong. Halaman yang lagi naik bisa ikut ketimpa. Ini aturan cek Search Console sebelum refresh, angka ambangnya, dan kelemahannya."
 date: 2026-12-28
-draft: true
-terbit_otomatis: true
+draft: false
 tags:
   - Search Console
   - Strategi Konten
