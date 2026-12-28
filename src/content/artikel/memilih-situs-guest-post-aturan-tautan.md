@@ -3,8 +3,7 @@ title: "Memilih Situs Guest Post: Baca Aturan Tautannya Dulu, Baru Menulis"
 seoTitle: "Memilih Situs Guest Post: Baca Aturan Tautannya Dulu"
 description: "Daftar situs guest post gampang dibuat, membaca aturan tautannya yang makan waktu. Cara aku menyaring situs tamu, lengkap dengan contoh dan angkanya."
 date: 2026-12-29
-draft: true
-terbit_otomatis: true
+draft: false
 tags:
   - SEO
   - Link Building
