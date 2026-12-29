@@ -3,8 +3,7 @@ title: "Satu Artikel per Hari di Empat Situs: Cara Aku Mengecek Stok Terjadwal d
 seoTitle: "Cek Stok Artikel Terjadwal di Empat Situs"
 description: "Target satu artikel per hari jarang gagal karena kurang nulis. Biasanya stok terjadwalnya bolong dan gak ada yang lihat. Cara aku mengecek di empat situs."
 date: 2026-12-30
-draft: true
-terbit_otomatis: true
+draft: false
 tags:
   - Strategi Konten
   - Otomasi
