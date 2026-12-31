@@ -3,8 +3,7 @@ title: 'Logo Baru Situs Ini: 27 Coretan Huruf A sebelum "a" Kecil yang Dipakai'
 seoTitle: "Proses Logo Situs Ini: 27 Coretan Huruf A"
 description: "Logo situs ini jadi dalam satu malam. 27 versi huruf A kapital aku buang, lalu huruf a kecil miring dengan kilatan yang dipakai. Ini urutan dan alasannya."
 date: 2027-01-01
-draft: true
-terbit_otomatis: true
+draft: false
 tags:
   - Logo
   - Branding
