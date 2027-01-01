@@ -3,8 +3,7 @@ title: "Pindah dari Hugo ke Astro: Apa yang Aku Bawa, Apa yang Aku Buang"
 seoTitle: "Pindah dari Hugo ke Astro: Yang Dibawa dan Dibuang"
 description: "Situs ini pindah dari Hugo ke Astro lewat satu commit: 52 file, +6.377 dan -1.652 baris. Mana yang ikut, mana yang dibuang, dan sisa Hugo yang masih di repo."
 date: 2027-01-02
-draft: true
-terbit_otomatis: true
+draft: false
 tags:
   - Astro
   - Situs Statis
